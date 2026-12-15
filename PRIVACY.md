@@ -15,7 +15,7 @@ Per-area color values (category, hex color, CIELAB) are stored with a diary entr
 
 ## What the app never does
 
-* No network requests at run time: no analytics, advertising, tracking, telemetry, external fonts or scripts. The Content-Security-Policy allows only the app's own origin (`default-src 'self'`, `connect-src 'self'`).
+* No analytics, advertising, tracking, telemetry, external fonts or scripts. The browser fetches the app's own static resources as needed; the app does not transmit photos or diary data. The Content-Security-Policy allows only the app's own origin (`default-src 'self'`, `connect-src 'self'`).
 * No accounts, no cloud sync, no cookies used for tracking.
 * The service worker (self-hosted HTTPS only) caches only the app's own program files, never photos or health data.
 

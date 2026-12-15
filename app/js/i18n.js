@@ -361,6 +361,8 @@ const bs = {
   pubdemo_banner: 'Javna demonstracija sa nacrtanim (sintetičkim) uzorcima. Ovdje se ne mogu učitati fotografije, ne unose se simptomi i ne daje se nikakva zdravstvena procjena. Ništa se ne čuva.',
   pubdemo_lead: 'Ova demonstracija pokazuje samo kako aplikacija opisuje boju nacrtanog uzorka riječima. Izaberite jedan od uzoraka ispod.',
   pubdemo_end: 'Demonstracija se ovdje završava. Puna aplikacija nakon opisa boje pita o hitnim simptomima i obliku; ta pitanja i procjena nisu dio javne demonstracije.',
+  pubdemo_tag: 'Kolorimetrija, geometrija i opis boje na sintetičkim uzorcima',
+  pubdemo_color_note: 'Opis se odnosi samo na izmjerene boje sintetičkog uzorka.',
   pubdemo_title: 'Probni uzorci (nacrtani)'
 };
 

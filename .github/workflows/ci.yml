@@ -30,9 +30,7 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chromium, firefox, webkit]
-    # Chromium is the reference browser (all suites were run in Chrome when 2.1.1 was prepared).
-    # Firefox and WebKit had not been run yet, so their jobs report results without blocking the build.
-    continue-on-error: ${{ matrix.browser != 'chromium' }}
+    # All three browser engines are now required; do not mask compatibility regressions.
     env:
       PW_BUNDLED: '1'
     steps:

@@ -52,10 +52,13 @@ for (const [loc, lang] of [['sr-RS', 'bs'], ['en-US', 'en']]) for (const mobile 
   const vis = async s => p.isVisible(s).catch(() => false);
   const hiddenOk = !(await vis('#tab-ist')) && !(await vis('#tab-stat')) && !(await vis('#tab-izv')) && !(await vis('#sNew')) && !(await vis('#sNoPhoto')) && !(await vis('label[for="sCam"]')) && !(await vis('label[for="sPick"]'));
   const banner = await vis('#pubDemoBanner');
+  const noHealthUI = !(await vis('.sos')) && !(await vis('#countryAsk')) && !(await vis('#tab-info'));
   await p.click('#demoList button >> nth=4'); await sleep(1500); // smeđa sa crvenom mrljom (2 područja)
   const photoStepNoReplace = !(await vis('#fReplaceLbl'));
   await p.click('#next'); await sleep(800);
   const color = (await p.$eval('#colorOut', e => e.innerText)).replace(/\s+/g, ' ').slice(0, 120);
+  const noHealthLabels = await p.$eval('#colorOut', el => !el.querySelector('.tagsus') && !/possible blood|moguće krvi|moguća krv/i.test(el.textContent));
+  const neutralNote = await p.$eval('#colorOut', el => /measured colors of the synthetic sample|izmjerene boje sintetičkog uzorka/i.test(el.textContent));
   const steps = await p.$$eval('#steps li', l => l.length);
   const nextHidden = !(await vis('#next')), endNote = await vis('#pubDemoEnd');
   const noSym = !(await vis('#st-sym')) && !(await vis('#st-result'));
@@ -67,9 +70,9 @@ for (const [loc, lang] of [['sr-RS', 'bs'], ['en-US', 'en']]) for (const mobile 
   const htmlLang = await p.evaluate(() => document.documentElement.lang);
   const man = await p.$eval('link[rel=manifest]', l => l.href.replace(location.origin, ''));
   await p.screenshot({ path: path.join(OUT, `demo-${tag}.png`), fullPage: false });
-  const ok = !bad.length && !ext.length && !errs.length && hiddenOk && banner && photoStepNoReplace && steps === 2 && nextHidden && endNote && noSym && stillDemo && Array.isArray(dbs) && dbs.length === 0 && swRegs === 0 && htmlLang === lang;
+  const ok = !bad.length && !ext.length && !errs.length && hiddenOk && banner && noHealthUI && noHealthLabels && neutralNote && photoStepNoReplace && steps === 2 && nextHidden && endNote && noSym && stillDemo && Array.isArray(dbs) && dbs.length === 0 && swRegs === 0 && htmlLang === lang;
   rec(`PG-DEMO-${tag}`, 'Javna demonstracija u podfolderu /stool-color-check/: samo nacrtani uzorci i opis boje', ok ? 'PROŠAO' : 'PAO',
-    `404: ${bad.length} ${bad.slice(0, 3).join('; ')}; vanjski: ${ext.length}; JS greške: ${errs.length} ${errs.slice(0, 2).join(' | ')}; sakriveno (dnevnik, foto, unos): ${hiddenOk}; natpis: ${banner}; koraka: ${steps}; Dalje sakriveno na boji: ${nextHidden}; napomena o kraju: ${endNote}; simptomi/rezultat nedostupni: ${noSym}; učitavanje fajla odbijeno: ${stillDemo}; IndexedDB baze: ${JSON.stringify(dbs)}; SW: ${swRegs}; jezik: ${htmlLang}; manifest: ${man}; boja: "${color}"`);
+    `404: ${bad.length} ${bad.slice(0, 3).join('; ')}; vanjski: ${ext.length}; JS greške: ${errs.length} ${errs.slice(0, 2).join(' | ')}; sakriveno (dnevnik, foto, unos): ${hiddenOk}; natpis: ${banner}; bez zdravstvenih oznaka: ${noHealthLabels}; bez zdravstvenog UI: ${noHealthUI}; tehnički opis: ${neutralNote}; koraka: ${steps}; Dalje sakriveno na boji: ${nextHidden}; napomena o kraju: ${endNote}; simptomi/rezultat nedostupni: ${noSym}; učitavanje fajla odbijeno: ${stillDemo}; IndexedDB baze: ${JSON.stringify(dbs)}; SW: ${swRegs}; jezik: ${htmlLang}; manifest: ${man}; boja: "${color}"`);
   await ctx.close();
 }
 

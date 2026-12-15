@@ -1,4 +1,4 @@
-# Architecture (version 2.1.0)
+# Architecture (version 2.1.1)
 
 The app is a static, dependency-free web application: plain ES modules, one module Web Worker, IndexedDB and Web Crypto. There is no build step, no server component and no network access at run time (Content-Security-Policy `default-src 'self'`).
 

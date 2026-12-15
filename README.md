@@ -6,11 +6,13 @@ An experimental, privacy-first web app that **describes the color of a marked pa
 
 The project is best understood as an **experimental tool for colorimetry, image processing and accessibility**: it shows how far careful color measurement, honest uncertainty reporting and accessible design can go, and where they stop.
 
-**Version:** 2.1.0 · **Languages:** Bosnian/Serbian/Croatian (ijekavian, the original) and English · **License:** not yet granted, see [License](#license)
+**Version:** 2.1.1 · **Languages:** Bosnian/Serbian/Croatian (ijekavian, the original) and English · **License:** not yet granted, see [License](#license)
 
 | | |
 |---|---|
-| ![English result screen](docs/screenshots/en/desktop-06-result.png) | ![English result on a phone](docs/screenshots/en/mobile-06-result.png) |
+| ![Color measurement on desktop](docs/screenshots/en/desktop-03-color.png) | ![Color measurement on mobile](docs/screenshots/en/mobile-03-color.png) |
+
+Screenshots show the full research prototype on synthetic inputs, not the public demo.
 
 ## What it does
 
@@ -74,11 +76,15 @@ PW_BUNDLED=1 npm run test:e2e -- --browser chromium   # Playwright suites agains
 
 Requirements: Node.js 20 or newer (tested with 22), Python 3 with Pillow (fixtures), optionally Poppler `pdftotext` (one UI test reads the PDF text layer; without it that check is reported as not done). Full list in [docs/TESTING.md](docs/TESTING.md#dependencies).
 
+[![CI](https://github.com/zmehonjic-ux/stool-color-check/actions/workflows/ci.yml/badge.svg)](https://github.com/zmehonjic-ux/stool-color-check/actions/workflows/ci.yml)
+
+The CI run on December 15, 2026 passed the Node and single-file build jobs and the Chromium, Firefox and WebKit browser jobs. The read-aloud regression tests use a deterministic simulated Speech API; they do not test audible playback on an actual Safari device.
+
 Passing tests mean that the code behaves as designed on synthetic inputs. They do **not** mean that the app is accurate on real photos.
 
 ## How this project was made
 
-The project owner defined the goal, the requirements and every decision (what the app may and may not say, which rules apply, what is frozen, what gets published). The code, tests and documentation were written with the help of AI assistants: **Claude (Anthropic)** wrote and tested most of the code and documentation, and **ChatGPT (OpenAI)** reviewed versions and proposed changes (version 2.0.1 was written by ChatGPT; its notes are kept in [docs/history/](docs/history/)). Each version was reviewed by the owner before the next one was started. AI assistance does not make the content medically validated; see [LIMITATIONS.md](LIMITATIONS.md).
+The project owner defined the goal, the requirements and every decision (what the app may and may not say, which rules apply, what is frozen, what gets published). The code, tests and documentation were written with the help of AI assistants: **Claude (Anthropic)** wrote and tested most of the code and documentation, and **ChatGPT (OpenAI)** reviewed versions, proposed changes, implemented version 2.0.1 and contributed GitHub compatibility and publication-preparation fixes (earlier notes are kept in [docs/history/](docs/history/)). Each version was reviewed by the owner before the next one was started. AI assistance does not make the content medically validated; see [LIMITATIONS.md](LIMITATIONS.md).
 
 ## Health information sources
 

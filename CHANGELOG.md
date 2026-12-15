@@ -4,6 +4,12 @@ All versions were tested technically, on synthetic (drawn) images only. No versi
 
 Labels used below: **confirmed** means the bug was reproduced by an executed test on the previous version; **potential** means it was found by reading code and fixed preventively, without a reproduction.
 
+## 2.1.1 — pre-publication follow-up (2026-12-15)
+
+- Read-aloud UI now handles unavailable APIs, synchronous and asynchronous backend errors, completion and cancelled sessions. Added deterministic browser regression scenarios for both desktop and mobile; all three browser jobs passed on GitHub Actions before this publication-preparation follow-up.
+- Public synthetic demo removes possible-blood labels, uses neutral color-boundary wording, hides emergency controls and health-specific settings, and restricts navigation. Added corresponding regression checks in both languages.
+- Updated README, architecture and testing documents; all browser matrix jobs are now required in CI.
+
 ## 2.1.1 (2026-12-15)
 
 Final preparation for GitHub, based on 2.1.0 (kept unchanged as the reference). **The color classifier, the medical rules, the color thresholds and the lighting-correction algorithms were not changed** (`color.js`, `image.js`, `rules.js`, `worker.js`, `geometry.js`, `colorstats.js` and `synth.js` are byte-identical to 2.0.5 and 2.1.0; `RULES_VERSION` stays `2.0.3`; record schema stays 3).

@@ -71,7 +71,7 @@ PW_BUNDLED=1 npm run test:e2e -- --browser chromium
 
 | Suite | Browsers | What it checks |
 |---|---|---|
-| `ui-en` | Chromium, Firefox, WebKit | English interface on desktop and mobile: default language, every tab, dates, CSV, PDF text and metadata, voice language, live language switch; takes the English screenshots |
+| `ui-en` | Chromium, Firefox, WebKit | English interface on desktop and mobile: default language, every tab, dates, CSV, PDF text and metadata, voice language and read-aloud failure/availability states using a deterministic test double, live language switch; takes the English screenshots |
 | `two-tabs` | Chromium, Firefox, WebKit | Two tabs saving the same entry: edit vs edit, delete vs edit, re-save vs edit. `BEZ GUBITKA` = no data lost, `GUBITAK` = lost |
 | `multi-tab-2.1.1` | Chromium, Firefox, WebKit | Import in one tab must not overwrite an entry saved in another tab; "Delete all data" with a second tab open must finish, and the second tab must stop showing the deleted data; the emergency country must be explicitly confirmed (browser language is not location) |
 | `pages-subfolder` | Chromium, Firefox, WebKit | Builds the public demo and serves it in a subfolder like GitHub Pages (`/stool-color-check/`); checks no 404s, no external requests, no photo upload, no symptoms or assessment, no IndexedDB, no service worker; serves the full app in another subfolder and checks the service-worker scope and the per-language manifest |
@@ -87,7 +87,7 @@ Most test names and messages in the older suites are in BCS, because they were w
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs the Node tests, the Playwright suites on Chromium (required) and on Firefox and WebKit (allowed to fail until they have been run at least once), and the standalone build. It also builds the single-file version and the public demo. Firefox and WebKit could not be run in the environment where 2.1.0 and 2.1.1 were prepared; their first results will come from CI.
+`.github/workflows/ci.yml` runs the Node tests, the Playwright suites on Chromium (required) and on Firefox and WebKit (all three browser jobs are now required), and the standalone build. It also builds the single-file version and the public demo. All three browser jobs passed on GitHub Actions on December 15, 2026; the speech tests exercise simulated APIs, not real audio output. The public demo tests also check that emergency controls and health labels are not displayed.
 
 ## Experiments
 

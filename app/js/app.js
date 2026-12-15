@@ -67,7 +67,7 @@ function applySettings() {
   document.documentElement.style.setProperty('--fs', s.text + '%');
   if (s.theme === 'auto') delete document.body.dataset.scheme; else document.body.dataset.scheme = s.theme;
   document.body.dataset.contrast = s.contrast ? 'high' : 'normal';
-  $('tab-dev').hidden = !s.dev;
+  $('tab-dev').hidden = PUBLIC_DEMO || !s.dev;
   applyI18n();
   renderDemoList(); // 2.1.0: nazivi probnih uzoraka prema jeziku (ranije su ostajali na jeziku iz trenutka pokretanja)
   fillCountrySelects();
@@ -84,13 +84,14 @@ function fillCountrySelects() {
   const ok = !!S.settings.countryOk, c = COUNTRIES[S.settings.country] || COUNTRIES[0];
   document.querySelector('.sos').classList.toggle('unconfirmed', !ok);
   $('sosUnc').hidden = ok; $('sosUnc').textContent = t('sos_unconfirmed');
-  $('countryAsk').hidden = ok;
+  $('countryAsk').hidden = PUBLIC_DEMO || ok;
   $('countryAskText').textContent = t('country_ask_text', { c: t('country_' + c[0]), n: c[1] });
 }
 
 // ---------- kartice ----------
 const TABS = ['nova', 'ist', 'stat', 'izv', 'pod', 'info', 'dev'];
 function showTab(name, focus) {
+  if (PUBLIC_DEMO && !['nova', 'pod'].includes(name)) return;
   for (const n of TABS) {
     const b = $('tab-' + n), p = $('p-' + n), on = n === name;
     b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; p.hidden = !on;
@@ -186,6 +187,7 @@ function releaseCheck(c) {
   c.src = null; c.ovl = null; c.analysis = null; c.kmeans = null;
 }
 function startCheck(mode) {
+  if (PUBLIC_DEMO && mode !== 'demo') return;
   stopSpeech(); analyzer.clear(); releaseCheck(S.check); S.lastDecision = null; setBusy(''); // G-09
   S.check = newCheck(mode);
   for (const id of ['colorOut', 'symOut', 'resOut', 'bris', 'regionList']) $(id).innerHTML = '';
@@ -638,7 +640,7 @@ function renderColor() {
   const a = c.analysis;
   if (!a || !a.regions.length) { out.innerHTML = `<p>${esc(c.src ? t('col_none_photo') : t('col_none'))}</p>`; return; }
   const s = a.summary;
-  const notes = a.notes.map(k => `<li>${esc(t(k))}</li>`).join('');
+  const notes = a.notes.map(k => `<li>${esc(t(PUBLIC_DEMO && k === 'r_border_sus' ? 'r_border' : k))}</li>`).join('');
   const f1 = v => fmt1(v);
   // 2.0.2: tri odvojena dijela. 1) kvalitet mjerenja boje, 2) pokrivenost fotografije, 3) opis boje.
   // Zdravstvene informacije su samo na koraku Rezultat.
@@ -663,8 +665,8 @@ function renderColor() {
   html += `<div class="rcard" id="secColor"><div class="rhead"><h3>${esc(t('col_summary'))}</h3></div>`;
   if (s.grade === 'nedovoljan') html += `<p>${esc(t('res_color_refused'))}</p>`;
   else html += `<p>${esc(t('col_regions_n', { n: s.usable, m: s.total - s.excluded }))} ${s.conflict ? esc(t('col_conflict')) : ''}</p>
-      <p class="rname">${s.cats.map(k => esc(t('cat_' + k))).join(' · ')} ${s.sus ? `<span class="tagsus">${esc(t('col_possible_blood'))}</span>` : ''}</p>`;
-  html += `<p class="small">${esc(t('res_color_note'))}</p>
+      <p class="rname">${s.cats.map(k => esc(t('cat_' + k))).join(' · ')} ${!PUBLIC_DEMO && s.sus ? `<span class="tagsus">${esc(t('col_possible_blood'))}</span>` : ''}</p>`;
+  html += `<p class="small">${esc(t(PUBLIC_DEMO ? 'pubdemo_color_note' : 'res_color_note'))}</p>
     <details class="tech"><summary>${esc(t('col_tech'))}</summary><dl class="kv">
       <dt>${esc(t('tech_photo_grade'))}</dt><dd>${esc(t('q_' + s.photoGrade))}</dd>
       ${s.maxDE != null ? `<dt>${esc(t('tech_de_regions'))}</dt><dd>${f1(s.maxDE)} (${esc(t(deWord(s.maxDE)))})</dd>` : ''}
@@ -696,14 +698,14 @@ function confHtml(m) {
 function tipsHtml() { return `<details><summary>${esc(t('tips_title'))}</summary><ul class="reasons">${[1, 2, 3, 4, 5].map(i => `<li>${esc(t('tip' + i))}</li>`).join('')}</ul></details>`; }
 function regionCard(m, a) {
   const head = `<div class="rhead"><h3>${esc(t('region_n', { n: m.id }))}${m.ok ? ': ' + esc(t('cat_' + m.cat)) : ''}</h3><span>${qbadge(m.grade)}</span></div>`;
-  const rs = m.reasons.map(k => `<li>${esc(t(k))}</li>`).join('');
+  const rs = m.reasons.map(k => `<li>${esc(t(PUBLIC_DEMO && k === 'r_border_sus' ? 'r_border' : k))}</li>`).join('');
   const conf = confHtml(m) + (m.stool === 'ne' ? `<p><strong>${esc(t('stool_excluded'))}</strong></p>` : '');
   if (!m.ok) return `<div class="rcard">${head}${conf}<p><strong>${esc(t('col_refused'))}</strong></p><ul class="reasons">${rs}</ul></div>`;
   const w = words(m.lab), wO = words(labOf(m.orig));
   const pct = v => clamp(v, 0, 100).toFixed(0);
   const f = v => fmt1(v);
   return `<div class="rcard ${m.stool === 'ne' ? 'excluded' : ''}">${head}${conf}
-    ${isSus(m.cat) || m.minors.length || (m.cat === 'neodredjena' && m.candidates.some(isSus)) ? `<p><span class="tagsus">${esc(t('col_possible_blood'))}</span></p>` : ''}
+    ${!PUBLIC_DEMO && (isSus(m.cat) || m.minors.length || (m.cat === 'neodredjena' && m.candidates.some(isSus))) ? `<p><span class="tagsus">${esc(t('col_possible_blood'))}</span></p>` : ''}
     <div class="swatches">
       <div class="sw"><i style="background:${hex(m.orig)}" role="img" aria-label="${esc(t('col_swatch', { w: wO.map(t).join(', ') }))}"></i><span>${esc(t('col_orig'))}<br><b>${esc(wO.map(t).join(', '))}</b></span></div>
       <div class="sw"><i style="background:${hex(m.corr)}" role="img" aria-label="${esc(t('col_swatch', { w: w.map(t).join(', ') }))}"></i><span>${esc(t('col_corr'))}<br><b>${esc(w.map(t).join(', '))}</b></span></div>
@@ -1322,7 +1324,7 @@ async function initPWA() {
 
 // ---------- demonstracija i razvoj ----------
 function renderDemoList() {
-  $('demoList').innerHTML = DEMOS.map((d, i) => `<button type="button" data-demo="${i}">${esc(t(d.k))}</button>`).join('');
+  $('demoList').innerHTML = DEMOS.map((d, i) => `<button type="button" data-demo="${i}">${esc(t(PUBLIC_DEMO && d.k === 'demo_black' ? 'cat_crna' : d.k))}</button>`).join('');
 }
 async function startDemo(i) {
   const d = DEMOS[i];
@@ -1427,7 +1429,7 @@ async function boot() {
   // 2.1.1: javna demonstracija ne otvara IndexedDB (na github.io svi projekti istog vlasnika dijele isto porijeklo).
   const r = PUBLIC_DEMO ? { store: new MemStore(), migrated: 0, country: null } : await openStore();
   S.store = r.store;
-  onExternalChange(kind => resetAfterExternalChange(kind));
+  if (!PUBLIC_DEMO) onExternalChange(kind => resetAfterExternalChange(kind));
   let saved; try { saved = await S.store.getMeta('settings'); } catch (e) { saved = null; }
   S.settings = { ...DEF, ...(saved && typeof saved === 'object' ? saved : {}) };
   if (r.country != null && !(saved && 'country' in saved) && COUNTRIES[r.country]) { S.settings.country = r.country; S.settings.countryOk = true; } // izbor iz v1 je bio korisnikov
@@ -1442,8 +1444,7 @@ async function boot() {
   const mg = S.migration;
   if (mg && !mg.error && (mg.changed + mg.restamped) > 0) { const p = document.createElement('p'); p.className = 'banner'; p.id = 'migrBanner'; p.textContent = t('migr_banner', { v: currentAlgo().rules, n: mg.changed + mg.restamped, c: mg.changed }); $('start').prepend(p); }
   trackLayout();
-  showReloadNotice();
-  if (!PUBLIC_DEMO) initPWA();
+  if (!PUBLIC_DEMO) { showReloadNotice(); initPWA(); }
 }
 // 2.1.1: drugi tab je obrisao sve podatke (ili otvorio bazu novom verzijom). Ovaj tab ne smije dalje prikazivati
 // ni vraćati obrisane podatke: zatvara provjeru i dijalog i ponovo se učitava (veza sa bazom je već zatvorena).
@@ -1464,7 +1465,13 @@ function showReloadNotice() {
 // 2.1.1: javna demonstracija: sakrivaju se fotografije, unos bez fotografije, dnevnik, izvještaji, uvoz i brisanje.
 function setupPublicDemo() {
   document.body.dataset.variant = 'public-demo';
-  for (const id of ['tab-ist', 'tab-stat', 'tab-izv', 'tab-dev', 'p-ist', 'p-stat', 'p-izv', 'p-dev']) $(id).hidden = true;
+  for (const id of ['tab-ist', 'tab-stat', 'tab-izv', 'tab-dev', 'tab-info', 'p-ist', 'p-stat', 'p-izv', 'p-dev', 'p-info']) $(id).hidden = true;
+  document.querySelector('.sos').hidden = true;
+  document.documentElement.style.setProperty('--sosH', '0px');
+  $('countryAsk').hidden = true;
+  for (const id of ['sAge', 'sCountry']) $(id).closest('label').hidden = true;
+  document.querySelector('[data-i18n="tag_not_device"]').setAttribute('data-i18n', 'pubdemo_tag');
+  document.querySelector('[data-i18n="start_limits_title"]').closest('.card').hidden = true;
   for (const id of ['startBtns', 'fReplaceLbl', 'sDiaryLbl', 'sDevLbl', 'privCard', 'pwaCard']) $(id).hidden = true;
   document.querySelector('#start .hero > .lead:not(#pubDemoLead)').hidden = true;
   $('pubDemoLead').hidden = false; $('demoTitle').setAttribute('data-i18n', 'pubdemo_title');

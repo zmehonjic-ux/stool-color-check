@@ -753,5 +753,7 @@ export const en = {
   pubdemo_banner: 'Public demo with drawn (synthetic) samples. You cannot load photos here, no symptoms are entered and no health assessment is given. Nothing is saved.',
   pubdemo_lead: 'This demo only shows how the app describes the color of a drawn sample in words. Choose one of the samples below.',
   pubdemo_end: 'The demo ends here. After the color description, the full app asks about emergency symptoms and shape; those questions and the assessment are not part of the public demo.',
+  pubdemo_tag: 'Colorimetry, geometry and color description on synthetic samples',
+  pubdemo_color_note: 'This description refers only to the measured colors of the synthetic sample.',
   pubdemo_title: 'Sample images (drawn)',
 };
