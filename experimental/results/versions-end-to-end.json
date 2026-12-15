@@ -1,0 +1,9 @@
+{
+  "note": "End-to-end outcome of rules.decide() on synthetic scenes (all emergency answers 'no', Bristol 4, areas confirmed as stool). Sources: QA-REPORT 2.0.2 and QA-REPORT-2.0.3 (Bosnian), table 'Lažna sigurnost / Lažni alarm'; 2.0.4 and 2.0.5 reruns give identical numbers (colorimetry/T_M_glavno_po_eksperimentu.csv, row UKUPNO). Synthetic data only, not clinical accuracy.",
+  "denominators": { "false_reassurance": "blood scenes with defined truth", "false_alarm": "non-blood scenes with defined truth" },
+  "rows": [
+    { "version": "2.0.1", "false_reassurance": [146, 2385], "false_alarm": [577, 3512] },
+    { "version": "2.0.2", "false_reassurance": [44, 2385], "false_alarm": [611, 3512] },
+    { "version": "2.0.3 – 2.1.0", "false_reassurance": [0, 2385], "false_alarm": [611, 3512] }
+  ]
+}

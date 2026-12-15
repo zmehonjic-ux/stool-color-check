@@ -1,0 +1,3 @@
+# Only for experimental/scripts/make-charts.py and plots204.py (charts in docs/images). Not needed for tests.
+matplotlib==3.11.2
+numpy==2.5.5

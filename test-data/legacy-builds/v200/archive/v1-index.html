@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provjera stolice</title>
+<meta name="claude:search" content="Mobilna web aplikacija na bosanskom/srpskom/hrvatskom koja iz fotografije čita boju stolice i opisuje je riječima, uz nivo hitnosti, pitanja o simptomima i izbor oblika po Bristolskoj skali. Korisnik uslika ili izabere sliku, dodirne mjesto i dobije opis bez oslanjanja na prepoznavanje boja. Ima probne uzorke za testiranje i istoriju na uređaju.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1430);--ink:light-dark(#101522,#eef2fb);--soft:light-dark(#5a6275,#a9b3c9);--blue:light-dark(#0b3d91,#123c8c);--pale:light-dark(#e8eefb,#14214a);--line:light-dark(#cfd8ea,#2a3a68);--acc:#ffd400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+header{background:var(--blue);color:#fff;padding:18px max(16px,4vw) 16px}
+header h1{font-size:clamp(30px,7vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800}
+header p{margin:0;max-width:62ch;color:#dfe7ff}
+.tag{display:inline-block;background:var(--acc);color:#111;font-weight:800;padding:2px 10px;border-radius:4px;margin-top:10px;font-size:14px}
+main{max-width:980px;margin:0 auto;padding:0 max(16px,4vw)}
+section{padding:22px 0;border-bottom:2px solid var(--line)}
+h2{font-size:22px;line-height:1.15;margin:0 0 10px}
+h2 b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;margin-right:8px;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn{font:600 16px/1.2 inherit;font-family:inherit;min-height:44px;padding:10px 16px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri,.btn.pri{background:var(--blue);color:#fff}
+button[aria-pressed=true]{background:var(--acc);color:#111;border-color:#111}
+button:focus-visible,.btn:focus-within,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn input{position:absolute;width:1px;height:1px;opacity:0}
+.btn{position:relative;display:inline-flex;align-items:center}
+select{font:16px inherit;font-family:inherit;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--ink);max-width:100%}
+.stage{position:relative;margin-top:12px;background:var(--pale);border-radius:12px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}
+.hint{font-weight:600;padding:10px 12px;background:var(--acc);color:#111}
+.small{font-size:14px;color:var(--soft)}
+.verdict{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:16px;border-radius:12px;border:3px solid #111}
+.verdict svg{width:64px;height:64px}
+.verdict .lv{font-size:clamp(26px,6vw,38px);font-weight:800;line-height:1.05}
+.verdict .do{font-size:17px;font-weight:600}
+.L4{background:repeating-linear-gradient(135deg,#a33a00 0 14px,#8a3100 14px 28px);color:#fff}
+.L3{background:repeating-linear-gradient(135deg,#e69f00 0 14px,#d99400 14px 28px);color:#111}
+.L2{background:#f0e442;color:#111}
+.L1{background:#56b4e9;color:#111}
+.L0{background:#007a5a;color:#fff}
+.Lx{background:#d5d9e2;color:#111}
+.colorbox{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;margin-top:4px}
+.sw{width:72px;height:72px;border-radius:10px;border:2px solid var(--ink)}
+.cname{font-size:28px;font-weight:800;line-height:1.1}
+.bars{display:grid;gap:6px;margin-top:10px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center;font-size:15px}
+.bar i{display:block;height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--ink)}
+.bar em{grid-column:2;font-style:normal;color:var(--soft);font-size:14px;margin-top:-4px}
+ul.warn{margin:10px 0 0;padding-left:20px}
+ul.warn li{margin:4px 0}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.q.rf span::before{content:"Crvena zastavica · ";font-weight:800}
+.q .yn{display:flex;gap:6px}
+.q .yn button{min-width:56px;padding:8px 10px}
+.bris{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.bris button{display:grid;align-content:start;gap:4px;text-align:left;padding:10px;font-weight:400}
+.bris button strong{font-size:17px}
+.bris svg{width:100%;height:54px}
+.bris button[aria-pressed=true] svg{color:#111}
+.reasons{margin:12px 0 0;padding-left:20px}
+.reasons li{margin:6px 0}
+.hist{display:grid;gap:6px;margin-top:10px}
+.hist div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.sos{position:fixed;left:0;right:0;bottom:0;background:#111;color:#fff;padding:10px max(16px,4vw) calc(10px + env(safe-area-inset-bottom,0px));font-size:15px;line-height:1.35;z-index:5;border-top:4px solid var(--acc)}
+.sos a{color:var(--acc);font-weight:800;font-size:20px}
+.sos select{min-height:36px;padding:4px 8px;margin-left:6px;background:#111;color:#fff;border-color:#fff;font-size:16px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.note{background:var(--pale);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Provjera stolice</h1>
+<p>Uslikaj, dodirni stolicu na slici i pročitaj rezultat riječima. Ne moraš razlikovati boje: aplikacija ti kaže boju i šta ona znači.</p>
+<span class="tag">Nije medicinski uređaj · prva probna verzija</span>
+</header>
+<main>
+<section id="s1">
+<h2><b>1</b>Slika</h2>
+<div class="row">
+<label class="btn pri" for="cam">Uslikaj<input id="cam" type="file" accept="image/*" capture="environment"></label>
+<label class="btn" for="pick">Izaberi sliku<input id="pick" type="file" accept="image/*"></label>
+<select id="demo" aria-label="Probni uzorak"><option value="">Probni uzorci…</option></select>
+</div>
+<p class="small">Slika ostaje samo na tvom telefonu, nigdje se ne šalje. Za probu bez uzorka: kečap, čokolada ili talog kafe na bijelom papiru.</p>
+<div class="row" style="margin-top:6px">
+<span class="small">Šta dodiruješ:</span>
+<button id="mStool" aria-pressed="true">Stolicu</button>
+<button id="mWhite" aria-pressed="false">Bijelu šolju ili papir</button>
+</div>
+<div class="stage">
+<div class="hint" id="hint">Izaberi sliku ili probni uzorak.</div>
+<canvas id="cv" width="900" height="560" aria-label="Fotografija; dodirni stolicu"></canvas>
+</div>
+<p class="small" id="demoNote"></p>
+</section>
+
+<section id="s2">
+<h2><b>2</b>Boja, riječima</h2>
+<div id="colorOut"><p class="small">Dodirni stolicu na slici.</p></div>
+</section>
+
+<section id="s3">
+<h2><b>3</b>Pitanja koja kamera ne vidi</h2>
+<div id="qOut"><p class="small">Pitanja se pojave kad boja ili oblik traže dodatnu provjeru.</p></div>
+</section>
+
+<section id="s4">
+<h2><b>4</b>Oblik (Bristolska skala)</h2>
+<p class="small">Izaberi sliku koja najviše liči. Tipovi 3 i 4 su idealni.</p>
+<div class="bris" id="bris"></div>
+</section>
+
+<section id="s5">
+<h2><b>5</b>Rezultat</h2>
+<div id="final"></div>
+<div class="row" style="margin-top:12px"><button id="save" class="pri">Sačuvaj u istoriju</button><span class="small" id="saved"></span></div>
+<div class="note">Kamera telefona prepoznaje vidljivu krv tek u oko 3 od 4 slučaja (studija pametnog WC-a, Duke 2021), a skrivenu krv uopšte ne vidi. Zato aplikacija radije upozori bez potrebe nego da propusti krvarenje. Ako se loše osjećaš, vjeruj simptomima, ne aplikaciji.</div>
+</section>
+
+<section id="s6">
+<h2>Istorija na ovom uređaju</h2>
+<div id="histOut" class="hist"></div>
+<button id="clr" style="margin-top:10px">Obriši istoriju</button>
+</section>
+<p class="small" style="padding:16px 0">Izvori: Cleveland Clinic, Mayo Clinic, NHS, NIDDK, Bristolska skala (Lewis i Heaton 1997). Ovo je informativni alat, ne dijagnoza.</p>
+</main>
+
+<div class="sos" role="note"><strong>Puno krvi, povraćanje krvi, nesvjestica?</strong> Odmah hitna pomoć: <a id="sosN" href="tel:194">194</a> <select id="land" aria-label="Država"></select></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const cv=$('cv'),cx=cv.getContext('2d',{willReadFrequently:true});
+let src=null,tap=null,wtap=null,mode='stool',bristol=null,answers={},lastRes=null;
+
+/* ---------- colour maths ---------- */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function hsv(r,g,b){const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;
+ if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360}
+ return {h,s:mx?d/mx:0,v:mx/255}}
+function lab(r,g,b){const f=c=>{c/=255;return c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4};
+ const R=f(r),G=f(g),B=f(b);let X=(R*.4124+G*.3576+B*.1805)/.95047,Y=R*.2126+G*.7152+B*.0722,Z=(R*.0193+G*.1192+B*.9505)/1.08883;
+ const t=v=>v>0.008856?Math.cbrt(v):7.787*v+16/116;X=t(X);Y=t(Y);Z=t(Z);return {L:116*Y-16,a:500*(X-Y),b:200*(Y-Z)}}
+function classify(r,g,b){const {h,s,v}=hsv(r,g,b);const red=h>=335||h<12,mag=h>=300&&h<335;
+ if(v<0.16)return (red||mag)&&s>0.5?'tamnocrvena':'crna';
+ if(s<0.22)return v<0.38?'crna':'blijeda';
+ if(red||mag)return v<0.42?'tamnocrvena':'crvena';
+ if(h<20)return s>0.5?'crvenkasta':'smeda';
+ if(h<42)return v>0.65&&s<0.35?'blijeda':'smeda';
+ if(h<70)return v>=0.45&&s>0.35?'zuta':'smeda';
+ if(h<170)return 'zelena';
+ return 'plava'}
+const SUS=new Set(['crna','tamnocrvena','crvena','crvenkasta']);
+
+/* ---------- colour knowledge (from the project's research doc) ---------- */
+const C={
+ smeda:{n:'SMEĐA',m:'Normalna boja stolice.',base:0},
+ crna:{n:'CRNA ili vrlo tamna',m:'Moguća krv iz gornjeg dijela probave (želudac, dvanaestopalačno crijevo). Bezopasni uzroci: tablete željeza, bizmut (Pepto-Bismol, De-Nol), borovnice, crni sladić.',base:3},
+ tamnocrvena:{n:'TAMNOCRVENA (bordo)',m:'Moguća krv iz crijeva. Bezopasni uzroci: cvekla, crvene boje u hrani.',base:3},
+ crvena:{n:'CRVENA',m:'Moguća svježa krv iz donjeg dijela (hemoroidi, fisura, upala, polipi). Bezopasni uzroci: cvekla, paradajz, brusnice, crvena žele.',base:2},
+ crvenkasta:{n:'CRVENKASTOSMEĐA',m:'Između smeđe i crvene. Ne mogu sigurno isključiti krv, pa je tretiram kao moguću krv.',base:2},
+ blijeda:{n:'BLIJEDA, boje gline',m:'Možda nema dovoljno žuči: začepljenje žučnih kanala, jetra ili gušterača. Bezopasni uzroci: barijum nakon rendgena, neki antacidi.',base:2},
+ zuta:{n:'ŽUTA',m:'Moguća mast u stolici (slabija apsorpcija, gušterača, celijakija). Često od masne hrane.',base:1},
+ zelena:{n:'ZELENA',m:'Brz prolaz kroz crijeva ili zeleno povrće, boje u hrani, željezo.',base:1},
+ plava:{n:'NEOBIČNA (plavkasta ili ljubičasta)',m:'Vjerovatno sredstvo za čišćenje u vodi ili čudno svjetlo. Napravi novu sliku.',base:null}
+};
+const LV=[
+ {w:'NORMALNO',d:'Uobičajen nalaz. Ništa ne treba raditi.'},
+ {w:'PRATI',d:'Vjerovatno bezopasno. Ako traje duže od 2–3 dana ili se jave simptomi, javi se ljekaru.'},
+ {w:'LJEKAR USKORO',d:'Zakaži pregled u narednih nekoliko dana.'},
+ {w:'LJEKAR ISTI DAN',d:'Javi se ljekaru još danas. Ako je ordinacija zatvorena, idi u hitnu ambulantu.'},
+ {w:'HITNO',d:'Odmah pozovi hitnu pomoć ili idi u urgentni centar.'}];
+const ICON=[
+ '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="6"/><path d="M19 33l9 9 17-19" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 32C14 16 50 16 60 32 50 48 14 48 4 32z" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="9" fill="currentColor"/></svg>',
+ '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="6"/><path d="M32 16v17l11 7" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>',
+ '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5L61 57H3z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M32 23v17" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="32" cy="49" r="4" fill="currentColor"/></svg>',
+ '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M21 3h22l18 18v22L43 61H21L3 43V21z" fill="currentColor"/><path d="M32 15v22" stroke="#a33a00" stroke-width="8" stroke-linecap="round"/><circle cx="32" cy="48" r="5" fill="#a33a00"/></svg>',
+ '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="6"/><path d="M24 24a8 8 0 1 1 11 8c-3 2-3 4-3 7" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="48" r="4" fill="currentColor"/></svg>'];
+
+/* ---------- questions ---------- */
+const Q={
+ rf1:{t:'Vrtoglavica, nesvjestica ili ošamućenost?',rf:1},
+ rf2:{t:'Povraćanje krvi ili nečega što liči na talog kafe?',rf:1},
+ rf3:{t:'Jak bol u stomaku?',rf:1},
+ rf4:{t:'Ubrzan puls, otežano disanje, blijeda, hladna i znojna koža ili zbunjenost?',rf:1},
+ rf5:{t:'Krvari bez prestanka, puno krvi ili veliki ugrušci?',rf:1},
+ tar:{t:'Je li stolica sjajna, ljepljiva kao katran i jakog mirisa?'},
+ iron:{t:'Uzimaš li tablete željeza?'},
+ bism:{t:'Jesi li u zadnja 2 dana uzimao bizmut (Pepto-Bismol, De-Nol)?'},
+ bfood:{t:'Jesi li jeo borovnice, crni sladić ili hranu sa crnom bojom?'},
+ beet:{t:'Jesi li u zadnja 2 dana jeo cveklu, paradajz, brusnice ili hranu sa crvenom bojom?'},
+ thin:{t:'Uzimaš li lijekove za razrjeđivanje krvi ili aspirin?'},
+ jaund:{t:'Žuta koža ili bjeonjače, ili tamna mokraća?'},
+ bari:{t:'Nedavno rendgen sa barijumom ili antacidi?'},
+ fat:{t:'Je li masna, pluta i jako smrdi, više dana zaredom?'},
+ fever:{t:'Visoka temperatura ili znaci dehidracije (jaka žeđ, malo mokraće, suha usta)?'},
+ hard:{t:'Jak bol pri pražnjenju ili nisi imao stolicu duže od 3 dana?'}
+};
+function qList(cat,bt){const l=[];
+ if(SUS.has(cat))l.push('rf1','rf2','rf3','rf4');
+ if(cat==='crvena'||cat==='tamnocrvena'||cat==='crvenkasta')l.push('rf5','beet');
+ if(cat==='crna')l.push('tar','iron','bism','bfood');
+ if(SUS.has(cat))l.push('thin');
+ if(cat==='blijeda')l.push('jaund','bari');
+ if(cat==='zuta')l.push('fat');
+ if(bt>=6)l.push('fever');
+ if(bt===1)l.push('hard');
+ return l}
+const yes=k=>answers[k]===true;
+
+/* ---------- decision logic ---------- */
+function decide(res){const why=[];let lvl=null;const cat=res&&res.cat;
+ if(cat){const rf=['rf1','rf2','rf3','rf4','rf5'].some(yes);
+  if(cat==='plava'){why.push('Boja nije prepoznata kao stolica. Napravi novu sliku pri dnevnom svjetlu ili blicu, bez plave vode.')}
+  else if(SUS.has(cat)&&rf){lvl=4;why.push('Moguća krv uz crvenu zastavicu (simptom koji traži hitnu pomoć).')}
+  else if(cat==='crna'){const ex=yes('iron')||yes('bism')||yes('bfood');
+   if(yes('tar')&&!ex){lvl=4;why.push('Crna, katranasta stolica bez objašnjenja iz lijekova ili hrane: moguće krvarenje u želucu.')}
+   else if(!ex){lvl=3;why.push('Crna stolica bez objašnjenja (željezo, bizmut, hrana): tretiraj kao moguću krv.')}
+   else if(yes('tar')){lvl=3;why.push('Crna i katranasta. Željezo ili bizmut mogu zacrniti stolicu, ali katranasta tekstura traži provjeru.')}
+   else{lvl=1;why.push('Crna, ali vjerovatno od željeza, bizmuta ili hrane. Ako ostane crna 2–3 dana nakon prestanka, ljekar.')}
+   if(yes('thin')&&lvl<3){lvl=2;why.push('Uzimaš lijek za razrjeđivanje krvi: bolje provjeriti.')}}
+  else if(cat==='tamnocrvena'){if(yes('beet')){lvl=yes('thin')?2:1;why.push('Tamnocrvena, a jeo si cveklu ili crvenu hranu. Ako se ponovi 2 dana bez toga, ljekar.')}else{lvl=3;why.push('Tamnocrvena bez objašnjenja iz hrane: moguće krvarenje iz crijeva.')}}
+  else if(cat==='crvena'||cat==='crvenkasta'){if(yes('beet')){lvl=yes('thin')?2:1;why.push('Crvenkasto, a jeo si crvenu hranu. Ako se ponovi bez toga, ljekar.')}else{lvl=yes('thin')?3:2;why.push(res.partial?'Dio dodirnutog mjesta je crven: moguća krv na površini.':'Crvena nijansa bez objašnjenja iz hrane: moguća krv.');if(yes('thin'))why.push('Uz lijek za razrjeđivanje krvi bolje je javiti se danas.')}}
+  else if(cat==='blijeda'){if(yes('jaund')){lvl=3;why.push('Blijeda stolica uz žutilo ili tamnu mokraću: moguć problem sa jetrom ili žučnim kanalima.')}else if(yes('bari')){lvl=1;why.push('Blijeda, vjerovatno od barijuma ili antacida.')}else{lvl=2;why.push('Blijeda stolica, boje gline: treba provjeriti jetru i žuč.')}}
+  else if(cat==='zuta'){lvl=yes('fat')?2:1;why.push(yes('fat')?'Žuta i masna više dana: moguća slabija apsorpcija masti.':'Žuta: često od masne hrane.')}
+  else if(cat==='zelena'){lvl=1;why.push('Zelena: najčešće hrana ili brz prolaz. Ako traje više dana, ljekar.')}
+  else{lvl=0;why.push('Boja je smeđa, što je normalno.')}}
+ if(bristol){const sl=[1,1,0,0,1,1,1][bristol-1];let s=sl;
+  const t=BR[bristol-1];
+  if(bristol>=6&&cat&&SUS.has(cat)){s=3;why.push('Mekana ili vodenasta stolica sa mogućom krvi (krvavi proljev): ljekar isti dan.')}
+  else if(bristol>=6&&yes('fever')){s=3;why.push('Proljev uz temperaturu ili dehidraciju: ljekar isti dan.')}
+  else if(bristol===1&&yes('hard')){s=2;why.push('Težak zatvor uz bol ili više dana bez stolice.')}
+  else why.push('Oblik tip '+bristol+': '+t.m+'.');
+  lvl=lvl==null?s:Math.max(lvl,s)}
+ return {lvl,why}}
+
+/* ---------- image analysis ---------- */
+function region(p,r){const W=cv.width,H=cv.height,d=src.data,o=[];
+ for(let y=Math.max(0,p.y-r|0);y<Math.min(H,p.y+r);y++)for(let x=Math.max(0,p.x-r|0);x<Math.min(W,p.x+r);x++){
+  if((x-p.x)**2+(y-p.y)**2>r*r)continue;const i=(y*W+x)*4;o.push([d[i],d[i+1],d[i+2]])}return o}
+const med=a=>{const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]||0};
+function autoWhite(){const d=src.data,n=d.length/4,px=[];
+ for(let i=0;i<n;i+=3){const j=i*4;px.push([d[j],d[j+1],d[j+2],d[j]*.3+d[j+1]*.59+d[j+2]*.11])}
+ px.sort((a,b)=>b[3]-a[3]);const top=px.slice(0,Math.max(20,px.length*0.04|0));
+ const neu=top.filter(p=>hsv(p[0],p[1],p[2]).s<0.35),use=neu.length>top.length*0.3?neu:top;
+ const m=[0,1,2].map(c=>use.reduce((s,p)=>s+p[c],0)/use.length);return {ref:m,neutral:use===neu}}
+function analyze(){if(!src||!tap)return null;
+ const r=Math.max(6,Math.min(cv.width,cv.height)*0.03),warn=[];
+ let ref,auto=false;
+ if(wtap){const w=region(wtap,r*1.3);ref=[0,1,2].map(c=>med(w.map(p=>p[c])))}
+ else{const a=autoWhite();ref=a.ref;auto=true;if(!a.neutral)warn.push('Nisam našao bijelu površinu, pa je korekcija svjetla gruba. Stavi bijeli papir u kadar i dodirni ga (dugme „Bijelu šolju ili papir“).')}
+ const refL=ref[0]*.3+ref[1]*.59+ref[2]*.11,rs=hsv(...ref).s;
+ if(refL<100)warn.push('Slika je tamna. Upali svjetlo ili blic i uslikaj ponovo.');
+ if(wtap&&rs>0.3)warn.push('Mjesto koje si označio kao bijelo nije baš bijelo. Provjeri da li si dodirnuo šolju ili papir.');
+ const g=ref.map(v=>clamp(235/Math.max(v,1),0.55,1.9));
+ const px=region(tap,r).map(p=>p.map((v,c)=>clamp(v*g[c],0,255))).filter(p=>{const q=hsv(...p);return !(q.v>0.93&&q.s<0.15)});
+ if(px.length<10)return {err:'Na tom mjestu je samo odsjaj. Dodirni drugi dio stolice.'};
+ const m=[0,1,2].map(c=>med(px.map(p=>p[c])));
+ let cat=classify(...m),partial=false;
+ const redN=px.filter(p=>{const k=classify(...p);return k==='crvena'||k==='tamnocrvena'}).length/px.length;
+ if(!SUS.has(cat)&&redN>=0.12){cat='crvena';partial=true}
+ const Ls=px.map(p=>p[0]*.3+p[1]*.59+p[2]*.11),mean=Ls.reduce((a,b)=>a+b,0)/Ls.length,sd=Math.sqrt(Ls.reduce((a,b)=>a+(b-mean)**2,0)/Ls.length);
+ if(sd>45)warn.push('Dodirnuto mjesto nije ujednačeno (ivica, sjena ili odsjaj). Probaj dodirnuti sredinu stolice.');
+ if(cat==='plava')warn.push('Plavkasta nijansa: možda sredstvo u vodi WC šolje.');
+ const corr=Math.max(...g)/Math.min(...g);
+ return {m,cat,partial,redN,lab:lab(...m),warn,auto,corr}}
+
+/* ---------- drawing ---------- */
+function paint(){if(!src)return;cx.putImageData(src,0,0);const r=Math.max(6,Math.min(cv.width,cv.height)*0.03);
+ const ring=(p,rad,sq)=>{cx.lineWidth=Math.max(3,cv.width/250);for(const [c,dsh] of [['#000',[]],['#fff',[8,8]]]){cx.strokeStyle=c;cx.setLineDash(dsh);cx.beginPath();sq?cx.rect(p.x-rad,p.y-rad,rad*2,rad*2):cx.arc(p.x,p.y,rad,0,7);cx.stroke()}cx.setLineDash([])};
+ if(tap)ring(tap,r);if(wtap)ring(wtap,r*1.3,true)}
+function load(image,note){const mx=1100,s=Math.min(1,mx/Math.max(image.width,image.height));
+ cv.width=Math.round(image.width*s);cv.height=Math.round(image.height*s);cx.drawImage(image,0,0,cv.width,cv.height);
+ src=cx.getImageData(0,0,cv.width,cv.height);tap=null;wtap=null;answers={};$('demoNote').textContent=note||'';setMode('stool');paint();run()}
+function fileIn(e){const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{load(im,'');URL.revokeObjectURL(u)};im.onerror=()=>{$('hint').textContent='Ne mogu otvoriti tu sliku. Probaj drugu (JPEG ili PNG).'};im.src=u;$('demo').value='';e.target.value=''}
+$('cam').addEventListener('change',fileIn);$('pick').addEventListener('change',fileIn);
+function setMode(m){mode=m;$('mStool').setAttribute('aria-pressed',m==='stool');$('mWhite').setAttribute('aria-pressed',m==='white');hint()}
+function hint(){$('hint').textContent=!src?'Izaberi sliku ili probni uzorak.':mode==='white'?'Dodirni bijeli dio šolje ili bijeli papir. To popravlja boju svjetla.':tap?'Možeš dodirnuti drugo mjesto. Krug pokazuje šta je izmjereno.':'Dodirni stolicu na slici.'}
+$('mStool').onclick=()=>setMode('stool');$('mWhite').onclick=()=>setMode('white');
+cv.addEventListener('click',e=>{if(!src)return;const b=cv.getBoundingClientRect(),p={x:(e.clientX-b.left)*cv.width/b.width,y:(e.clientY-b.top)*cv.height/b.height};
+ if(mode==='white'){wtap=p;setMode('stool')}else tap=p;paint();run()});
+
+/* ---------- demo samples (drawn, not real photos) ---------- */
+const DEMO=[
+ {l:'Smeđa, normalna',c:[120,72,38],b:4},
+ {l:'Tamnosmeđa',c:[70,42,24],b:3},
+ {l:'Crna, katranasta',c:[28,24,22],b:4},
+ {l:'Tamnocrvena (bordo)',c:[95,18,22],b:5},
+ {l:'Smeđa sa svijetlocrvenom krvi',c:[120,72,38],p:[200,22,28],b:3},
+ {l:'Blijeda, boje gline',c:[205,190,160],b:4},
+ {l:'Žuta, masna',c:[200,160,40],b:6},
+ {l:'Zelena',c:[70,110,40],b:6},
+ {l:'Smeđa pod žutom sijalicom',c:[120,72,38],w:1,b:4}];
+$('demo').innerHTML+=DEMO.map((d,i)=>`<option value="${i}">${d.l}</option>`).join('');
+function demo(i){const d=DEMO[i],c=document.createElement('canvas');c.width=900;c.height=640;const k=c.getContext('2d');
+ k.fillStyle='#8d949c';k.fillRect(0,0,900,640);
+ let gr=k.createRadialGradient(450,300,60,450,330,420);gr.addColorStop(0,'#fbfbfb');gr.addColorStop(1,'#d4d6d8');k.fillStyle=gr;k.beginPath();k.ellipse(450,330,410,300,0,0,7);k.fill();
+ k.fillStyle='rgba(196,210,214,.55)';k.beginPath();k.ellipse(450,370,250,170,0,0,7);k.fill();
+ const col=`rgb(${d.c})`;k.lineCap='round';k.strokeStyle=col;k.lineWidth=74;k.beginPath();k.moveTo(300,400);k.bezierCurveTo(360,300,520,450,600,340);k.stroke();
+ k.strokeStyle='rgba(255,255,255,.12)';k.lineWidth=14;k.beginPath();k.moveTo(300,382);k.bezierCurveTo(360,282,520,432,600,322);k.stroke();
+ if(d.p){k.fillStyle=`rgb(${d.p})`;k.beginPath();k.ellipse(452,378,46,22,-0.2,0,7);k.fill()}
+ const id=k.getImageData(0,0,900,640),a=id.data;let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let j=0;j<a.length;j+=4){const n=(rnd()-0.5)*14;a[j]+=n;a[j+1]+=n;a[j+2]+=n;if(d.w){a[j+1]*=0.86;a[j+2]*=0.62}}
+ k.putImageData(id,0,0);
+ load(c,'Probni uzorak: nacrtana slika, ne prava fotografija.'+(d.w?' Slika je namjerno požutjela da se vidi korekcija svjetla.':''));
+ tap={x:452,y:378};bristol=d.b;renderBris();paint();run()}
+$('demo').addEventListener('change',e=>{if(e.target.value!=='')demo(+e.target.value)});
+
+/* ---------- Bristol picker ---------- */
+const BR=[
+ {d:'Odvojene tvrde grudice, kao orasi',m:'težak zatvor'},
+ {d:'Kao kobasica, ali kvrgava',m:'zatvor'},
+ {d:'Kobasica sa pukotinama',m:'normalno'},
+ {d:'Glatka i meka, kao zmija',m:'idealno'},
+ {d:'Meki komadi jasnih ivica',m:'blago ubrzan prolaz, možda malo vlakana'},
+ {d:'Pahuljasti komadi, kašasto',m:'blagi proljev'},
+ {d:'Vodenasto, bez čvrstih dijelova',m:'proljev, pazi na tečnost'}];
+const SH=[
+ '<circle cx="22" cy="30" r="9"/><circle cx="46" cy="22" r="8"/><circle cx="66" cy="34" r="9"/><circle cx="92" cy="24" r="8"/><circle cx="114" cy="33" r="9"/>',
+ [24,42,60,78,96,114].map((x,i)=>`<circle cx="${x}" cy="${28+(i%2?-3:3)}" r="13"/>`).join(''),
+ '<rect x="10" y="16" width="120" height="24" rx="12"/><path d="M40 17l5 9-4 6M72 17l-4 8 5 7M100 39l4-9-3-7" stroke="var(--bg)" stroke-width="3" fill="none"/>',
+ '<path d="M14 36C40 10 70 46 126 20" stroke="currentColor" stroke-width="20" stroke-linecap="round" fill="none"/>',
+ '<ellipse cx="28" cy="30" rx="18" ry="11"/><ellipse cx="72" cy="26" rx="20" ry="12"/><ellipse cx="114" cy="31" rx="16" ry="10"/>',
+ '<path d="M12 34l6-12 8 5 6-10 9 8 5-6 4 12 8 3-8 8-12-2-10 6-8-6z"/><path d="M76 30l7-11 8 6 9-8 6 9 9-2-2 11 8 7-12 4-9-4-10 5-6-8z"/>',
+ '<path d="M8 38c14-10 22 2 36-4s20-10 34-2 24 6 34-2 18 2 20 8c-30 10-90 10-124 0z"/><circle cx="40" cy="24" r="2"/><circle cx="96" cy="22" r="2"/>'];
+function renderBris(){$('bris').innerHTML=BR.map((b,i)=>`<button data-b="${i+1}" aria-pressed="${bristol===i+1}"><svg viewBox="0 0 140 54" fill="currentColor" aria-hidden="true">${SH[i]}</svg><strong>Tip ${i+1}</strong><span>${b.d}</span></button>`).join('')+`<button data-b="0" aria-pressed="${!bristol}"><strong>Ne znam / preskoči</strong><span>Rezultat samo po boji</span></button>`}
+$('bris').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bristol=+b.dataset.b||null;renderBris();run()});
+
+/* ---------- render ---------- */
+function word(L,a,b){return [
+ L<20?'vrlo tamna':L<40?'tamna':L<65?'srednje svijetla':'svijetla',
+ a>30?'jako crvenkasta':a>15?'umjereno crvenkasta':a>5?'blago crvenkasta':a<-5?'zelenkasta':'bez crvene nijanse',
+ b>30?'jako žućkasta':b>15?'umjereno žućkasta':b>5?'blago žućkasta':b<-5?'plavkasta':'bez žute nijanse']}
+function run(){hint();const res=analyze();lastRes=res&&!res.err?res:null;
+ if(!res){$('colorOut').innerHTML='<p class="small">Dodirni stolicu na slici.</p>'}
+ else if(res.err){$('colorOut').innerHTML=`<p><strong>${res.err}</strong></p>`}
+ else{const c=C[res.cat],L=res.lab,w=word(L.L,L.a,L.b),pct=v=>clamp(v,0,100);
+  $('colorOut').innerHTML=`<div class="colorbox"><div class="sw" style="background:rgb(${res.m.map(Math.round)})" role="img" aria-label="Uzorak izmjerene boje"></div><div>
+  <div class="cname">${c.n}${SUS.has(res.cat)?' · MOGUĆA KRV':''}</div><p style="margin:6px 0 0">${c.m}</p></div></div>
+  <div class="bars">
+  <div class="bar"><span>Svjetlina</span><i><b style="width:${pct(L.L)}%"></b></i><em>${w[0]}</em></div>
+  <div class="bar"><span>Crvenilo</span><i><b style="width:${pct(L.a*1.6)}%"></b></i><em>${w[1]}</em></div>
+  <div class="bar"><span>Žutilo</span><i><b style="width:${pct(L.b*1.6)}%"></b></i><em>${w[2]}</em></div></div>
+  ${res.redN>0.02&&!SUS.has(classify(...res.m))?`<p class="small">Crvenih tačaka u krugu: oko ${Math.round(res.redN*100)}%.</p>`:''}
+  <p class="small">Korekcija svjetla: ${res.auto?'automatska, prema najsvjetlijem dijelu slike':'prema bijeloj tački koju si označio'}${res.corr>1.25?' (svjetlo je bilo jako obojeno)':''}.</p>
+  ${res.warn.length?`<ul class="warn">${res.warn.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}`}
+ const ql=qList(lastRes&&lastRes.cat,bristol);
+ $('qOut').innerHTML=ql.length?`<p style="margin:0 0 6px">${lastRes&&SUS.has(lastRes.cat)?'Boja liči na moguću krv. Odgovori na pitanja; neodgovorena se računaju kao „ne“ za objašnjenja, pa je rezultat strožiji dok ne odgovoriš.':'Odgovori ako se odnosi na tebe.'}</p>`+ql.map(k=>`<div class="q${Q[k].rf?' rf':''}"><span>${Q[k].t}</span><div class="yn"><button data-q="${k}" data-v="1" aria-pressed="${answers[k]===true}">Da</button><button data-q="${k}" data-v="0" aria-pressed="${answers[k]===false}">Ne</button></div></div>`).join(''):'<p class="small">Za ovaj nalaz nema dodatnih pitanja.</p>';
+ const dec=decide(lastRes);const open=ql.filter(k=>answers[k]===undefined).length;
+ if(dec.lvl==null){$('final').innerHTML=`<div class="verdict Lx">${ICON[5]}<div><div class="lv">NEMA PROCJENE</div><div class="do">${dec.why[0]||'Dodirni stolicu na slici ili izaberi oblik.'}</div></div></div>`}
+ else{const v=LV[dec.lvl];$('final').innerHTML=`<div class="verdict L${dec.lvl}">${ICON[dec.lvl]}<div><div class="lv">${v.w}</div><div class="do">${v.d}</div></div></div>
+  <ul class="reasons">${dec.why.map(x=>`<li>${x}</li>`).join('')}</ul>${open?`<p class="small">Neodgovorenih pitanja: ${open}.</p>`:''}`;
+  if(dec.lvl===4)try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
+ lastDec=dec}
+let lastDec=null;
+$('qOut').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const k=b.dataset.q,v=b.dataset.v==='1';answers[k]=answers[k]===v?undefined:v;run()});
+
+/* ---------- history (this device only) ---------- */
+const HK='stolica.istorija.v1';
+const getH=()=>{try{return JSON.parse(localStorage.getItem(HK))||[]}catch(e){return []}};
+const day=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function renderH(){const h=getH();
+ if(!h.length){$('histOut').innerHTML='<p class="small">Još ništa nije sačuvano. Istorija pomaže da se vidi ponavlja li se promjena (boja 3 dana, oblik ili krv 3 sedmice).</p>';return}
+ const now=Date.now(),last3=new Set(h.filter(x=>x.c&&x.c!=='smeda'&&now-x.t<3*864e5).map(x=>day(x.t)+x.c));
+ const rep={};h.filter(x=>x.c&&x.c!=='smeda'&&now-x.t<3*864e5).forEach(x=>{rep[x.c]=(rep[x.c]||new Set()).add(day(x.t))});
+ const alert=Object.entries(rep).filter(([,s])=>s.size>=3).map(([c])=>`<p><strong>Ista promjena boje (${C[c].n}) 3 dana zaredom: javi se ljekaru.</strong></p>`).join('');
+ $('histOut').innerHTML=alert+h.slice().reverse().slice(0,30).map(x=>{const d=new Date(x.t);return `<div><strong>${d.getDate()}.${d.getMonth()+1}. ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</strong><span>${x.c?C[x.c].n:'boja nije mjerena'}${x.b?' · tip '+x.b:''} · ${x.l==null?'bez procjene':LV[x.l].w}${x.demo?' · probni uzorak':''}</span></div>`}).join('')}
+$('save').onclick=()=>{if(!lastDec||(lastDec.lvl==null&&!bristol)){$('saved').textContent='Nema šta sačuvati.';return}
+ const h=getH();h.push({t:Date.now(),c:lastRes?lastRes.cat:null,b:bristol,l:lastDec.lvl,demo:!!$('demoNote').textContent});
+ try{localStorage.setItem(HK,JSON.stringify(h.slice(-300)));$('saved').textContent='Sačuvano.'}catch(e){$('saved').textContent='Ovaj preglednik ne dozvoljava čuvanje.'}renderH()};
+$('clr').onclick=()=>{if($('clr').dataset.sure){try{localStorage.removeItem(HK)}catch(e){}delete $('clr').dataset.sure;$('clr').textContent='Obriši istoriju';renderH()}else{$('clr').dataset.sure=1;$('clr').textContent='Sigurno? Dodirni opet'}};
+
+const LAND=[['Srbija','194'],['Bosna i Hercegovina','124'],['Hrvatska','194'],['Crna Gora','124'],['Sjeverna Makedonija','194'],['Slovenija','112'],['Austrija','144'],['Njemačka','112'],['Švajcarska','144'],['Druga zemlja EU','112'],['SAD i Kanada','911'],['Velika Britanija','999'],['Australija','000']];
+$('land').innerHTML=LAND.map((l,i)=>`<option value="${i}">${l[0]}</option>`).join('');
+const setLand=i=>{const n=LAND[i][1];$('sosN').textContent=n;$('sosN').href='tel:'+n;$('land').value=String(i)};
+let li=0;try{li=+(localStorage.getItem('stolica.drzava')||0)||0}catch(e){}setLand(li<LAND.length?li:0);
+$('land').addEventListener('change',e=>{setLand(+e.target.value);try{localStorage.setItem('stolica.drzava',e.target.value)}catch(x){}});
+renderBris();renderH();demo(0);$('demo').value='0';
+}
+</script>
+</body>
+</html>

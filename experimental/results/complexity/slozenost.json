@@ -1,0 +1,52 @@
+{
+ "rows": [
+  {
+   "n": 8,
+   "unionAreaExact_ms": 0.027399056438356165,
+   "coverageGeometry_ms": 0.3460923552479815,
+   "polygonIsSimple_ms": 0.00026968479877023763,
+   "simple": true
+  },
+  {
+   "n": 16,
+   "unionAreaExact_ms": 0.13771322900413036,
+   "coverageGeometry_ms": 0.8864545840707965,
+   "polygonIsSimple_ms": 0.0008785248446477418,
+   "simple": true
+  },
+  {
+   "n": 32,
+   "unionAreaExact_ms": 0.6640706084070795,
+   "coverageGeometry_ms": 1.6887123988764048,
+   "polygonIsSimple_ms": 0.00301900835253746,
+   "simple": true
+  },
+  {
+   "n": 64,
+   "unionAreaExact_ms": 3.3943156179775285,
+   "coverageGeometry_ms": 3.483994137931038,
+   "polygonIsSimple_ms": 0.011088225864872863,
+   "simple": true
+  },
+  {
+   "n": 128,
+   "unionAreaExact_ms": 20.561091733333342,
+   "coverageGeometry_ms": 7.320014536585371,
+   "polygonIsSimple_ms": 0.042202274581516444,
+   "simple": true
+  },
+  {
+   "n": 256,
+   "unionAreaExact_ms": 140.04247033333317,
+   "coverageGeometry_ms": 14.249734272727272,
+   "polygonIsSimple_ms": 0.17228598220436317,
+   "simple": true
+  }
+ ],
+ "nagib_zadnje_3_tacke": {
+  "unionAreaExact": 2.683299943392524,
+  "coverageGeometry": 1.0160604573582428,
+  "polygonIsSimple": 1.9788524340885358
+ },
+ "napomena": "nagib log(vrijeme)/log(n): O(n^3) daje oko 3, O(n^2 log n) oko 2,1–2,3, O(n^2) oko 2"
+}

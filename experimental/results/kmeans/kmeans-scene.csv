@@ -1,0 +1,933 @@
+set,mrlja,udio_mrlje,tacaka,rep,mrlja_u_krugovima_pct,produkcija_sumnjiva,kmeans_sumnjiva_grupa,kmeans_udio_sumnjive_pct,kmeans_grupe,iteracije,osnova
+E9,crvena,0,1,0,0,0,0,0,smeda:34 smeda:33 smeda:33,9,
+E9,crvena,0,1,1,0,0,0,0,smeda:35 smeda:35 smeda:30,15,
+E9,crvena,0,1,2,0,0,0,0,smeda:34 smeda:33 smeda:33,17,
+E9,crvena,0,1,3,0,0,0,0,smeda:38 smeda:32 smeda:31,9,
+E9,crvena,0,1,4,0,0,0,0,smeda:37 smeda:32 smeda:31,16,
+E9,crvena,0,1,5,0,0,0,0,smeda:37 smeda:34 smeda:29,14,
+E9,crvena,0,1,6,0,0,0,0,smeda:38 smeda:33 smeda:29,14,
+E9,crvena,0,1,7,0,0,0,0,smeda:34 smeda:33 smeda:33,13,
+E9,crvena,0,1,8,0,0,0,0,smeda:35 smeda:33 smeda:32,14,
+E9,crvena,0,1,9,0,0,0,0,smeda:39 smeda:31 smeda:30,12,
+E9,crvena,0,1,10,0,0,0,0,smeda:36 smeda:35 smeda:29,20,
+E9,crvena,0,1,11,0,0,0,0,smeda:36 smeda:34 smeda:30,18,
+E9,crvena,0,1,12,0,0,0,0,smeda:40 smeda:31 smeda:30,11,
+E9,crvena,0,1,13,0,0,0,0,smeda:38 smeda:35 smeda:27,25,
+E9,crvena,0,1,14,0,0,0,0,smeda:37 smeda:32 smeda:32,11,
+E9,crvena,0,1,15,0,0,0,0,smeda:39 smeda:31 smeda:30,11,
+E9,crvena,0,1,16,0,0,0,0,smeda:34 smeda:34 smeda:32,11,
+E9,crvena,0,1,17,0,0,0,0,smeda:34 smeda:33 smeda:33,12,
+E9,crvena,0,1,18,0,0,0,0,smeda:35 smeda:32 smeda:32,11,
+E9,crvena,0,1,19,0,0,0,0,smeda:36 smeda:35 smeda:29,10,
+E9,crvena,0,1,20,0,0,0,0,smeda:38 smeda:33 smeda:29,9,
+E9,crvena,0,1,21,0,0,0,0,smeda:39 smeda:33 smeda:28,14,
+E9,crvena,0,1,22,0,0,0,0,smeda:37 smeda:34 smeda:29,9,
+E9,crvena,0,1,23,0,0,0,0,smeda:34 smeda:34 smeda:32,16,
+E9,crvena,0,1,24,0,0,0,0,smeda:36 smeda:35 smeda:30,9,
+E9,crvena,0,2,0,0,0,0,0,smeda:36 smeda:36 smeda:28,34,
+E9,crvena,0,2,1,0,0,0,0,smeda:37 smeda:35 smeda:28,13,
+E9,crvena,0,2,2,0,0,0,0,smeda:36 smeda:35 smeda:29,19,
+E9,crvena,0,2,3,0,0,0,0,smeda:39 smeda:32 smeda:29,12,
+E9,crvena,0,2,4,0,0,0,0,smeda:35 smeda:33 smeda:33,16,
+E9,crvena,0,2,5,0,0,0,0,smeda:35 smeda:33 smeda:32,12,
+E9,crvena,0,2,6,0,0,0,0,smeda:36 smeda:33 smeda:30,16,
+E9,crvena,0,2,7,0,0,0,0,smeda:36 smeda:33 smeda:31,31,
+E9,crvena,0,2,8,0,0,0,0,smeda:35 smeda:34 smeda:31,50,
+E9,crvena,0,2,9,0,0,0,0,smeda:38 smeda:33 smeda:30,9,
+E9,crvena,0,2,10,0,0,0,0,smeda:36 smeda:33 smeda:32,11,
+E9,crvena,0,2,11,0,0,0,0,smeda:38 smeda:32 smeda:30,12,
+E9,crvena,0,2,12,0,0,0,0,smeda:34 smeda:34 smeda:32,13,
+E9,crvena,0,2,13,0,0,0,0,smeda:36 smeda:33 smeda:31,12,
+E9,crvena,0,2,14,0,0,0,0,smeda:36 smeda:34 smeda:30,12,
+E9,crvena,0,2,15,0,0,0,0,smeda:35 smeda:33 smeda:33,17,
+E9,crvena,0,2,16,0,0,0,0,smeda:35 smeda:34 smeda:31,31,
+E9,crvena,0,2,17,0,0,0,0,smeda:37 smeda:32 smeda:30,46,
+E9,crvena,0,2,18,0,0,0,0,smeda:35 smeda:34 smeda:30,9,
+E9,crvena,0,2,19,0,0,0,0,smeda:36 smeda:34 smeda:31,42,
+E9,crvena,0,2,20,0,0,0,0,smeda:34 smeda:34 smeda:32,12,
+E9,crvena,0,2,21,0,0,0,0,smeda:93 blijeda:4 blijeda:3,8,
+E9,crvena,0,2,22,0,0,0,0,smeda:37 smeda:36 smeda:27,19,
+E9,crvena,0,2,23,0,0,0,0,smeda:36 smeda:33 smeda:31,12,
+E9,crvena,0,2,24,0,0,0,0,smeda:37 smeda:32 smeda:31,11,
+E9,crvena,0,3,0,0,0,0,0,smeda:53 smeda:47 blijeda:0,14,
+E9,crvena,0,3,1,0,0,0,0,smeda:37 smeda:33 smeda:30,28,
+E9,crvena,0,3,2,0,0,0,0,smeda:37 smeda:34 smeda:30,17,
+E9,crvena,0,3,3,0,0,0,0,smeda:37 smeda:33 smeda:30,11,
+E9,crvena,0,3,4,0,0,0,0,smeda:36 smeda:35 smeda:29,18,
+E9,crvena,0,3,5,0,0,0,0,smeda:38 smeda:32 smeda:30,15,
+E9,crvena,0,3,6,0,0,0,0,smeda:35 smeda:34 smeda:31,23,
+E9,crvena,0,3,7,0,0,0,0,smeda:35 smeda:35 smeda:30,35,
+E9,crvena,0,3,8,0,0,0,0,smeda:38 smeda:34 smeda:28,13,
+E9,crvena,0,3,9,0,0,0,0,smeda:36 smeda:33 smeda:31,34,
+E9,crvena,0,3,10,0,0,0,0,smeda:36 smeda:33 smeda:32,10,
+E9,crvena,0,3,11,0,0,0,0,smeda:36 smeda:34 smeda:30,12,
+E9,crvena,0,3,12,0,0,0,0,smeda:36 smeda:35 smeda:29,19,
+E9,crvena,0,3,13,0,0,0,0,smeda:35 smeda:34 smeda:30,22,
+E9,crvena,0,3,14,0,0,0,0,smeda:35 smeda:33 smeda:32,12,
+E9,crvena,0,3,15,0,0,0,0,smeda:52 smeda:48 blijeda:0,12,
+E9,crvena,0,3,16,0,0,0,0,smeda:36 smeda:32 smeda:32,18,
+E9,crvena,0,3,17,0,0,0,0,smeda:35 smeda:35 smeda:29,14,
+E9,crvena,0,3,18,0,0,0,0,smeda:41 smeda:32 smeda:27,31,
+E9,crvena,0,3,19,0,0,0,0,smeda:36 smeda:35 smeda:28,15,
+E9,crvena,0,3,20,0,0,0,0,smeda:53 smeda:46 blijeda:1,12,
+E9,crvena,0,3,21,0,0,0,0,smeda:35 smeda:34 smeda:31,24,
+E9,crvena,0,3,22,0,0,0,0,smeda:37 smeda:36 smeda:27,19,
+E9,crvena,0,3,23,0,0,0,0,smeda:36 smeda:34 smeda:31,12,
+E9,crvena,0,3,24,0,0,0,0,smeda:37 smeda:34 smeda:29,9,
+E9,crvena,0,5,0,0,0,0,0,smeda:38 smeda:35 smeda:28,27,
+E9,crvena,0,5,1,0,0,0,0,smeda:39 smeda:32 smeda:29,18,
+E9,crvena,0,5,2,0,0,0,0,smeda:34 smeda:33 smeda:33,16,
+E9,crvena,0,5,3,0,0,0,0,smeda:37 smeda:35 smeda:28,14,
+E9,crvena,0,5,4,0,0,0,0,smeda:37 smeda:34 smeda:30,16,
+E9,crvena,0,5,5,0,0,0,0,smeda:37 smeda:33 smeda:31,16,
+E9,crvena,0,5,6,0,0,0,0,smeda:38 smeda:32 smeda:30,32,
+E9,crvena,0,5,7,0,0,0,0,smeda:35 smeda:33 smeda:31,30,
+E9,crvena,0,5,8,0,0,0,0,smeda:34 smeda:34 smeda:32,13,
+E9,crvena,0,5,9,0,0,0,0,smeda:38 smeda:33 smeda:29,23,
+E9,crvena,0,5,10,0,0,0,0,smeda:36 smeda:33 smeda:31,13,
+E9,crvena,0,5,11,0,0,0,0,smeda:35 smeda:34 smeda:30,15,
+E9,crvena,0,5,12,0,0,0,0,smeda:34 smeda:34 smeda:32,13,
+E9,crvena,0,5,13,0,0,0,0,smeda:35 smeda:34 smeda:31,34,
+E9,crvena,0,5,14,0,0,0,0,smeda:36 smeda:32 smeda:32,31,
+E9,crvena,0,5,15,0,0,0,0,smeda:37 smeda:33 smeda:30,24,
+E9,crvena,0,5,16,0,0,0,0,smeda:36 smeda:35 smeda:29,49,
+E9,crvena,0,5,17,0,0,0,0,smeda:36 smeda:35 smeda:29,10,
+E9,crvena,0,5,18,0,0,0,0,smeda:40 smeda:31 smeda:29,13,
+E9,crvena,0,5,19,0,0,0,0,smeda:38 smeda:31 smeda:31,27,
+E9,crvena,0,5,20,0,0,0,0,smeda:35 smeda:35 smeda:30,13,
+E9,crvena,0,5,21,0,0,0,0,smeda:36 smeda:33 smeda:31,12,
+E9,crvena,0,5,22,0,0,0,0,smeda:38 smeda:31 smeda:31,12,
+E9,crvena,0,5,23,0,0,0,0,smeda:38 smeda:33 smeda:29,23,
+E9,crvena,0,5,24,0,0,0,0,smeda:35 smeda:35 smeda:30,25,
+E9,crvena,0.05,1,0,0,0,0,0,smeda:36 smeda:34 smeda:30,15,
+E9,crvena,0.05,1,1,0,0,0,0,smeda:37 smeda:34 smeda:29,11,
+E9,crvena,0.05,1,2,0,0,0,0,smeda:39 smeda:33 smeda:28,9,
+E9,crvena,0.05,1,3,0,0,0,0,smeda:38 smeda:34 smeda:28,17,
+E9,crvena,0.05,1,4,48.7,1,1,48.5,crvena:49 smeda:28 smeda:23,8,
+E9,crvena,0.05,1,5,0,0,0,0,smeda:36 smeda:33 smeda:31,20,
+E9,crvena,0.05,1,6,0,0,0,0,smeda:33 smeda:33 smeda:33,10,
+E9,crvena,0.05,1,7,0,0,0,0,smeda:37 smeda:33 smeda:30,11,
+E9,crvena,0.05,1,8,48.3,1,1,46.1,crvena:46 smeda:31 smeda:23,11,
+E9,crvena,0.05,1,9,0,0,0,0,smeda:35 smeda:35 smeda:30,9,
+E9,crvena,0.05,1,10,0,0,0,0,smeda:34 smeda:34 smeda:32,12,
+E9,crvena,0.05,1,11,0,0,0,0,smeda:39 smeda:31 smeda:30,18,
+E9,crvena,0.05,1,12,48.1,1,1,46.9,smeda:53 crvena:24 crvena:23,7,
+E9,crvena,0.05,1,13,0,0,0,0,smeda:37 smeda:34 smeda:29,12,
+E9,crvena,0.05,1,14,0,0,0,0,smeda:38 smeda:31 smeda:31,9,
+E9,crvena,0.05,1,15,45.9,1,1,46.3,crvena:46 smeda:31 smeda:22,8,
+E9,crvena,0.05,1,16,0,0,0,0,smeda:36 smeda:34 smeda:30,31,
+E9,crvena,0.05,1,17,0,0,0,0,smeda:38 smeda:33 smeda:29,12,
+E9,crvena,0.05,1,18,0,0,0,0,smeda:34 smeda:33 smeda:33,12,
+E9,crvena,0.05,1,19,0,0,0,0,smeda:37 smeda:35 smeda:29,13,
+E9,crvena,0.05,1,20,0,0,0,0,smeda:35 smeda:33 smeda:32,11,
+E9,crvena,0.05,1,21,9,1,1,9.4,smeda:48 smeda:42 crvena:9,10,
+E9,crvena,0.05,1,22,0.1,0,0,0,smeda:38 smeda:33 smeda:29,31,
+E9,crvena,0.05,1,23,0,0,0,0,smeda:36 smeda:32 smeda:32,47,
+E9,crvena,0.05,1,24,0,0,0,0,smeda:36 smeda:33 smeda:31,14,
+E9,crvena,0.05,2,0,11.4,1,1,11,smeda:89 crvena:6 crvena:5,6,
+E9,crvena,0.05,2,1,15.6,1,1,14.7,smeda:85 crvena:9 crvena:6,6,
+E9,crvena,0.05,2,2,24.5,1,1,23.8,smeda:76 crvena:12 crvena:12,7,
+E9,crvena,0.05,2,3,20.1,1,1,20.4,smeda:80 crvena:11 crvena:9,7,
+E9,crvena,0.05,2,4,1.7,0,1,1.1,smeda:52 smeda:47 crvena:1,10,
+E9,crvena,0.05,2,5,0,0,0,0,smeda:38 smeda:32 smeda:30,20,
+E9,crvena,0.05,2,6,23.8,1,1,23.5,smeda:77 crvena:12 crvena:11,4,
+E9,crvena,0.05,2,7,21.9,1,1,21.1,smeda:79 crvena:11 crvena:10,6,
+E9,crvena,0.05,2,8,15.9,1,1,15.6,smeda:84 crvena:8 crvena:7,6,
+E9,crvena,0.05,2,9,0,0,0,0,smeda:37 smeda:32 smeda:31,12,
+E9,crvena,0.05,2,10,0,0,0,0,smeda:40 smeda:32 smeda:28,16,
+E9,crvena,0.05,2,11,0,0,0,0,smeda:36 smeda:33 smeda:31,18,
+E9,crvena,0.05,2,12,3.6,1,1,3,smeda:50 smeda:47 crvena:3,16,
+E9,crvena,0.05,2,13,34,1,1,33.4,smeda:67 crvena:17 crvena:16,8,
+E9,crvena,0.05,2,14,15.1,1,1,15.3,smeda:85 crvena:8 crvena:8,5,
+E9,crvena,0.05,2,15,10.5,1,1,10.5,smeda:89 crvena:5 crvena:5,3,
+E9,crvena,0.05,2,16,13.2,1,1,12.7,smeda:87 crvena:7 crvena:6,6,
+E9,crvena,0.05,2,17,0,0,0,0,smeda:36 smeda:33 smeda:31,13,
+E9,crvena,0.05,2,18,22.9,1,1,21.8,smeda:78 crvena:11 crvena:11,5,
+E9,crvena,0.05,2,19,0,0,0,0,smeda:39 smeda:32 smeda:29,13,
+E9,crvena,0.05,2,20,18.9,1,1,19.2,smeda:81 crvena:10 crvena:9,9,
+E9,crvena,0.05,2,21,0,0,0,0,smeda:34 smeda:34 smeda:32,14,
+E9,crvena,0.05,2,22,0,0,0,0,smeda:38 smeda:34 smeda:28,10,
+E9,crvena,0.05,2,23,17.3,1,1,16.5,smeda:45 smeda:38 crvena:17,16,
+E9,crvena,0.05,2,24,7.1,1,1,6.3,smeda:94 crvena:3 crvena:3,7,
+E9,crvena,0.05,3,0,7.4,1,1,7.5,smeda:92 crvena:4 crvena:4,9,
+E9,crvena,0.05,3,1,1.4,0,1,1.5,smeda:50 smeda:49 crvena:1,24,
+E9,crvena,0.05,3,2,16.1,1,1,15.5,smeda:85 crvena:8 crvena:7,6,
+E9,crvena,0.05,3,3,0,0,1,0,smeda:52 smeda:48 crvena:0,12,
+E9,crvena,0.05,3,4,0,0,0,0,smeda:36 smeda:32 smeda:32,19,
+E9,crvena,0.05,3,5,14.6,1,1,14.1,smeda:86 crvena:7 crvena:7,6,
+E9,crvena,0.05,3,6,0,0,0,0,smeda:41 smeda:32 smeda:27,18,
+E9,crvena,0.05,3,7,17.9,1,1,17.6,smeda:82 crvena:9 crvena:9,2,
+E9,crvena,0.05,3,8,15.3,1,1,15.1,smeda:85 crvena:8 crvena:7,9,
+E9,crvena,0.05,3,9,12.7,1,1,12,smeda:88 crvena:6 crvena:6,10,
+E9,crvena,0.05,3,10,0,0,0,0,smeda:35 smeda:33 smeda:32,32,
+E9,crvena,0.05,3,11,2.4,1,1,2.1,smeda:51 smeda:46 crvena:2,14,
+E9,crvena,0.05,3,12,0,0,0,0,smeda:35 smeda:33 smeda:32,22,
+E9,crvena,0.05,3,13,6.2,1,1,6.3,smeda:94 crvena:3 crvena:3,6,
+E9,crvena,0.05,3,14,23.4,1,1,23.2,smeda:77 crvena:13 crvena:10,4,
+E9,crvena,0.05,3,15,0,0,0,0,smeda:35 smeda:33 smeda:32,22,
+E9,crvena,0.05,3,16,0,0,0,0,smeda:35 smeda:32 smeda:32,16,
+E9,crvena,0.05,3,17,21.1,1,1,20.6,smeda:79 crvena:11 crvena:9,4,
+E9,crvena,0.05,3,18,16.1,1,1,15.5,smeda:85 crvena:8 crvena:7,5,
+E9,crvena,0.05,3,19,14.2,1,1,13.8,smeda:86 crvena:7 crvena:7,8,
+E9,crvena,0.05,3,20,0,0,0,0,smeda:38 smeda:32 smeda:30,32,
+E9,crvena,0.05,3,21,0,0,0,0,smeda:41 smeda:30 smeda:30,25,
+E9,crvena,0.05,3,22,0,0,0,0,smeda:38 smeda:33 smeda:29,26,
+E9,crvena,0.05,3,23,8.7,1,1,8,smeda:92 crvena:4 crvena:4,5,
+E9,crvena,0.05,3,24,4.7,1,1,4.2,smeda:96 crvena:2 crvena:2,3,
+E9,crvena,0.05,5,0,11.4,1,1,11.1,smeda:89 crvena:6 crvena:5,9,
+E9,crvena,0.05,5,1,0,0,0,0,smeda:39 smeda:31 smeda:30,23,
+E9,crvena,0.05,5,2,12.2,1,1,11.8,smeda:88 crvena:6 crvena:6,8,
+E9,crvena,0.05,5,3,14.5,1,1,14.2,smeda:86 crvena:8 crvena:7,7,
+E9,crvena,0.05,5,4,11.7,1,1,11.3,smeda:89 crvena:6 crvena:5,5,
+E9,crvena,0.05,5,5,7,1,1,7.1,smeda:93 crvena:7 blijeda:0,2,
+E9,crvena,0.05,5,6,0,0,0,0,smeda:37 smeda:34 smeda:29,18,
+E9,crvena,0.05,5,7,14,1,1,13.8,smeda:86 crvena:7 crvena:7,2,
+E9,crvena,0.05,5,8,0,0,0,0,smeda:35 smeda:33 smeda:32,42,
+E9,crvena,0.05,5,9,12.5,1,1,12.3,smeda:88 crvena:7 crvena:6,4,
+E9,crvena,0.05,5,10,12.4,1,1,12.2,smeda:88 crvena:6 crvena:6,5,
+E9,crvena,0.05,5,11,4.5,1,1,4.6,smeda:95 crvena:2 crvena:2,9,
+E9,crvena,0.05,5,12,0,0,0,0,smeda:36 smeda:34 smeda:30,20,
+E9,crvena,0.05,5,13,0,0,0,0,smeda:35 smeda:33 smeda:32,13,
+E9,crvena,0.05,5,14,0,0,0,0,smeda:38 smeda:32 smeda:30,12,
+E9,crvena,0.05,5,15,2.7,1,1,2.8,smeda:50 smeda:47 crvena:3,12,
+E9,crvena,0.05,5,16,10.3,1,1,10.4,smeda:90 crvena:5 crvena:5,6,
+E9,crvena,0.05,5,17,11.3,1,1,11.1,smeda:89 crvena:6 crvena:5,4,
+E9,crvena,0.05,5,18,12.5,1,1,12.3,smeda:88 crvena:7 crvena:6,4,
+E9,crvena,0.05,5,19,0,0,0,0,smeda:40 smeda:31 smeda:29,14,
+E9,crvena,0.05,5,20,10.4,1,1,10.1,smeda:90 crvena:5 crvena:5,6,
+E9,crvena,0.05,5,21,3,1,1,3,smeda:51 smeda:46 crvena:3,17,
+E9,crvena,0.05,5,22,14.2,1,1,13.9,smeda:86 crvena:7 crvena:7,3,
+E9,crvena,0.05,5,23,0,0,0,0,smeda:36 smeda:33 smeda:31,18,
+E9,crvena,0.05,5,24,6.2,1,1,6,smeda:94 crvena:3 crvena:3,2,
+E9,crvena,0.1,1,0,77.5,1,1,74.9,crvena:75 smeda:13 smeda:12,7,
+E9,crvena,0.1,1,1,0,0,0,0,smeda:37 smeda:33 smeda:30,22,
+E9,crvena,0.1,1,2,0,0,0,0,smeda:39 smeda:31 smeda:30,11,
+E9,crvena,0.1,1,3,0,0,0,0,smeda:35 smeda:34 smeda:31,12,
+E9,crvena,0.1,1,4,0,0,0,0,smeda:38 smeda:32 smeda:30,9,
+E9,crvena,0.1,1,5,87,1,1,86.9,crvena:87 smeda:10 smeda:3,7,
+E9,crvena,0.1,1,6,0,0,0,0,smeda:34 smeda:34 smeda:32,14,
+E9,crvena,0.1,1,7,0,0,0,0,smeda:36 smeda:35 smeda:30,13,
+E9,crvena,0.1,1,8,2.9,0,1,3.1,smeda:97 crvena:2 crvena:1,2,
+E9,crvena,0.1,1,9,5.6,0,1,4.4,smeda:52 smeda:43 crvena:4,12,
+E9,crvena,0.1,1,10,10.5,1,1,10.6,smeda:89 crvena:6 crvena:5,6,
+E9,crvena,0.1,1,11,0.3,0,1,0.2,smeda:52 smeda:48 crvena:0,13,
+E9,crvena,0.1,1,12,0,0,0,0,smeda:34 smeda:34 smeda:32,21,
+E9,crvena,0.1,1,13,0,0,0,0,smeda:38 smeda:34 smeda:28,19,
+E9,crvena,0.1,1,14,0,0,0,0,smeda:34 smeda:34 smeda:32,10,
+E9,crvena,0.1,1,15,0,0,0,0,smeda:36 smeda:33 smeda:31,14,
+E9,crvena,0.1,1,16,60.1,1,1,58.7,crvena:59 smeda:22 smeda:20,14,
+E9,crvena,0.1,1,17,80.7,1,1,78.1,crvena:78 smeda:11 smeda:11,5,
+E9,crvena,0.1,1,18,0,0,0,0,smeda:34 smeda:33 smeda:33,20,
+E9,crvena,0.1,1,19,0,0,0,0,smeda:34 smeda:34 smeda:32,17,
+E9,crvena,0.1,1,20,0,0,0,0,smeda:36 smeda:34 smeda:30,17,
+E9,crvena,0.1,1,21,0,0,0,0,smeda:37 smeda:32 smeda:31,16,
+E9,crvena,0.1,1,22,12.2,1,1,12.3,smeda:88 crvena:8 crvena:5,2,
+E9,crvena,0.1,1,23,0,0,0,0,smeda:37 smeda:36 smeda:28,10,
+E9,crvena,0.1,1,24,12,1,1,10.7,smeda:89 crvena:6 crvena:5,5,
+E9,crvena,0.1,2,0,0.1,0,0,0,smeda:38 smeda:34 smeda:28,26,
+E9,crvena,0.1,2,1,0,0,0,0,smeda:35 smeda:34 smeda:31,13,
+E9,crvena,0.1,2,2,54.1,1,1,53.6,crvena:54 smeda:28 smeda:19,7,
+E9,crvena,0.1,2,3,46.6,1,1,47.3,crvena:47 smeda:33 smeda:20,8,
+E9,crvena,0.1,2,4,7,1,1,7,smeda:93 crvena:4 crvena:3,3,
+E9,crvena,0.1,2,5,0,0,0,0,smeda:35 smeda:34 smeda:31,16,
+E9,crvena,0.1,2,6,0,0,0,0,smeda:40 smeda:30 smeda:30,25,
+E9,crvena,0.1,2,7,3.6,1,1,3.1,smeda:53 smeda:44 crvena:3,11,
+E9,crvena,0.1,2,8,0,0,0,0,smeda:36 smeda:34 smeda:30,19,
+E9,crvena,0.1,2,9,15.8,1,1,15.6,smeda:84 crvena:8 crvena:8,5,
+E9,crvena,0.1,2,10,0,0,0,0,smeda:35 smeda:34 smeda:32,11,
+E9,crvena,0.1,2,11,5.9,1,1,5.9,smeda:91 crvena:6 blijeda:3,2,
+E9,crvena,0.1,2,12,0,0,0,0,smeda:36 smeda:34 smeda:29,32,
+E9,crvena,0.1,2,13,38.8,1,1,37.4,smeda:63 crvena:20 crvena:18,8,
+E9,crvena,0.1,2,14,43,1,1,42.8,smeda:57 crvena:24 crvena:18,8,
+E9,crvena,0.1,2,15,0,0,0,0,smeda:37 smeda:32 smeda:32,16,
+E9,crvena,0.1,2,16,0,0,0,0,smeda:36 smeda:34 smeda:30,14,
+E9,crvena,0.1,2,17,10.4,1,1,9.6,smeda:90 crvena:6 crvena:4,2,
+E9,crvena,0.1,2,18,3.6,1,1,3.9,smeda:51 smeda:45 crvena:4,11,
+E9,crvena,0.1,2,19,0,0,0,0,smeda:38 smeda:32 smeda:30,15,
+E9,crvena,0.1,2,20,0,0,0,0,smeda:39 smeda:32 smeda:29,15,
+E9,crvena,0.1,2,21,28.6,1,1,27.5,smeda:73 crvena:14 crvena:13,4,
+E9,crvena,0.1,2,22,0,0,0,0,smeda:37 smeda:32 smeda:31,17,
+E9,crvena,0.1,2,23,2.8,0,1,2.2,smeda:97 crvena:2 blijeda:0,2,
+E9,crvena,0.1,2,24,0,0,0,0,smeda:35 smeda:33 smeda:32,37,
+E9,crvena,0.1,3,0,33,1,1,32.7,smeda:67 crvena:16 crvena:16,10,
+E9,crvena,0.1,3,1,27.1,1,1,27.4,smeda:73 crvena:14 crvena:14,5,
+E9,crvena,0.1,3,2,36.5,1,1,36,smeda:64 crvena:19 crvena:17,5,
+E9,crvena,0.1,3,3,0,0,0,0,smeda:38 smeda:31 smeda:31,14,
+E9,crvena,0.1,3,4,47.2,1,1,45.3,crvena:45 smeda:29 smeda:26,7,
+E9,crvena,0.1,3,5,10.5,1,1,10.5,smeda:89 crvena:5 crvena:5,4,
+E9,crvena,0.1,3,6,42.4,1,1,42.1,smeda:58 crvena:23 crvena:19,7,
+E9,crvena,0.1,3,7,35.8,1,1,35.3,smeda:65 crvena:19 crvena:16,6,
+E9,crvena,0.1,3,8,37.3,1,1,36.6,smeda:63 crvena:20 crvena:17,6,
+E9,crvena,0.1,3,9,18.3,1,1,17.4,smeda:83 crvena:9 crvena:8,8,
+E9,crvena,0.1,3,10,12.4,1,1,11.7,smeda:88 crvena:6 crvena:6,4,
+E9,crvena,0.1,3,11,37.7,1,1,37,smeda:63 crvena:19 crvena:18,8,
+E9,crvena,0.1,3,12,8.2,1,1,8.1,smeda:92 crvena:5 crvena:3,5,
+E9,crvena,0.1,3,13,0,0,0,0,smeda:36 smeda:32 smeda:32,14,
+E9,crvena,0.1,3,14,0,0,0,0,smeda:38 smeda:33 smeda:29,14,
+E9,crvena,0.1,3,15,4.4,1,1,4.7,smeda:94 crvena:5 blijeda:1,2,
+E9,crvena,0.1,3,16,30.3,1,1,30.3,smeda:70 crvena:17 crvena:13,3,
+E9,crvena,0.1,3,17,1.1,0,1,1.1,smeda:52 smeda:47 crvena:1,10,
+E9,crvena,0.1,3,18,0,0,0,0,smeda:37 smeda:34 smeda:30,17,
+E9,crvena,0.1,3,19,1.2,0,1,1.3,smeda:51 smeda:48 crvena:1,12,
+E9,crvena,0.1,3,20,23,1,1,22.7,smeda:77 crvena:12 crvena:11,3,
+E9,crvena,0.1,3,21,0,0,0,0,smeda:37 smeda:32 smeda:31,15,
+E9,crvena,0.1,3,22,0.8,0,1,0.7,smeda:51 smeda:49 crvena:1,26,
+E9,crvena,0.1,3,23,28.6,1,1,28.1,smeda:72 crvena:15 crvena:13,7,
+E9,crvena,0.1,3,24,0,0,0,0,smeda:35 smeda:34 smeda:30,12,
+E9,crvena,0.1,5,0,9.8,1,1,9.3,smeda:91 crvena:5 crvena:5,10,
+E9,crvena,0.1,5,1,0,0,0,0,smeda:40 smeda:31 smeda:29,24,
+E9,crvena,0.1,5,2,0.9,0,1,0.6,smeda:97 blijeda:2 crvena:1,2,
+E9,crvena,0.1,5,3,22.5,1,1,22,smeda:78 crvena:12 crvena:10,7,
+E9,crvena,0.1,5,4,22.6,1,1,22.2,smeda:78 crvena:12 crvena:10,7,
+E9,crvena,0.1,5,5,3.4,1,1,2.9,smeda:50 smeda:47 crvena:3,15,
+E9,crvena,0.1,5,6,13.2,1,1,12.7,smeda:87 crvena:7 crvena:6,8,
+E9,crvena,0.1,5,7,0,0,0,0,smeda:39 smeda:33 smeda:28,12,
+E9,crvena,0.1,5,8,10.5,1,1,9.9,smeda:90 crvena:5 crvena:5,3,
+E9,crvena,0.1,5,9,25,1,1,24.8,smeda:75 crvena:13 crvena:11,10,
+E9,crvena,0.1,5,10,14.6,1,1,14.3,smeda:86 crvena:7 crvena:7,7,
+E9,crvena,0.1,5,11,23.6,1,1,23,smeda:77 crvena:12 crvena:11,5,
+E9,crvena,0.1,5,12,0,0,0,0,smeda:53 smeda:47 blijeda:1,14,
+E9,crvena,0.1,5,13,8.3,1,1,7.8,smeda:92 crvena:4 crvena:4,4,
+E9,crvena,0.1,5,14,22,1,1,22.1,smeda:78 crvena:13 crvena:10,7,
+E9,crvena,0.1,5,15,11,1,1,10.9,smeda:89 crvena:6 crvena:5,6,
+E9,crvena,0.1,5,16,21.3,1,1,20.9,smeda:79 crvena:21 blijeda:0,2,
+E9,crvena,0.1,5,17,0.4,0,1,0.4,smeda:51 smeda:49 crvena:0,14,
+E9,crvena,0.1,5,18,3.4,1,1,3.5,smeda:96 crvena:2 crvena:2,2,
+E9,crvena,0.1,5,19,22.5,1,1,22,smeda:78 crvena:12 crvena:10,4,
+E9,crvena,0.1,5,20,16.6,1,1,16.1,smeda:84 crvena:16 blijeda:0,2,
+E9,crvena,0.1,5,21,15.7,1,1,15.6,smeda:84 crvena:8 crvena:8,6,
+E9,crvena,0.1,5,22,33.3,1,1,32.3,smeda:68 crvena:17 crvena:15,10,
+E9,crvena,0.1,5,23,16.9,1,1,17,smeda:83 crvena:9 crvena:8,6,
+E9,crvena,0.1,5,24,23.9,1,1,23.2,smeda:77 crvena:12 crvena:11,8,
+E9,crvena,0.2,1,0,0,0,0,0,smeda:35 smeda:35 smeda:30,18,
+E9,crvena,0.2,1,1,65.2,1,1,65.6,crvena:66 smeda:19 smeda:15,12,
+E9,crvena,0.2,1,2,50.8,1,1,48,smeda:52 crvena:25 crvena:23,8,
+E9,crvena,0.2,1,3,0,0,0,0,smeda:36 smeda:33 smeda:31,20,
+E9,crvena,0.2,1,4,0,0,0,0,smeda:38 smeda:33 smeda:29,22,
+E9,crvena,0.2,1,5,68.1,1,1,67,crvena:67 smeda:19 smeda:14,11,
+E9,crvena,0.2,1,6,0,0,0,0,smeda:37 smeda:34 smeda:29,14,
+E9,crvena,0.2,1,7,0,0,0,0,smeda:33 smeda:33 smeda:33,11,
+E9,crvena,0.2,1,8,21.7,1,1,19.7,smeda:80 crvena:10 crvena:9,6,
+E9,crvena,0.2,1,9,47.9,1,1,47.7,smeda:52 crvena:27 crvena:21,10,
+E9,crvena,0.2,1,10,0,0,0,0,smeda:35 smeda:33 smeda:32,16,
+E9,crvena,0.2,1,11,0,0,0,0,smeda:34 smeda:33 smeda:33,17,
+E9,crvena,0.2,1,12,0,0,0,0,smeda:37 smeda:33 smeda:30,8,
+E9,crvena,0.2,1,13,0,0,0,0,smeda:34 smeda:33 smeda:32,12,
+E9,crvena,0.2,1,14,4.6,0,1,4.8,smeda:50 smeda:45 crvena:5,19,
+E9,crvena,0.2,1,15,0,0,0,0,smeda:40 smeda:30 smeda:30,11,
+E9,crvena,0.2,1,16,75,1,1,74,crvena:74 smeda:14 smeda:12,2,
+E9,crvena,0.2,1,17,0,0,0,0,smeda:40 smeda:32 smeda:28,12,
+E9,crvena,0.2,1,18,0,0,0,0,smeda:36 smeda:34 smeda:31,33,
+E9,crvena,0.2,1,19,0,0,0,0,smeda:36 smeda:32 smeda:31,12,
+E9,crvena,0.2,1,20,0,0,0,0,smeda:35 smeda:33 smeda:31,15,
+E9,crvena,0.2,1,21,0,0,0,0,smeda:34 smeda:34 smeda:32,12,
+E9,crvena,0.2,1,22,6.3,1,1,6.3,smeda:94 crvena:4 crvena:2,3,
+E9,crvena,0.2,1,23,98.7,1,1,97,crvena:51 crvena:46 smeda:3,10,
+E9,crvena,0.2,1,24,0,0,0,0,smeda:35 smeda:33 smeda:32,11,
+E9,crvena,0.2,2,0,0.6,0,1,0.2,smeda:51 smeda:49 crvena:0,19,
+E9,crvena,0.2,2,1,35.2,1,1,34.9,smeda:65 crvena:18 crvena:17,3,
+E9,crvena,0.2,2,2,49.9,1,1,49.4,smeda:51 crvena:26 crvena:23,6,
+E9,crvena,0.2,2,3,45,1,1,45.6,smeda:54 crvena:24 crvena:22,7,
+E9,crvena,0.2,2,4,44.3,1,1,43.2,smeda:57 crvena:23 crvena:20,7,
+E9,crvena,0.2,2,5,50,1,1,50,smeda:50 crvena:26 crvena:24,4,
+E9,crvena,0.2,2,6,20.8,1,1,19.5,smeda:80 crvena:11 crvena:9,7,
+E9,crvena,0.2,2,7,11.5,1,1,11.6,smeda:88 crvena:6 crvena:5,4,
+E9,crvena,0.2,2,8,0,0,0,0,smeda:35 smeda:35 smeda:29,16,
+E9,crvena,0.2,2,9,0,0,0,0,smeda:35 smeda:34 smeda:31,11,
+E9,crvena,0.2,2,10,96.7,1,1,95,crvena:51 crvena:44 smeda:5,11,
+E9,crvena,0.2,2,11,0,0,0,0,smeda:35 smeda:33 smeda:32,10,
+E9,crvena,0.2,2,12,1.5,0,1,1,smeda:99 crvena:1 crvena:0,3,
+E9,crvena,0.2,2,13,0,0,0,0,smeda:36 smeda:34 smeda:29,50,
+E9,crvena,0.2,2,14,25.4,1,1,25.4,smeda:75 crvena:13 crvena:13,4,
+E9,crvena,0.2,2,15,28.2,1,1,28,smeda:72 crvena:15 crvena:13,5,
+E9,crvena,0.2,2,16,84.9,1,1,84.1,crvena:84 smeda:9 smeda:7,6,
+E9,crvena,0.2,2,17,23.7,1,1,23.5,smeda:77 crvena:12 crvena:11,9,
+E9,crvena,0.2,2,18,36.6,1,1,35,smeda:65 crvena:18 crvena:17,4,
+E9,crvena,0.2,2,19,49.2,1,1,48.3,smeda:52 crvena:25 crvena:23,6,
+E9,crvena,0.2,2,20,44.9,1,1,43.8,smeda:56 crvena:23 crvena:21,11,
+E9,crvena,0.2,2,21,39.4,1,1,37.7,smeda:62 crvena:19 crvena:19,3,
+E9,crvena,0.2,2,22,0,0,0,0,smeda:37 smeda:35 smeda:28,12,
+E9,crvena,0.2,2,23,2.2,0,1,2,smeda:51 smeda:47 crvena:2,16,
+E9,crvena,0.2,2,24,50,1,1,49.5,smeda:50 crvena:25 crvena:24,7,
+E9,crvena,0.2,3,0,0,0,0,0,smeda:37 smeda:35 smeda:28,37,
+E9,crvena,0.2,3,1,26.1,1,1,25.5,smeda:75 crvena:13 crvena:12,8,
+E9,crvena,0.2,3,2,39.3,1,1,39.5,smeda:61 crvena:20 crvena:19,10,
+E9,crvena,0.2,3,3,0,0,0,0,smeda:36 smeda:33 smeda:31,17,
+E9,crvena,0.2,3,4,32.6,1,1,31.8,smeda:68 crvena:17 crvena:14,11,
+E9,crvena,0.2,3,5,0,0,0,0,smeda:36 smeda:34 smeda:30,14,
+E9,crvena,0.2,3,6,33.3,1,1,33.3,smeda:67 crvena:18 crvena:16,7,
+E9,crvena,0.2,3,7,42.6,1,1,42.7,smeda:57 crvena:21 crvena:21,9,
+E9,crvena,0.2,3,8,20,1,1,19,smeda:81 crvena:10 crvena:9,5,
+E9,crvena,0.2,3,9,27.2,1,1,26.3,smeda:74 crvena:14 crvena:12,9,
+E9,crvena,0.2,3,10,30.7,1,1,29.4,smeda:71 crvena:15 crvena:14,6,
+E9,crvena,0.2,3,11,4.8,1,1,4.9,smeda:95 crvena:2 crvena:2,6,
+E9,crvena,0.2,3,12,28.5,1,1,28.1,smeda:72 crvena:15 crvena:13,6,
+E9,crvena,0.2,3,13,31.3,1,1,31.4,smeda:69 crvena:16 crvena:15,8,
+E9,crvena,0.2,3,14,7.9,1,1,8,smeda:92 crvena:5 crvena:3,7,
+E9,crvena,0.2,3,15,47.5,1,1,45.7,smeda:54 crvena:23 crvena:22,7,
+E9,crvena,0.2,3,16,39.7,1,1,40.1,smeda:60 crvena:22 crvena:18,6,
+E9,crvena,0.2,3,17,22.2,1,1,21.6,smeda:78 crvena:11 crvena:10,8,
+E9,crvena,0.2,3,18,0.8,0,1,0.5,smeda:98 blijeda:1 crvena:1,2,
+E9,crvena,0.2,3,19,13.7,1,1,12.7,smeda:87 crvena:8 crvena:5,7,
+E9,crvena,0.2,3,20,37.9,1,1,36.9,smeda:63 crvena:19 crvena:18,9,
+E9,crvena,0.2,3,21,0,0,0,0,smeda:51 smeda:48 blijeda:1,12,
+E9,crvena,0.2,3,22,53.3,1,1,52.1,crvena:52 smeda:25 smeda:23,15,
+E9,crvena,0.2,3,23,31.7,1,1,31.3,smeda:69 crvena:17 crvena:15,5,
+E9,crvena,0.2,3,24,17.9,1,1,17.6,smeda:82 crvena:9 crvena:8,7,
+E9,crvena,0.2,5,0,49.9,1,1,48.7,smeda:51 crvena:25 crvena:24,4,
+E9,crvena,0.2,5,1,0,0,0,0,smeda:40 smeda:30 smeda:30,35,
+E9,crvena,0.2,5,2,15,1,1,14.7,smeda:85 crvena:8 crvena:7,7,
+E9,crvena,0.2,5,3,24.2,1,1,23.2,smeda:77 crvena:12 crvena:11,6,
+E9,crvena,0.2,5,4,30.9,1,1,30.8,smeda:69 crvena:16 crvena:15,9,
+E9,crvena,0.2,5,5,17.7,1,1,17.1,smeda:83 crvena:9 crvena:8,7,
+E9,crvena,0.2,5,6,6.6,1,1,6,smeda:94 crvena:4 crvena:2,4,
+E9,crvena,0.2,5,7,20.6,1,1,20.8,smeda:79 crvena:11 crvena:10,7,
+E9,crvena,0.2,5,8,20.7,1,1,20.3,smeda:80 crvena:11 crvena:10,3,
+E9,crvena,0.2,5,9,31.8,1,1,30.9,smeda:69 crvena:18 crvena:13,7,
+E9,crvena,0.2,5,10,21.7,1,1,21,smeda:79 crvena:11 crvena:10,5,
+E9,crvena,0.2,5,11,0,0,0,0,smeda:39 smeda:32 smeda:29,12,
+E9,crvena,0.2,5,12,33.2,1,1,32.3,smeda:68 crvena:17 crvena:15,3,
+E9,crvena,0.2,5,13,38,1,1,37.5,smeda:62 crvena:20 crvena:18,6,
+E9,crvena,0.2,5,14,28.1,1,1,27.3,smeda:72 crvena:27 blijeda:0,2,
+E9,crvena,0.2,5,15,20.8,1,1,20.3,smeda:80 crvena:10 crvena:10,4,
+E9,crvena,0.2,5,16,33.6,1,1,33,smeda:67 crvena:19 crvena:14,8,
+E9,crvena,0.2,5,17,26.4,1,1,26,smeda:74 crvena:13 crvena:13,7,
+E9,crvena,0.2,5,18,0,0,0,0,smeda:38 smeda:32 smeda:30,11,
+E9,crvena,0.2,5,19,4.8,1,1,4.8,smeda:95 crvena:3 crvena:2,3,
+E9,crvena,0.2,5,20,1.9,0,1,1.5,smeda:51 smeda:47 crvena:1,14,
+E9,crvena,0.2,5,21,43.2,1,1,42.2,smeda:58 crvena:21 crvena:21,7,
+E9,crvena,0.2,5,22,24.2,1,1,23.9,smeda:76 crvena:13 crvena:11,4,
+E9,crvena,0.2,5,23,17.7,1,1,17,smeda:83 crvena:9 crvena:8,9,
+E9,crvena,0.2,5,24,18.6,1,1,18.9,smeda:81 crvena:19 blijeda:0,2,
+E9,crvena,0.35,1,0,100,1,1,100,crvena:40 crvena:30 crvena:30,7,
+E9,crvena,0.35,1,1,0,0,0,0,smeda:35 smeda:35 smeda:30,25,
+E9,crvena,0.35,1,2,33.5,1,1,31.2,smeda:69 crvena:17 crvena:15,10,
+E9,crvena,0.35,1,3,39.3,1,1,39,smeda:61 crvena:21 crvena:18,5,
+E9,crvena,0.35,1,4,75.3,1,1,72.4,crvena:72 smeda:16 smeda:12,15,
+E9,crvena,0.35,1,5,60.9,1,1,60.2,crvena:60 smeda:22 smeda:18,3,
+E9,crvena,0.35,1,6,0,0,0,0,smeda:39 smeda:33 smeda:28,41,
+E9,crvena,0.35,1,7,0,0,0,0,smeda:35 smeda:33 smeda:32,16,
+E9,crvena,0.35,1,8,0,0,0,0,smeda:35 smeda:34 smeda:31,37,
+E9,crvena,0.35,1,9,0,0,0,0,smeda:37 smeda:34 smeda:29,16,
+E9,crvena,0.35,1,10,2.6,0,1,2.5,smeda:50 smeda:48 crvena:2,19,
+E9,crvena,0.35,1,11,45.5,1,1,43,smeda:57 crvena:22 crvena:21,4,
+E9,crvena,0.35,1,12,19.2,1,1,17.2,smeda:83 crvena:9 crvena:8,8,
+E9,crvena,0.35,1,13,0,0,0,0,smeda:37 smeda:35 smeda:28,27,
+E9,crvena,0.35,1,14,0,0,0,0,smeda:37 smeda:33 smeda:29,12,
+E9,crvena,0.35,1,15,69.9,1,1,66.7,crvena:67 smeda:18 smeda:15,26,
+E9,crvena,0.35,1,16,0,0,0,0,smeda:37 smeda:35 smeda:28,17,
+E9,crvena,0.35,1,17,78.4,1,1,75.1,crvena:75 smeda:12 smeda:12,6,
+E9,crvena,0.35,1,18,0,0,0,0,smeda:34 smeda:33 smeda:32,10,
+E9,crvena,0.35,1,19,13.4,1,1,11.7,smeda:88 crvena:7 crvena:5,3,
+E9,crvena,0.35,1,20,5,0,1,5,smeda:95 crvena:3 crvena:2,5,
+E9,crvena,0.35,1,21,0,0,0,0,smeda:39 smeda:33 smeda:28,9,
+E9,crvena,0.35,1,22,100,1,1,100,crvena:36 crvena:33 crvena:31,11,
+E9,crvena,0.35,1,23,24.3,1,1,22.3,smeda:78 crvena:13 crvena:9,8,
+E9,crvena,0.35,1,24,100,1,1,99.5,crvena:51 crvena:48 smeda:0,11,
+E9,crvena,0.35,2,0,5.8,1,1,5.9,smeda:51 smeda:43 crvena:6,17,
+E9,crvena,0.35,2,1,14.6,1,1,13.5,smeda:87 crvena:7 crvena:6,2,
+E9,crvena,0.35,2,2,89,1,1,88.9,crvena:89 smeda:6 smeda:5,8,
+E9,crvena,0.35,2,3,79,1,1,77.5,crvena:77 smeda:12 smeda:11,18,
+E9,crvena,0.35,2,4,50,1,1,50,smeda:50 crvena:27 crvena:23,4,
+E9,crvena,0.35,2,5,32.3,1,1,31.1,smeda:69 crvena:17 crvena:14,7,
+E9,crvena,0.35,2,6,76.5,1,1,75.1,crvena:75 smeda:13 smeda:12,14,
+E9,crvena,0.35,2,7,50,1,1,50,smeda:50 crvena:26 crvena:24,6,
+E9,crvena,0.35,2,8,80.3,1,1,78.5,crvena:78 smeda:21 blijeda:1,2,
+E9,crvena,0.35,2,9,0,0,0,0,smeda:51 smeda:48 blijeda:0,11,
+E9,crvena,0.35,2,10,100,1,1,100,crvena:40 crvena:30 crvena:30,7,
+E9,crvena,0.35,2,11,0,0,0,0,smeda:38 smeda:32 smeda:31,10,
+E9,crvena,0.35,2,12,0,0,0,0,smeda:35 smeda:34 smeda:31,16,
+E9,crvena,0.35,2,13,0,0,0,0,smeda:37 smeda:33 smeda:30,15,
+E9,crvena,0.35,2,14,33.4,1,1,31.9,smeda:68 crvena:16 crvena:16,3,
+E9,crvena,0.35,2,15,71.7,1,1,70.4,crvena:70 smeda:16 smeda:14,13,
+E9,crvena,0.35,2,16,50,1,1,50,smeda:50 crvena:26 crvena:24,9,
+E9,crvena,0.35,2,17,11.9,1,1,11.8,smeda:88 crvena:7 crvena:5,4,
+E9,crvena,0.35,2,18,16.5,1,1,15.7,smeda:82 crvena:16 blijeda:2,2,
+E9,crvena,0.35,2,19,47.1,1,1,46.5,smeda:54 crvena:24 crvena:23,10,
+E9,crvena,0.35,2,20,50,1,1,50,smeda:50 crvena:25 crvena:25,9,
+E9,crvena,0.35,2,21,46.2,1,1,45,smeda:55 crvena:23 crvena:22,10,
+E9,crvena,0.35,2,22,50,1,1,50,smeda:50 crvena:25 crvena:25,10,
+E9,crvena,0.35,2,23,11.9,1,1,10.9,smeda:89 crvena:6 crvena:5,6,
+E9,crvena,0.35,2,24,40.7,1,1,40.8,smeda:59 crvena:21 crvena:20,10,
+E9,crvena,0.35,3,0,8.1,1,1,8.1,smeda:47 smeda:45 crvena:8,17,
+E9,crvena,0.35,3,1,43.4,1,1,42.7,smeda:57 crvena:22 crvena:21,11,
+E9,crvena,0.35,3,2,35.4,1,1,35.4,smeda:65 crvena:19 crvena:16,4,
+E9,crvena,0.35,3,3,66,1,1,64.9,crvena:65 smeda:18 smeda:17,4,
+E9,crvena,0.35,3,4,40.5,1,1,40.6,smeda:59 crvena:23 crvena:18,5,
+E9,crvena,0.35,3,5,50.6,1,1,50,smeda:50 crvena:25 crvena:25,8,
+E9,crvena,0.35,3,6,0.4,0,1,0.4,smeda:50 smeda:50 crvena:0,15,
+E9,crvena,0.35,3,7,43.1,1,1,43.2,smeda:57 crvena:22 crvena:22,7,
+E9,crvena,0.35,3,8,83.6,1,1,82,crvena:82 smeda:11 smeda:8,15,
+E9,crvena,0.35,3,9,58.8,1,1,58.5,crvena:58 smeda:22 smeda:20,19,
+E9,crvena,0.35,3,10,18.1,1,1,17.1,smeda:83 crvena:9 crvena:9,7,
+E9,crvena,0.35,3,11,30,1,1,29.5,smeda:70 crvena:15 crvena:14,7,
+E9,crvena,0.35,3,12,0,0,0,0,smeda:35 smeda:33 smeda:31,11,
+E9,crvena,0.35,3,13,48.1,1,1,48.1,smeda:52 crvena:25 crvena:23,6,
+E9,crvena,0.35,3,14,33.8,1,1,33.9,smeda:66 crvena:17 crvena:16,4,
+E9,crvena,0.35,3,15,52.5,1,1,51.2,crvena:51 smeda:25 smeda:24,21,
+E9,crvena,0.35,3,16,33.3,1,1,33.3,smeda:67 crvena:18 crvena:15,2,
+E9,crvena,0.35,3,17,24.7,1,1,24.4,smeda:76 crvena:12 crvena:12,10,
+E9,crvena,0.35,3,18,9,1,1,9,smeda:91 crvena:5 crvena:4,3,
+E9,crvena,0.35,3,19,64.9,1,1,62.8,smeda:37 crvena:32 crvena:31,9,
+E9,crvena,0.35,3,20,51.9,1,1,51.7,smeda:48 crvena:27 crvena:25,7,
+E9,crvena,0.35,3,21,62.2,1,1,61.3,crvena:61 smeda:20 smeda:19,17,
+E9,crvena,0.35,3,22,33.2,1,1,32.1,smeda:68 crvena:17 crvena:15,7,
+E9,crvena,0.35,3,23,34.1,1,1,33.3,smeda:67 crvena:17 crvena:16,7,
+E9,crvena,0.35,3,24,22.8,1,1,22.7,smeda:77 crvena:12 crvena:11,7,
+E9,crvena,0.35,5,0,40.2,1,1,39.5,smeda:60 crvena:22 crvena:18,4,
+E9,crvena,0.35,5,1,32.2,1,1,32.1,smeda:68 crvena:16 crvena:16,6,
+E9,crvena,0.35,5,2,19.1,1,1,18.4,smeda:82 crvena:9 crvena:9,8,
+E9,crvena,0.35,5,3,53,1,1,51.8,crvena:52 smeda:25 smeda:24,12,
+E9,crvena,0.35,5,4,42,1,1,41.2,smeda:59 crvena:21 crvena:20,6,
+E9,crvena,0.35,5,5,1.9,1,1,1.5,smeda:98 crvena:1 crvena:1,3,
+E9,crvena,0.35,5,6,40.1,1,1,39.7,smeda:60 crvena:21 crvena:19,6,
+E9,crvena,0.35,5,7,29.1,1,1,28.9,smeda:71 crvena:15 crvena:14,9,
+E9,crvena,0.35,5,8,6.4,1,1,6.2,smeda:94 crvena:6 blijeda:0,2,
+E9,crvena,0.35,5,9,58.5,1,1,57.4,smeda:43 crvena:30 crvena:27,9,
+E9,crvena,0.35,5,10,34.1,1,1,33.4,smeda:67 crvena:18 crvena:16,6,
+E9,crvena,0.35,5,11,27.1,1,1,26.3,smeda:74 crvena:14 crvena:12,5,
+E9,crvena,0.35,5,12,24.5,1,1,24.5,smeda:76 crvena:13 crvena:11,7,
+E9,crvena,0.35,5,13,62.7,1,1,61.6,crvena:62 smeda:20 smeda:19,10,
+E9,crvena,0.35,5,14,26.9,1,1,27,smeda:73 crvena:15 crvena:12,5,
+E9,crvena,0.35,5,15,51.6,1,1,50.7,smeda:49 crvena:26 crvena:25,10,
+E9,crvena,0.35,5,16,38.3,1,1,37.9,smeda:62 crvena:21 crvena:17,7,
+E9,crvena,0.35,5,17,2.1,1,1,1.7,smeda:50 smeda:48 crvena:2,13,
+E9,crvena,0.35,5,18,10.2,1,1,9.9,smeda:90 crvena:5 crvena:5,2,
+E9,crvena,0.35,5,19,45.2,1,1,44.8,smeda:55 crvena:24 crvena:20,8,
+E9,crvena,0.35,5,20,36,1,1,35.3,smeda:65 crvena:18 crvena:18,7,
+E9,crvena,0.35,5,21,56.2,1,1,55.4,smeda:45 crvena:30 crvena:25,9,
+E9,crvena,0.35,5,22,18.8,1,1,18.5,smeda:82 crvena:11 crvena:8,7,
+E9,crvena,0.35,5,23,31.6,1,1,31.3,smeda:69 crvena:31 blijeda:0,2,
+E9,crvena,0.35,5,24,37.3,1,1,36.2,smeda:63 crvena:36 blijeda:0,2,
+G,tamnocrvena,0,3,0,0,0,0,0,smeda:38 smeda:34 smeda:28,13,120 72 38
+G,tamnocrvena,0,3,1,0,0,0,0,smeda:41 smeda:31 smeda:28,42,120 72 38
+G,tamnocrvena,0,3,2,0,0,0,0,smeda:38 smeda:33 smeda:29,16,120 72 38
+G,tamnocrvena,0,3,3,0,0,0,0,smeda:36 smeda:32 smeda:32,14,120 72 38
+G,tamnocrvena,0,3,4,0,0,0,0,smeda:38 smeda:35 smeda:27,11,120 72 38
+G,tamnocrvena,0,3,5,0,0,0,0,smeda:36 smeda:32 smeda:32,24,120 72 38
+G,tamnocrvena,0,5,0,0,0,0,0,smeda:36 smeda:34 smeda:30,50,120 72 38
+G,tamnocrvena,0,5,1,0,0,0,0,smeda:38 smeda:31 smeda:31,26,120 72 38
+G,tamnocrvena,0,5,2,0,0,0,0,smeda:54 smeda:46 blijeda:0,13,120 72 38
+G,tamnocrvena,0,5,3,0,0,0,0,smeda:37 smeda:32 smeda:31,18,120 72 38
+G,tamnocrvena,0,5,4,0,0,0,0,smeda:35 smeda:33 smeda:32,17,120 72 38
+G,tamnocrvena,0,5,5,0,0,0,0,smeda:36 smeda:33 smeda:31,29,120 72 38
+G,tamnocrvena,0.08,3,0,0,0,0,0,smeda:36 smeda:33 smeda:32,11,120 72 38
+G,tamnocrvena,0.08,3,1,0.5,0,1,0.3,smeda:50 smeda:50 tamnocrvena:0,12,120 72 38
+G,tamnocrvena,0.08,3,2,40.4,1,1,39.5,tamnocrvena:39 smeda:33 smeda:28,20,120 72 38
+G,tamnocrvena,0.08,3,3,2.6,0,1,2.1,smeda:49 smeda:49 tamnocrvena:2,15,120 72 38
+G,tamnocrvena,0.08,3,4,0,0,0,0,smeda:50 smeda:48 blijeda:3,17,120 72 38
+G,tamnocrvena,0.08,3,5,0,0,0,0,smeda:37 smeda:34 smeda:29,18,120 72 38
+G,tamnocrvena,0.08,5,0,27.9,1,1,26.6,smeda:70 tamnocrvena:27 blijeda:3,2,120 72 38
+G,tamnocrvena,0.08,5,1,8.2,1,1,7.7,smeda:92 tamnocrvena:4 tamnocrvena:4,12,120 72 38
+G,tamnocrvena,0.08,5,2,14.6,1,1,14.3,smeda:86 tamnocrvena:8 tamnocrvena:7,5,120 72 38
+G,tamnocrvena,0.08,5,3,19.7,1,1,19.8,smeda:80 tamnocrvena:11 tamnocrvena:9,18,120 72 38
+G,tamnocrvena,0.08,5,4,10.9,1,1,10.7,smeda:89 tamnocrvena:5 tamnocrvena:5,7,120 72 38
+G,tamnocrvena,0.08,5,5,17.7,1,1,17.2,smeda:83 tamnocrvena:9 tamnocrvena:8,7,120 72 38
+G,tamnocrvena,0.15,3,0,0,0,0,0,smeda:34 smeda:33 smeda:33,29,120 72 38
+G,tamnocrvena,0.15,3,1,0,0,0,0,smeda:39 smeda:32 smeda:29,21,120 72 38
+G,tamnocrvena,0.15,3,2,0,0,0,0,smeda:36 smeda:32 smeda:32,16,120 72 38
+G,tamnocrvena,0.15,3,3,24.1,1,1,23.1,smeda:77 tamnocrvena:12 tamnocrvena:11,5,120 72 38
+G,tamnocrvena,0.15,3,4,27.4,1,1,26.4,smeda:74 tamnocrvena:15 tamnocrvena:11,5,120 72 38
+G,tamnocrvena,0.15,3,5,3.6,1,1,3.5,smeda:52 smeda:45 tamnocrvena:4,17,120 72 38
+G,tamnocrvena,0.15,5,0,23.6,1,1,23.3,smeda:77 tamnocrvena:14 tamnocrvena:9,5,120 72 38
+G,tamnocrvena,0.15,5,1,35.7,1,1,34.9,smeda:65 tamnocrvena:18 tamnocrvena:17,6,120 72 38
+G,tamnocrvena,0.15,5,2,3.8,1,1,3.3,smeda:49 smeda:47 tamnocrvena:3,17,120 72 38
+G,tamnocrvena,0.15,5,3,28.9,1,1,28,smeda:37 smeda:35 tamnocrvena:28,15,120 72 38
+G,tamnocrvena,0.15,5,4,22.6,1,1,22,smeda:78 tamnocrvena:11 tamnocrvena:11,12,120 72 38
+G,tamnocrvena,0.15,5,5,31.4,1,1,30.7,smeda:69 tamnocrvena:16 tamnocrvena:15,5,120 72 38
+G,tamnocrvena,0.3,3,0,0,0,0,0,smeda:37 smeda:34 smeda:29,21,120 72 38
+G,tamnocrvena,0.3,3,1,54.5,1,1,54.5,tamnocrvena:54 smeda:23 smeda:23,13,120 72 38
+G,tamnocrvena,0.3,3,2,13.5,1,1,13.5,smeda:87 tamnocrvena:7 tamnocrvena:6,4,120 72 38
+G,tamnocrvena,0.3,3,3,74.9,1,1,74.6,tamnocrvena:75 smeda:13 smeda:13,9,120 72 38
+G,tamnocrvena,0.3,3,4,0,0,0,0,smeda:36 smeda:33 smeda:32,14,120 72 38
+G,tamnocrvena,0.3,3,5,31.7,1,1,30.9,smeda:69 tamnocrvena:16 tamnocrvena:15,5,120 72 38
+G,tamnocrvena,0.3,5,0,40.1,1,1,39,smeda:61 tamnocrvena:21 tamnocrvena:19,11,120 72 38
+G,tamnocrvena,0.3,5,1,16.2,1,1,15.5,smeda:84 tamnocrvena:8 tamnocrvena:7,7,120 72 38
+G,tamnocrvena,0.3,5,2,44.3,1,1,42.9,smeda:57 tamnocrvena:22 tamnocrvena:21,14,120 72 38
+G,tamnocrvena,0.3,5,3,33.7,1,1,32.9,smeda:67 tamnocrvena:17 tamnocrvena:16,9,120 72 38
+G,tamnocrvena,0.3,5,4,38.3,1,1,38.3,tamnocrvena:38 smeda:31 smeda:30,12,120 72 38
+G,tamnocrvena,0.3,5,5,47.1,1,1,45.9,smeda:54 tamnocrvena:25 tamnocrvena:21,5,120 72 38
+G,crna,0,3,0,0,0,0,0,smeda:36 smeda:33 smeda:32,10,120 72 38
+G,crna,0,3,1,0,0,0,0,smeda:37 smeda:32 smeda:32,16,120 72 38
+G,crna,0,3,2,0,0,0,0,smeda:37 smeda:33 smeda:30,33,120 72 38
+G,crna,0,3,3,0,0,0,0,smeda:39 smeda:32 smeda:28,25,120 72 38
+G,crna,0,3,4,0,0,0,0,smeda:38 smeda:36 smeda:27,17,120 72 38
+G,crna,0,3,5,0,0,0,0,smeda:37 smeda:34 smeda:29,13,120 72 38
+G,crna,0,5,0,0,0,0,0,smeda:39 smeda:31 smeda:30,11,120 72 38
+G,crna,0,5,1,0,0,0,0,smeda:36 smeda:33 smeda:31,13,120 72 38
+G,crna,0,5,2,0,0,0,0,smeda:37 smeda:32 smeda:30,12,120 72 38
+G,crna,0,5,3,0,0,0,0,smeda:37 smeda:34 smeda:30,15,120 72 38
+G,crna,0,5,4,0,0,0,0,smeda:51 smeda:48 blijeda:1,13,120 72 38
+G,crna,0,5,5,0,0,0,0,smeda:37 smeda:32 smeda:32,15,120 72 38
+G,crna,0.08,3,0,0,0,0,0,smeda:38 smeda:33 smeda:29,14,120 72 38
+G,crna,0.08,3,1,0,0,0,0,smeda:37 smeda:32 smeda:31,26,120 72 38
+G,crna,0.08,3,2,35,1,1,34,smeda:66 crna:17 crna:17,9,120 72 38
+G,crna,0.08,3,3,29.9,1,1,29,smeda:71 crna:16 crna:13,10,120 72 38
+G,crna,0.08,3,4,0,0,0,0,smeda:39 smeda:33 smeda:28,17,120 72 38
+G,crna,0.08,3,5,16.3,1,1,15.2,smeda:85 crna:8 crna:8,11,120 72 38
+G,crna,0.08,5,0,19.9,1,1,19.2,smeda:81 crna:10 crna:10,10,120 72 38
+G,crna,0.08,5,1,16.8,1,1,16.5,smeda:83 crna:9 crna:8,12,120 72 38
+G,crna,0.08,5,2,11.4,1,1,11.6,smeda:88 crna:6 crna:5,11,120 72 38
+G,crna,0.08,5,3,10.1,1,1,9.6,smeda:90 crna:6 crna:4,7,120 72 38
+G,crna,0.08,5,4,18.2,1,1,18.1,smeda:82 crna:10 crna:8,3,120 72 38
+G,crna,0.08,5,5,5.2,1,1,4.7,smeda:95 crna:3 crna:2,10,120 72 38
+G,crna,0.15,3,0,42.7,1,1,41.4,smeda:59 crna:21 crna:20,4,120 72 38
+G,crna,0.15,3,1,50.2,1,1,49,crna:49 smeda:26 smeda:25,15,120 72 38
+G,crna,0.15,3,2,55.7,1,1,53.5,crna:53 smeda:26 smeda:21,11,120 72 38
+G,crna,0.15,3,3,31.3,1,1,30.8,smeda:69 crna:18 crna:13,10,120 72 38
+G,crna,0.15,3,4,0,0,0,0,smeda:41 smeda:31 smeda:28,10,120 72 38
+G,crna,0.15,3,5,5.4,1,1,5.4,smeda:95 crna:3 crna:3,7,120 72 38
+G,crna,0.15,5,0,38.6,1,1,37.7,smeda:62 crna:20 crna:18,8,120 72 38
+G,crna,0.15,5,1,23.5,1,1,22.7,smeda:77 crna:12 crna:10,8,120 72 38
+G,crna,0.15,5,2,21,1,1,20.6,smeda:79 crna:11 crna:10,10,120 72 38
+G,crna,0.15,5,3,17.1,1,1,17.1,smeda:83 crna:10 crna:8,12,120 72 38
+G,crna,0.15,5,4,19.7,1,1,19,smeda:81 crna:10 crna:9,8,120 72 38
+G,crna,0.15,5,5,26.1,1,1,26.4,smeda:74 crna:14 crna:13,11,120 72 38
+G,crna,0.3,3,0,0,0,0,0,smeda:36 smeda:33 smeda:31,36,120 72 38
+G,crna,0.3,3,1,43.5,1,1,42.7,smeda:57 crna:22 crna:20,8,120 72 38
+G,crna,0.3,3,2,42,1,1,41.5,smeda:58 crna:22 crna:20,8,120 72 38
+G,crna,0.3,3,3,26,1,1,25.9,smeda:74 crna:14 crna:12,8,120 72 38
+G,crna,0.3,3,4,66.1,1,1,65.6,crna:66 smeda:19 smeda:16,9,120 72 38
+G,crna,0.3,3,5,13,1,1,12.2,smeda:88 crna:6 crna:6,5,120 72 38
+G,crna,0.3,5,0,27.7,1,1,27.8,smeda:72 crna:14 crna:14,7,120 72 38
+G,crna,0.3,5,1,51.8,1,1,50.8,crna:51 smeda:27 smeda:22,11,120 72 38
+G,crna,0.3,5,2,23,1,1,22.9,smeda:77 crna:14 crna:9,7,120 72 38
+G,crna,0.3,5,3,42,1,1,41.8,smeda:58 crna:23 crna:19,11,120 72 38
+G,crna,0.3,5,4,44.7,1,1,43.6,smeda:56 crna:23 crna:21,6,120 72 38
+G,crna,0.3,5,5,36,1,1,35.4,smeda:65 crna:18 crna:17,14,120 72 38
+G,crvena,0,3,0,0,0,0,0,smeda:38 smeda:33 smeda:29,15,120 72 38
+G,crvena,0,3,1,0,0,0,0,smeda:35 smeda:34 smeda:31,12,120 72 38
+G,crvena,0,3,2,0,0,0,0,smeda:38 smeda:32 smeda:30,16,120 72 38
+G,crvena,0,3,3,0,0,0,0,smeda:36 smeda:33 smeda:31,16,120 72 38
+G,crvena,0,3,4,0,0,0,0,smeda:37 smeda:32 smeda:32,22,120 72 38
+G,crvena,0,3,5,0,0,0,0,smeda:34 smeda:33 smeda:33,16,120 72 38
+G,crvena,0,5,0,0,0,0,0,smeda:37 smeda:32 smeda:31,17,120 72 38
+G,crvena,0,5,1,0,0,0,0,smeda:37 smeda:33 smeda:30,11,120 72 38
+G,crvena,0,5,2,0,0,0,0,smeda:40 smeda:31 smeda:29,18,120 72 38
+G,crvena,0,5,3,0,0,0,0,smeda:52 smeda:47 blijeda:1,13,120 72 38
+G,crvena,0,5,4,0,0,0,0,smeda:37 smeda:32 smeda:31,24,120 72 38
+G,crvena,0,5,5,0,0,0,0,smeda:36 smeda:32 smeda:32,16,120 72 38
+G,crvena,0.08,3,0,9.1,1,1,8.4,smeda:92 crvena:4 crvena:4,3,120 72 38
+G,crvena,0.08,3,1,21.6,1,1,21.7,smeda:78 crvena:11 crvena:11,10,120 72 38
+G,crvena,0.08,3,2,8.8,1,1,8.8,smeda:91 crvena:5 crvena:4,6,120 72 38
+G,crvena,0.08,3,3,6.3,1,1,5.6,smeda:94 crvena:3 crvena:2,5,120 72 38
+G,crvena,0.08,3,4,0,0,0,0,smeda:38 smeda:32 smeda:30,19,120 72 38
+G,crvena,0.08,3,5,38.1,1,1,37.1,smeda:63 crvena:21 crvena:16,6,120 72 38
+G,crvena,0.08,5,0,15.6,1,1,15.2,smeda:43 smeda:42 crvena:15,16,120 72 38
+G,crvena,0.08,5,1,0,0,0,0,smeda:38 smeda:32 smeda:30,34,120 72 38
+G,crvena,0.08,5,2,18.9,1,1,18.5,smeda:81 crvena:10 crvena:9,10,120 72 38
+G,crvena,0.08,5,3,10.4,1,1,9.8,smeda:90 crvena:5 crvena:5,3,120 72 38
+G,crvena,0.08,5,4,2.9,1,1,2.5,smeda:97 crvena:1 crvena:1,4,120 72 38
+G,crvena,0.08,5,5,11.1,1,1,11.3,smeda:89 crvena:7 crvena:5,10,120 72 38
+G,crvena,0.15,3,0,24.3,1,1,23.3,smeda:77 crvena:12 crvena:11,8,120 72 38
+G,crvena,0.15,3,1,1.6,0,1,1.2,smeda:53 smeda:46 crvena:1,13,120 72 38
+G,crvena,0.15,3,2,24.8,1,1,24.7,smeda:75 crvena:13 crvena:12,12,120 72 38
+G,crvena,0.15,3,3,12.5,1,1,12.1,smeda:88 crvena:7 crvena:5,8,120 72 38
+G,crvena,0.15,3,4,26.9,1,1,25.6,smeda:74 crvena:26 blijeda:1,2,120 72 38
+G,crvena,0.15,3,5,0,0,0,0,smeda:36 smeda:34 smeda:30,26,120 72 38
+G,crvena,0.15,5,0,26.9,1,1,26.1,smeda:73 crvena:26 blijeda:1,2,120 72 38
+G,crvena,0.15,5,1,17.1,1,1,16.7,smeda:83 crvena:9 crvena:8,8,120 72 38
+G,crvena,0.15,5,2,13.7,1,1,13.9,smeda:86 crvena:7 crvena:7,9,120 72 38
+G,crvena,0.15,5,3,31.1,1,1,30.9,smeda:69 crvena:17 crvena:14,9,120 72 38
+G,crvena,0.15,5,4,28.7,1,1,28.7,smeda:71 crvena:15 crvena:13,4,120 72 38
+G,crvena,0.15,5,5,13.3,1,1,12.7,smeda:87 crvena:6 crvena:6,4,120 72 38
+G,crvena,0.3,3,0,4.4,1,1,4.3,smeda:51 smeda:45 crvena:4,15,120 72 38
+G,crvena,0.3,3,1,20.9,1,1,20.1,smeda:80 crvena:10 crvena:10,7,120 72 38
+G,crvena,0.3,3,2,0,0,0,0,smeda:36 smeda:34 smeda:30,29,120 72 38
+G,crvena,0.3,3,3,14.2,1,1,13.5,smeda:86 crvena:7 crvena:6,5,120 72 38
+G,crvena,0.3,3,4,55.6,1,1,55.5,crvena:56 smeda:23 smeda:22,24,120 72 38
+G,crvena,0.3,3,5,0.5,0,1,0.5,smeda:52 smeda:47 crvena:0,14,120 72 38
+G,crvena,0.3,5,0,3.4,1,1,3.1,smeda:97 crvena:2 crvena:1,5,120 72 38
+G,crvena,0.3,5,1,37,1,1,36.3,smeda:64 crvena:19 crvena:17,6,120 72 38
+G,crvena,0.3,5,2,16.2,1,1,15.6,smeda:84 crvena:9 crvena:7,4,120 72 38
+G,crvena,0.3,5,3,37.6,1,1,36.5,smeda:63 crvena:21 crvena:16,11,120 72 38
+G,crvena,0.3,5,4,18.5,1,1,18.4,smeda:82 crvena:10 crvena:8,13,120 72 38
+G,crvena,0.3,5,5,33.5,1,1,33.3,smeda:67 crvena:18 crvena:15,10,120 72 38
+G,tamnocrvena,0,3,0,0,0,0,0,smeda:39 smeda:31 smeda:30,21,165 115 65
+G,tamnocrvena,0,3,1,0,0,0,0,smeda:43 smeda:30 smeda:27,12,165 115 65
+G,tamnocrvena,0,3,2,0,0,0,0,smeda:40 smeda:30 smeda:30,12,165 115 65
+G,tamnocrvena,0,3,3,0,0,0,0,smeda:41 smeda:32 smeda:27,12,165 115 65
+G,tamnocrvena,0,3,4,0,0,0,0,smeda:38 smeda:31 smeda:31,20,165 115 65
+G,tamnocrvena,0,3,5,0,0,0,0,smeda:42 smeda:31 smeda:27,11,165 115 65
+G,tamnocrvena,0,5,0,0,0,0,0,smeda:38 smeda:32 smeda:30,19,165 115 65
+G,tamnocrvena,0,5,1,0,0,0,0,smeda:36 smeda:34 smeda:31,41,165 115 65
+G,tamnocrvena,0,5,2,0,0,0,0,smeda:38 smeda:33 smeda:29,28,165 115 65
+G,tamnocrvena,0,5,3,0,0,0,0,smeda:40 smeda:32 smeda:28,11,165 115 65
+G,tamnocrvena,0,5,4,0,0,0,0,smeda:50 smeda:50 blijeda:0,14,165 115 65
+G,tamnocrvena,0,5,5,0,0,0,0,smeda:41 smeda:31 smeda:28,45,165 115 65
+G,tamnocrvena,0.08,3,0,0,0,0,0,smeda:40 smeda:34 smeda:26,10,165 115 65
+G,tamnocrvena,0.08,3,1,0.4,0,1,0.2,smeda:52 smeda:48 tamnocrvena:0,11,165 115 65
+G,tamnocrvena,0.08,3,2,11.7,1,1,10.9,smeda:45 smeda:44 tamnocrvena:11,12,165 115 65
+G,tamnocrvena,0.08,3,3,12.2,1,1,11.4,smeda:89 tamnocrvena:7 tamnocrvena:5,2,165 115 65
+G,tamnocrvena,0.08,3,4,12.3,1,1,12.3,smeda:88 tamnocrvena:8 tamnocrvena:5,4,165 115 65
+G,tamnocrvena,0.08,3,5,29.1,1,1,28.2,smeda:72 tamnocrvena:15 tamnocrvena:14,7,165 115 65
+G,tamnocrvena,0.08,5,0,3.3,1,1,3,smeda:97 tamnocrvena:3 blijeda:0,2,165 115 65
+G,tamnocrvena,0.08,5,1,14.9,1,1,14.6,smeda:85 tamnocrvena:7 tamnocrvena:7,9,165 115 65
+G,tamnocrvena,0.08,5,2,18.1,1,1,17.7,smeda:42 smeda:40 tamnocrvena:18,11,165 115 65
+G,tamnocrvena,0.08,5,3,22.9,1,1,23.2,smeda:40 smeda:37 tamnocrvena:23,13,165 115 65
+G,tamnocrvena,0.08,5,4,17.2,1,1,16.7,smeda:83 tamnocrvena:9 tamnocrvena:8,4,165 115 65
+G,tamnocrvena,0.08,5,5,19,1,1,19.5,smeda:80 tamnocrvena:10 tamnocrvena:10,10,165 115 65
+G,tamnocrvena,0.15,3,0,45,1,1,43.4,smeda:57 tamnocrvena:23 tamnocrvena:20,7,165 115 65
+G,tamnocrvena,0.15,3,1,0.8,0,1,0.5,smeda:50 smeda:50 tamnocrvena:0,14,165 115 65
+G,tamnocrvena,0.15,3,2,0,0,0,0,smeda:50 smeda:49 blijeda:1,12,165 115 65
+G,tamnocrvena,0.15,3,3,18,1,1,17.5,smeda:83 tamnocrvena:10 tamnocrvena:8,23,165 115 65
+G,tamnocrvena,0.15,3,4,22.2,1,1,21.9,smeda:78 tamnocrvena:12 tamnocrvena:10,9,165 115 65
+G,tamnocrvena,0.15,3,5,12.4,1,1,12.6,smeda:87 tamnocrvena:7 tamnocrvena:5,6,165 115 65
+G,tamnocrvena,0.15,5,0,18.8,1,1,18.2,smeda:82 tamnocrvena:9 tamnocrvena:9,6,165 115 65
+G,tamnocrvena,0.15,5,1,0,0,0,0,smeda:38 smeda:33 smeda:29,17,165 115 65
+G,tamnocrvena,0.15,5,2,37.5,1,1,36.4,tamnocrvena:36 smeda:32 smeda:32,11,165 115 65
+G,tamnocrvena,0.15,5,3,1.1,0,1,1.2,smeda:53 smeda:46 tamnocrvena:1,15,165 115 65
+G,tamnocrvena,0.15,5,4,25.7,1,1,24.7,smeda:75 tamnocrvena:13 tamnocrvena:12,10,165 115 65
+G,tamnocrvena,0.15,5,5,31.7,1,1,31,smeda:69 tamnocrvena:17 tamnocrvena:14,5,165 115 65
+G,tamnocrvena,0.3,3,0,40.9,1,1,39.6,smeda:60 tamnocrvena:21 tamnocrvena:19,9,165 115 65
+G,tamnocrvena,0.3,3,1,0.4,0,1,0.1,smeda:52 smeda:48 tamnocrvena:0,11,165 115 65
+G,tamnocrvena,0.3,3,2,44.3,1,1,43.8,tamnocrvena:44 smeda:30 smeda:26,11,165 115 65
+G,tamnocrvena,0.3,3,3,56,1,1,55.7,tamnocrvena:56 smeda:23 smeda:21,8,165 115 65
+G,tamnocrvena,0.3,3,4,44.3,1,1,43.2,smeda:57 tamnocrvena:24 tamnocrvena:20,4,165 115 65
+G,tamnocrvena,0.3,3,5,1.9,0,1,1.5,smeda:52 smeda:46 tamnocrvena:2,11,165 115 65
+G,tamnocrvena,0.3,5,0,58.1,1,1,57,tamnocrvena:57 smeda:23 smeda:20,9,165 115 65
+G,tamnocrvena,0.3,5,1,31.6,1,1,31.5,smeda:68 tamnocrvena:16 tamnocrvena:15,10,165 115 65
+G,tamnocrvena,0.3,5,2,28.7,1,1,28.2,smeda:72 tamnocrvena:15 tamnocrvena:13,5,165 115 65
+G,tamnocrvena,0.3,5,3,6,1,1,5.9,smeda:92 tamnocrvena:6 blijeda:3,2,165 115 65
+G,tamnocrvena,0.3,5,4,27.1,1,1,26.4,smeda:74 tamnocrvena:14 tamnocrvena:12,6,165 115 65
+G,tamnocrvena,0.3,5,5,23.2,1,1,22.3,smeda:78 tamnocrvena:12 tamnocrvena:11,8,165 115 65
+G,crna,0,3,0,0,0,0,0,smeda:51 smeda:48 blijeda:0,14,165 115 65
+G,crna,0,3,1,0,0,0,0,smeda:38 smeda:33 smeda:29,23,165 115 65
+G,crna,0,3,2,0,0,0,0,smeda:37 smeda:33 smeda:30,21,165 115 65
+G,crna,0,3,3,0,0,0,0,smeda:37 smeda:34 smeda:30,32,165 115 65
+G,crna,0,3,4,0,0,0,0,smeda:42 smeda:30 smeda:28,17,165 115 65
+G,crna,0,3,5,0,0,0,0,smeda:40 smeda:31 smeda:29,36,165 115 65
+G,crna,0,5,0,0,0,0,0,smeda:36 smeda:36 smeda:28,22,165 115 65
+G,crna,0,5,1,0,0,0,0,smeda:41 smeda:31 smeda:28,11,165 115 65
+G,crna,0,5,2,0,0,0,0,smeda:39 smeda:31 smeda:29,11,165 115 65
+G,crna,0,5,3,0,0,0,0,smeda:40 smeda:32 smeda:28,20,165 115 65
+G,crna,0,5,4,0,0,0,0,smeda:41 smeda:32 smeda:27,12,165 115 65
+G,crna,0,5,5,0,0,0,0,smeda:36 smeda:36 smeda:28,50,165 115 65
+G,crna,0.08,3,0,12.6,1,1,11.8,smeda:88 crna:6 crna:6,10,165 115 65
+G,crna,0.08,3,1,18.7,1,1,18,smeda:82 crna:10 crna:8,14,165 115 65
+G,crna,0.08,3,2,0,0,0,0,smeda:40 smeda:33 smeda:28,32,165 115 65
+G,crna,0.08,3,3,25.6,1,1,24.6,smeda:75 crna:15 crna:10,10,165 115 65
+G,crna,0.08,3,4,26.3,1,1,25.6,smeda:74 crna:13 crna:12,4,165 115 65
+G,crna,0.08,3,5,10.1,1,1,9.6,smeda:90 crna:5 crna:5,8,165 115 65
+G,crna,0.08,5,0,6,1,1,6.1,smeda:94 crna:3 crna:3,6,165 115 65
+G,crna,0.08,5,1,17.2,1,1,16.7,smeda:83 crna:9 crna:8,12,165 115 65
+G,crna,0.08,5,2,15,1,1,14.4,smeda:86 crna:7 crna:7,11,165 115 65
+G,crna,0.08,5,3,21.3,1,1,20.8,smeda:79 crna:12 crna:9,11,165 115 65
+G,crna,0.08,5,4,17.9,1,1,17.8,smeda:82 crna:10 crna:8,6,165 115 65
+G,crna,0.08,5,5,7.3,1,1,7.4,smeda:93 crna:4 crna:3,9,165 115 65
+G,crna,0.15,3,0,0,0,0,0,smeda:36 smeda:36 smeda:28,22,165 115 65
+G,crna,0.15,3,1,40.5,1,1,39.7,smeda:60 crna:21 crna:19,10,165 115 65
+G,crna,0.15,3,2,0,0,0,0,smeda:40 smeda:34 smeda:26,18,165 115 65
+G,crna,0.15,3,3,14.3,1,1,14.2,smeda:86 crna:7 crna:7,13,165 115 65
+G,crna,0.15,3,4,13,1,1,12.9,smeda:87 crna:7 crna:6,5,165 115 65
+G,crna,0.15,3,5,2.7,1,1,2.7,smeda:97 crna:1 crna:1,3,165 115 65
+G,crna,0.15,5,0,27.3,1,1,27,smeda:73 crna:14 crna:13,7,165 115 65
+G,crna,0.15,5,1,36.8,1,1,35.9,smeda:64 crna:18 crna:18,14,165 115 65
+G,crna,0.15,5,2,16.1,1,1,15.4,smeda:85 crna:8 crna:7,5,165 115 65
+G,crna,0.15,5,3,22.4,1,1,22.8,smeda:77 crna:13 crna:10,12,165 115 65
+G,crna,0.15,5,4,31.6,1,1,30.6,smeda:69 crna:15 crna:15,8,165 115 65
+G,crna,0.15,5,5,12.8,1,1,12.2,smeda:88 crna:7 crna:6,8,165 115 65
+G,crna,0.3,3,0,22.6,1,1,21.8,smeda:78 crna:11 crna:10,10,165 115 65
+G,crna,0.3,3,1,24.3,1,1,23.4,smeda:77 crna:12 crna:11,6,165 115 65
+G,crna,0.3,3,2,49.6,1,1,48.4,smeda:52 crna:27 crna:21,8,165 115 65
+G,crna,0.3,3,3,26.1,1,1,26,smeda:74 crna:14 crna:12,9,165 115 65
+G,crna,0.3,3,4,40.7,1,1,40.7,smeda:59 crna:22 crna:19,7,165 115 65
+G,crna,0.3,3,5,88.1,1,1,87.1,crna:87 smeda:8 smeda:5,5,165 115 65
+G,crna,0.3,5,0,24.3,1,1,23.9,smeda:76 crna:12 crna:12,10,165 115 65
+G,crna,0.3,5,1,25.1,1,1,24.8,smeda:75 crna:13 crna:12,14,165 115 65
+G,crna,0.3,5,2,27.6,1,1,27.1,smeda:73 crna:15 crna:12,9,165 115 65
+G,crna,0.3,5,3,26.8,1,1,26.5,smeda:73 crna:15 crna:11,10,165 115 65
+G,crna,0.3,5,4,27.5,1,1,26.6,smeda:73 crna:14 crna:12,6,165 115 65
+G,crna,0.3,5,5,24.4,1,1,23.6,smeda:76 crna:12 crna:12,6,165 115 65
+G,crvena,0,3,0,0,0,0,0,smeda:44 smeda:30 smeda:26,8,165 115 65
+G,crvena,0,3,1,0,0,0,0,smeda:40 smeda:33 smeda:27,13,165 115 65
+G,crvena,0,3,2,0,0,0,0,smeda:40 smeda:31 smeda:30,33,165 115 65
+G,crvena,0,3,3,0,0,0,0,smeda:40 smeda:33 smeda:27,11,165 115 65
+G,crvena,0,3,4,0,0,0,0,smeda:43 smeda:29 smeda:29,9,165 115 65
+G,crvena,0,3,5,0,0,0,0,smeda:39 smeda:33 smeda:28,39,165 115 65
+G,crvena,0,5,0,0,0,0,0,smeda:40 smeda:31 smeda:29,27,165 115 65
+G,crvena,0,5,1,0,0,0,0,smeda:34 smeda:34 smeda:32,28,165 115 65
+G,crvena,0,5,2,0,0,0,0,smeda:42 smeda:30 smeda:28,13,165 115 65
+G,crvena,0,5,3,0,0,0,0,smeda:41 smeda:30 smeda:29,24,165 115 65
+G,crvena,0,5,4,0,0,0,0,smeda:40 smeda:31 smeda:29,20,165 115 65
+G,crvena,0,5,5,0,0,0,0,smeda:42 smeda:30 smeda:28,10,165 115 65
+G,crvena,0.08,3,0,31,1,1,31.2,smeda:69 crvena:16 crvena:15,7,165 115 65
+G,crvena,0.08,3,1,0,0,0,0,smeda:43 smeda:29 smeda:28,29,165 115 65
+G,crvena,0.08,3,2,0,0,0,0,smeda:41 smeda:31 smeda:28,29,165 115 65
+G,crvena,0.08,3,3,23.8,1,1,22.9,smeda:77 crvena:23 blijeda:0,2,165 115 65
+G,crvena,0.08,3,4,0,0,0,0,smeda:50 smeda:49 blijeda:1,14,165 115 65
+G,crvena,0.08,3,5,5,1,1,4.6,smeda:51 smeda:45 crvena:5,11,165 115 65
+G,crvena,0.08,5,0,24.4,1,1,24.3,smeda:76 crvena:13 crvena:11,8,165 115 65
+G,crvena,0.08,5,1,15,1,1,15.5,smeda:84 crvena:8 crvena:7,8,165 115 65
+G,crvena,0.08,5,2,18.5,1,1,18.5,smeda:82 crvena:10 crvena:9,9,165 115 65
+G,crvena,0.08,5,3,0,0,0,0,smeda:40 smeda:32 smeda:29,50,165 115 65
+G,crvena,0.08,5,4,19.7,1,1,19.1,smeda:81 crvena:11 crvena:8,5,165 115 65
+G,crvena,0.08,5,5,0,0,0,0,smeda:44 smeda:30 smeda:26,25,165 115 65
+G,crvena,0.15,3,0,0,0,0,0,smeda:39 smeda:32 smeda:28,24,165 115 65
+G,crvena,0.15,3,1,0.8,0,1,0.8,smeda:50 smeda:49 crvena:1,16,165 115 65
+G,crvena,0.15,3,2,0,0,0,0,smeda:37 smeda:34 smeda:29,25,165 115 65
+G,crvena,0.15,3,3,34.5,1,1,33.3,smeda:67 crvena:17 crvena:16,6,165 115 65
+G,crvena,0.15,3,4,14.7,1,1,14.4,smeda:86 crvena:8 crvena:6,11,165 115 65
+G,crvena,0.15,3,5,34.5,1,1,33.7,smeda:66 crvena:17 crvena:16,9,165 115 65
+G,crvena,0.15,5,0,35.2,1,1,34.6,smeda:65 crvena:19 crvena:15,9,165 115 65
+G,crvena,0.15,5,1,33,1,1,31.8,smeda:68 crvena:17 crvena:15,6,165 115 65
+G,crvena,0.15,5,2,27.2,1,1,26.2,smeda:74 crvena:13 crvena:13,8,165 115 65
+G,crvena,0.15,5,3,26.4,1,1,25.5,smeda:74 crvena:14 crvena:11,4,165 115 65
+G,crvena,0.15,5,4,9.7,1,1,9.1,smeda:91 crvena:5 crvena:4,6,165 115 65
+G,crvena,0.15,5,5,6.1,1,1,5.7,smeda:94 crvena:3 crvena:2,6,165 115 65
+G,crvena,0.3,3,0,22.2,1,1,22,smeda:78 crvena:12 crvena:10,10,165 115 65
+G,crvena,0.3,3,1,0,0,0,0,smeda:40 smeda:32 smeda:28,50,165 115 65
+G,crvena,0.3,3,2,14.2,1,1,13.3,smeda:87 crvena:7 crvena:6,8,165 115 65
+G,crvena,0.3,3,3,17.5,1,1,17.4,smeda:83 crvena:9 crvena:9,3,165 115 65
+G,crvena,0.3,3,4,3,1,1,2.4,smeda:54 smeda:43 crvena:2,11,165 115 65
+G,crvena,0.3,3,5,0,0,0,0,smeda:37 smeda:34 smeda:29,19,165 115 65
+G,crvena,0.3,5,0,43.4,1,1,43.1,smeda:57 crvena:22 crvena:21,8,165 115 65
+G,crvena,0.3,5,1,38.5,1,1,37.5,smeda:62 crvena:19 crvena:18,12,165 115 65
+G,crvena,0.3,5,2,5.8,1,1,5.8,smeda:94 crvena:6 blijeda:0,2,165 115 65
+G,crvena,0.3,5,3,33.5,1,1,33.5,smeda:67 crvena:18 crvena:16,10,165 115 65
+G,crvena,0.3,5,4,35.2,1,1,35.1,smeda:65 crvena:19 crvena:16,9,165 115 65
+G,crvena,0.3,5,5,37.4,1,1,36.8,smeda:63 crvena:18 crvena:18,12,165 115 65
+G,tamnocrvena,0,3,0,0,1,0,0,smeda:38 smeda:33 smeda:29,24,70 42 24
+G,tamnocrvena,0,3,1,0,1,0,0,smeda:35 smeda:35 smeda:29,18,70 42 24
+G,tamnocrvena,0,3,2,0,1,0,0,smeda:35 smeda:35 smeda:30,24,70 42 24
+G,tamnocrvena,0,3,3,0,1,0,0,smeda:35 smeda:33 smeda:32,20,70 42 24
+G,tamnocrvena,0,3,4,0,1,0,0,smeda:34 smeda:34 smeda:32,21,70 42 24
+G,tamnocrvena,0,3,5,0,1,0,0,smeda:34 smeda:34 smeda:31,15,70 42 24
+G,tamnocrvena,0,5,0,0,1,0,0,smeda:34 smeda:33 smeda:32,20,70 42 24
+G,tamnocrvena,0,5,1,0,1,0,0,smeda:36 smeda:34 smeda:30,16,70 42 24
+G,tamnocrvena,0,5,2,0,1,0,0,smeda:36 smeda:34 smeda:30,15,70 42 24
+G,tamnocrvena,0,5,3,0,1,0,0,smeda:35 smeda:33 smeda:33,14,70 42 24
+G,tamnocrvena,0,5,4,0,1,0,0,smeda:34 smeda:33 smeda:32,23,70 42 24
+G,tamnocrvena,0,5,5,0,1,0,0,smeda:35 smeda:33 smeda:32,14,70 42 24
+G,tamnocrvena,0.08,3,0,28.9,1,1,28.3,smeda:72 tamnocrvena:15 tamnocrvena:13,8,70 42 24
+G,tamnocrvena,0.08,3,1,23.1,1,1,22.7,smeda:77 tamnocrvena:12 tamnocrvena:11,13,70 42 24
+G,tamnocrvena,0.08,3,2,6.3,1,1,6.3,smeda:49 smeda:45 tamnocrvena:6,13,70 42 24
+G,tamnocrvena,0.08,3,3,0,1,0,0,smeda:35 smeda:33 smeda:32,17,70 42 24
+G,tamnocrvena,0.08,3,4,25.3,1,1,24.9,smeda:75 tamnocrvena:13 tamnocrvena:12,11,70 42 24
+G,tamnocrvena,0.08,3,5,9,1,1,8.8,smeda:46 smeda:45 tamnocrvena:9,16,70 42 24
+G,tamnocrvena,0.08,5,0,20.8,1,1,20.5,smeda:80 tamnocrvena:11 tamnocrvena:10,8,70 42 24
+G,tamnocrvena,0.08,5,1,15.3,1,1,15,smeda:85 tamnocrvena:8 tamnocrvena:7,7,70 42 24
+G,tamnocrvena,0.08,5,2,28,1,1,27.7,smeda:72 tamnocrvena:15 tamnocrvena:13,8,70 42 24
+G,tamnocrvena,0.08,5,3,3.1,1,1,2.9,smeda:97 tamnocrvena:2 tamnocrvena:1,12,70 42 24
+G,tamnocrvena,0.08,5,4,4.6,1,1,4.3,smeda:48 smeda:48 tamnocrvena:4,15,70 42 24
+G,tamnocrvena,0.08,5,5,3,1,1,3.1,smeda:48 smeda:48 tamnocrvena:3,16,70 42 24
+G,tamnocrvena,0.15,3,0,14.7,1,1,13.9,smeda:86 tamnocrvena:8 tamnocrvena:6,4,70 42 24
+G,tamnocrvena,0.15,3,1,13.5,1,1,12.7,smeda:87 tamnocrvena:7 tamnocrvena:5,10,70 42 24
+G,tamnocrvena,0.15,3,2,0,1,0,0,smeda:37 smeda:33 smeda:30,32,70 42 24
+G,tamnocrvena,0.15,3,3,27.5,1,1,26.6,smeda:73 tamnocrvena:14 tamnocrvena:13,3,70 42 24
+G,tamnocrvena,0.15,3,4,3.6,1,1,3.5,smeda:97 tamnocrvena:2 tamnocrvena:2,4,70 42 24
+G,tamnocrvena,0.15,3,5,15.9,1,1,15,smeda:85 tamnocrvena:9 tamnocrvena:6,6,70 42 24
+G,tamnocrvena,0.15,5,0,13.5,1,1,13.1,smeda:87 tamnocrvena:7 tamnocrvena:6,6,70 42 24
+G,tamnocrvena,0.15,5,1,23.9,1,1,23.2,smeda:77 tamnocrvena:12 tamnocrvena:11,6,70 42 24
+G,tamnocrvena,0.15,5,2,29.1,1,1,28.7,smeda:71 tamnocrvena:15 tamnocrvena:13,5,70 42 24
+G,tamnocrvena,0.15,5,3,21.9,1,1,21.5,smeda:79 tamnocrvena:12 tamnocrvena:9,11,70 42 24
+G,tamnocrvena,0.15,5,4,21.8,1,1,21,smeda:79 tamnocrvena:12 tamnocrvena:9,5,70 42 24
+G,tamnocrvena,0.15,5,5,26.4,1,1,26.3,smeda:74 tamnocrvena:14 tamnocrvena:12,5,70 42 24
+G,tamnocrvena,0.3,3,0,42.5,1,1,42.5,smeda:57 tamnocrvena:22 tamnocrvena:21,8,70 42 24
+G,tamnocrvena,0.3,3,1,61.5,1,1,60.8,tamnocrvena:61 smeda:20 smeda:19,8,70 42 24
+G,tamnocrvena,0.3,3,2,37.6,1,1,37.4,smeda:63 tamnocrvena:19 tamnocrvena:18,8,70 42 24
+G,tamnocrvena,0.3,3,3,12.5,1,1,12.4,smeda:88 tamnocrvena:6 tamnocrvena:6,4,70 42 24
+G,tamnocrvena,0.3,3,4,31.3,1,1,30.4,smeda:70 tamnocrvena:15 tamnocrvena:15,7,70 42 24
+G,tamnocrvena,0.3,3,5,25.6,1,1,24.8,smeda:75 tamnocrvena:13 tamnocrvena:12,13,70 42 24
+G,tamnocrvena,0.3,5,0,29.8,1,1,28.9,smeda:71 tamnocrvena:15 tamnocrvena:14,9,70 42 24
+G,tamnocrvena,0.3,5,1,35.6,1,1,35,smeda:65 tamnocrvena:18 tamnocrvena:17,7,70 42 24
+G,tamnocrvena,0.3,5,2,29.2,1,1,28.3,smeda:72 tamnocrvena:15 tamnocrvena:14,6,70 42 24
+G,tamnocrvena,0.3,5,3,49.6,1,1,48.3,tamnocrvena:48 smeda:26 smeda:25,15,70 42 24
+G,tamnocrvena,0.3,5,4,5.4,1,1,5.4,smeda:95 tamnocrvena:3 tamnocrvena:2,3,70 42 24
+G,tamnocrvena,0.3,5,5,28,1,1,27.2,smeda:73 tamnocrvena:14 tamnocrvena:13,6,70 42 24
+G,crna,0,3,0,0,1,0,0,smeda:37 smeda:33 smeda:30,21,70 42 24
+G,crna,0,3,1,0,1,0,0,smeda:37 smeda:33 smeda:30,11,70 42 24
+G,crna,0,3,2,0,1,0,0,smeda:35 smeda:33 smeda:32,19,70 42 24
+G,crna,0,3,3,0,1,0,0,smeda:36 smeda:33 smeda:31,18,70 42 24
+G,crna,0,3,4,0,1,0,0,smeda:36 smeda:33 smeda:31,16,70 42 24
+G,crna,0,3,5,0,1,0,0,smeda:34 smeda:34 smeda:32,14,70 42 24
+G,crna,0,5,0,0,1,0,0,smeda:35 smeda:33 smeda:31,16,70 42 24
+G,crna,0,5,1,0,1,0,0,smeda:35 smeda:33 smeda:32,12,70 42 24
+G,crna,0,5,2,0,1,0,0,smeda:97 blijeda:2 blijeda:1,5,70 42 24
+G,crna,0,5,3,0,1,0,0,smeda:36 smeda:35 smeda:29,14,70 42 24
+G,crna,0,5,4,0,1,0,0,smeda:35 smeda:33 smeda:32,17,70 42 24
+G,crna,0,5,5,0,1,0,0,smeda:36 smeda:34 smeda:30,50,70 42 24
+G,crna,0.08,3,0,3.6,1,1,3.2,smeda:97 crna:2 crna:1,8,70 42 24
+G,crna,0.08,3,1,3.8,1,1,4,smeda:96 crna:2 crna:2,8,70 42 24
+G,crna,0.08,3,2,1.1,1,1,0.7,smeda:99 crna:0 crna:0,2,70 42 24
+G,crna,0.08,3,3,18.6,1,1,17.7,smeda:82 crna:11 crna:7,9,70 42 24
+G,crna,0.08,3,4,29.6,1,1,29.8,smeda:70 crna:15 crna:14,4,70 42 24
+G,crna,0.08,3,5,7.6,1,1,6.9,smeda:93 crna:7 blijeda:0,2,70 42 24
+G,crna,0.08,5,0,0,1,0,0,smeda:35 smeda:33 smeda:32,39,70 42 24
+G,crna,0.08,5,1,15.6,1,1,15.8,smeda:84 crna:9 crna:7,15,70 42 24
+G,crna,0.08,5,2,9.9,1,1,10.1,smeda:90 crna:5 crna:5,11,70 42 24
+G,crna,0.08,5,3,0,1,0,0,smeda:34 smeda:34 smeda:32,9,70 42 24
+G,crna,0.08,5,4,2.5,1,1,2.5,smeda:51 smeda:46 crna:3,11,70 42 24
+G,crna,0.08,5,5,14.1,1,1,14.2,smeda:43 smeda:42 crna:14,14,70 42 24
+G,crna,0.15,3,0,40.6,1,1,39,smeda:61 crna:20 crna:19,6,70 42 24
+G,crna,0.15,3,1,0,1,0,0,smeda:37 smeda:35 smeda:28,20,70 42 24
+G,crna,0.15,3,2,19.8,1,1,18.8,smeda:81 crna:10 crna:9,6,70 42 24
+G,crna,0.15,3,3,61.2,1,1,59.8,crna:60 smeda:22 smeda:18,8,70 42 24
+G,crna,0.15,3,4,48.5,1,1,47.7,smeda:52 crna:25 crna:22,4,70 42 24
+G,crna,0.15,3,5,52,1,1,50.2,crna:50 smeda:25 smeda:25,18,70 42 24
+G,crna,0.15,5,0,13.2,1,1,12.6,smeda:87 crna:6 crna:6,8,70 42 24
+G,crna,0.15,5,1,38.5,1,1,37.7,smeda:62 crna:20 crna:18,11,70 42 24
+G,crna,0.15,5,2,34.9,1,1,33.7,smeda:66 crna:18 crna:16,9,70 42 24
+G,crna,0.15,5,3,22.5,1,1,22.1,smeda:78 crna:12 crna:10,13,70 42 24
+G,crna,0.15,5,4,15.1,1,1,14.9,smeda:85 crna:9 crna:6,6,70 42 24
+G,crna,0.15,5,5,11.9,1,1,11.6,smeda:88 crna:6 crna:6,10,70 42 24
+G,crna,0.3,3,0,89.9,1,1,89.4,crna:89 smeda:6 smeda:5,7,70 42 24
+G,crna,0.3,3,1,58.9,1,1,57.9,crna:58 smeda:22 smeda:20,14,70 42 24
+G,crna,0.3,3,2,64.5,1,1,62.5,crna:63 smeda:19 smeda:18,15,70 42 24
+G,crna,0.3,3,3,8.8,1,1,7.8,smeda:92 crna:4 crna:3,10,70 42 24
+G,crna,0.3,3,4,44.7,1,1,43.7,smeda:56 crna:24 crna:20,8,70 42 24
+G,crna,0.3,3,5,14.1,1,1,13.1,smeda:87 crna:7 crna:6,8,70 42 24
+G,crna,0.3,5,0,39.1,1,1,39.1,smeda:61 crna:20 crna:19,10,70 42 24
+G,crna,0.3,5,1,16.1,1,1,16.3,smeda:84 crna:16 blijeda:0,2,70 42 24
+G,crna,0.3,5,2,0,1,0,0,smeda:34 smeda:34 smeda:31,23,70 42 24
+G,crna,0.3,5,3,56.8,1,1,55.3,crna:55 smeda:25 smeda:20,15,70 42 24
+G,crna,0.3,5,4,30.6,1,1,29.9,smeda:70 crna:15 crna:15,4,70 42 24
+G,crna,0.3,5,5,38.5,1,1,37.2,smeda:63 crna:19 crna:18,9,70 42 24
+G,crvena,0,3,0,0,1,0,0,smeda:35 smeda:34 smeda:31,13,70 42 24
+G,crvena,0,3,1,0,1,0,0,smeda:35 smeda:35 smeda:30,15,70 42 24
+G,crvena,0,3,2,0,1,0,0,smeda:35 smeda:34 smeda:31,17,70 42 24
+G,crvena,0,3,3,0,1,0,0,smeda:35 smeda:33 smeda:32,20,70 42 24
+G,crvena,0,3,4,0,1,0,0,smeda:50 smeda:50 blijeda:0,20,70 42 24
+G,crvena,0,3,5,0,1,0,0,smeda:34 smeda:33 smeda:33,19,70 42 24
+G,crvena,0,5,0,0,1,0,0,smeda:38 smeda:31 smeda:31,17,70 42 24
+G,crvena,0,5,1,0,1,0,0,smeda:37 smeda:31 smeda:31,13,70 42 24
+G,crvena,0,5,2,0,1,0,0,smeda:36 smeda:33 smeda:31,18,70 42 24
+G,crvena,0,5,3,0,1,0,0,smeda:36 smeda:32 smeda:32,26,70 42 24
+G,crvena,0,5,4,0,1,0,0,smeda:36 smeda:33 smeda:31,13,70 42 24
+G,crvena,0,5,5,0,1,0,0,smeda:34 smeda:33 smeda:33,12,70 42 24
+G,crvena,0.08,3,0,10.1,1,1,10.1,smeda:90 crvena:5 crvena:5,4,70 42 24
+G,crvena,0.08,3,1,6.5,1,1,5.9,smeda:94 crvena:3 crvena:3,5,70 42 24
+G,crvena,0.08,3,2,15.7,1,1,15.1,smeda:85 crvena:8 crvena:7,8,70 42 24
+G,crvena,0.08,3,3,0,1,0,0,smeda:34 smeda:34 smeda:32,12,70 42 24
+G,crvena,0.08,3,4,0,1,0,0,smeda:38 smeda:35 smeda:28,16,70 42 24
+G,crvena,0.08,3,5,37.4,1,1,36.7,smeda:63 crvena:21 crvena:16,9,70 42 24
+G,crvena,0.08,5,0,9.8,1,1,9.4,smeda:91 crvena:9 blijeda:0,2,70 42 24
+G,crvena,0.08,5,1,0,1,0,0,smeda:36 smeda:33 smeda:32,16,70 42 24
+G,crvena,0.08,5,2,18.8,1,1,18.2,smeda:82 crvena:9 crvena:9,9,70 42 24
+G,crvena,0.08,5,3,15.8,1,1,16.1,smeda:84 crvena:9 crvena:8,6,70 42 24
+G,crvena,0.08,5,4,7,1,1,6.8,smeda:93 crvena:4 crvena:3,3,70 42 24
+G,crvena,0.08,5,5,8.2,1,1,7.9,smeda:92 crvena:5 crvena:3,9,70 42 24
+G,crvena,0.15,3,0,44,1,1,42.6,smeda:57 crvena:22 crvena:21,9,70 42 24
+G,crvena,0.15,3,1,0,1,0,0,smeda:40 smeda:32 smeda:27,39,70 42 24
+G,crvena,0.15,3,2,15.6,1,1,14.7,smeda:85 crvena:8 crvena:7,12,70 42 24
+G,crvena,0.15,3,3,7.4,1,1,7.6,smeda:92 crvena:4 crvena:3,4,70 42 24
+G,crvena,0.15,3,4,50.1,1,1,49.7,smeda:50 crvena:28 crvena:22,8,70 42 24
+G,crvena,0.15,3,5,29.8,1,1,30.3,smeda:70 crvena:16 crvena:15,6,70 42 24
+G,crvena,0.15,5,0,22.4,1,1,21.9,smeda:78 crvena:11 crvena:11,6,70 42 24
+G,crvena,0.15,5,1,16.5,1,1,15.8,smeda:84 crvena:8 crvena:8,5,70 42 24
+G,crvena,0.15,5,2,17.6,1,1,16.9,smeda:83 crvena:9 crvena:8,4,70 42 24
+G,crvena,0.15,5,3,32.3,1,1,31.5,smeda:68 crvena:17 crvena:15,9,70 42 24
+G,crvena,0.15,5,4,8.2,1,1,7.8,smeda:92 crvena:4 crvena:4,5,70 42 24
+G,crvena,0.15,5,5,9.7,1,1,9.9,smeda:90 crvena:5 crvena:5,6,70 42 24
+G,crvena,0.3,3,0,0,1,0,0,smeda:37 smeda:33 smeda:29,28,70 42 24
+G,crvena,0.3,3,1,39,1,1,38.4,smeda:62 crvena:20 crvena:18,5,70 42 24
+G,crvena,0.3,3,2,55.3,1,1,54.2,crvena:54 smeda:23 smeda:23,11,70 42 24
+G,crvena,0.3,3,3,5,1,1,4.4,smeda:96 crvena:2 crvena:2,3,70 42 24
+G,crvena,0.3,3,4,14.4,1,1,13.6,smeda:86 crvena:7 crvena:7,12,70 42 24
+G,crvena,0.3,3,5,0,1,0,0,smeda:36 smeda:34 smeda:31,12,70 42 24
+G,crvena,0.3,5,0,58.3,1,1,57,crvena:57 smeda:23 smeda:20,22,70 42 24
+G,crvena,0.3,5,1,0,1,0,0,smeda:35 smeda:34 smeda:31,18,70 42 24
+G,crvena,0.3,5,2,18.3,1,1,17.4,smeda:83 crvena:9 crvena:8,4,70 42 24
+G,crvena,0.3,5,3,26.4,1,1,26.5,smeda:73 crvena:14 crvena:12,6,70 42 24
+G,crvena,0.3,5,4,41.4,1,1,40.6,smeda:59 crvena:22 crvena:19,9,70 42 24
+G,crvena,0.3,5,5,38.7,1,1,38,smeda:62 crvena:21 crvena:16,5,70 42 24

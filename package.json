@@ -1,0 +1,27 @@
+{
+  "name": "stool-color-check",
+  "version": "2.1.1",
+  "private": true,
+  "description": "Experimental, privacy-first web app that describes the color of a marked part of a photo in words and keeps a symptom diary. Not a medical device.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "http-server app -p 8080 -c-1",
+    "test": "node app/tests/run-tests.mjs",
+    "fixtures": "node test-data/generator/make-fixtures.mjs test-data/generated",
+    "build:standalone": "node tools/build-standalone.mjs app dist/standalone.html",
+    "test:e2e": "node tests/e2e/run-all.mjs",
+    "charts": "python3 experimental/scripts/make-charts.py experimental/results docs/images",
+    "build:demo": "node tools/build-demo.mjs app dist/demo"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "esbuild": "0.25.12",
+    "http-server": "14.1.1",
+    "playwright": "1.63.0",
+    "playwright-core": "1.63.0"
+  }
+}

@@ -1,0 +1,113 @@
+{
+ "napomena": "Raster: piksel pripada krugu ako je njegov centar unutar kruga. Analitički: Greenova teorema po lukovima granice unije.",
+ "konfiguracija": 1000,
+ "rel_greska_pct": {
+  "medijan": 0.0185,
+  "p95": 0.169,
+  "max": 2.5484
+ },
+ "apsolutna_greska_po_obimu": {
+  "medijan": 0.0049,
+  "p95": 0.0195,
+  "max": 0.0751
+ },
+ "vrijeme": [
+  {
+   "W": 800,
+   "H": 600,
+   "krugova": 1,
+   "ms_geometrija_sa_poligonom": 0.251,
+   "ms_maska": 0.085,
+   "maska_MB": 0.46
+  },
+  {
+   "W": 800,
+   "H": 600,
+   "krugova": 3,
+   "ms_geometrija_sa_poligonom": 0.219,
+   "ms_maska": 0.115,
+   "maska_MB": 0.46
+  },
+  {
+   "W": 800,
+   "H": 600,
+   "krugova": 10,
+   "ms_geometrija_sa_poligonom": 0.392,
+   "ms_maska": 0.189,
+   "maska_MB": 0.46
+  },
+  {
+   "W": 800,
+   "H": 600,
+   "krugova": 30,
+   "ms_geometrija_sa_poligonom": 1.064,
+   "ms_maska": 0.159,
+   "maska_MB": 0.46
+  },
+  {
+   "W": 1600,
+   "H": 1200,
+   "krugova": 1,
+   "ms_geometrija_sa_poligonom": 0.334,
+   "ms_maska": 0.097,
+   "maska_MB": 1.83
+  },
+  {
+   "W": 1600,
+   "H": 1200,
+   "krugova": 3,
+   "ms_geometrija_sa_poligonom": 0.242,
+   "ms_maska": 0.308,
+   "maska_MB": 1.83
+  },
+  {
+   "W": 1600,
+   "H": 1200,
+   "krugova": 10,
+   "ms_geometrija_sa_poligonom": 0.547,
+   "ms_maska": 0.488,
+   "maska_MB": 1.83
+  },
+  {
+   "W": 1600,
+   "H": 1200,
+   "krugova": 30,
+   "ms_geometrija_sa_poligonom": 1.129,
+   "ms_maska": 0.491,
+   "maska_MB": 1.83
+  },
+  {
+   "W": 4000,
+   "H": 3000,
+   "krugova": 1,
+   "ms_geometrija_sa_poligonom": 0.577,
+   "ms_maska": 1.38,
+   "maska_MB": 11.44
+  },
+  {
+   "W": 4000,
+   "H": 3000,
+   "krugova": 3,
+   "ms_geometrija_sa_poligonom": 0.639,
+   "ms_maska": 1.202,
+   "maska_MB": 11.44
+  },
+  {
+   "W": 4000,
+   "H": 3000,
+   "krugova": 10,
+   "ms_geometrija_sa_poligonom": 1.309,
+   "ms_maska": 1.342,
+   "maska_MB": 11.44
+  },
+  {
+   "W": 4000,
+   "H": 3000,
+   "krugova": 30,
+   "ms_geometrija_sa_poligonom": 2.774,
+   "ms_maska": 2.501,
+   "maska_MB": 11.44
+  }
+ ],
+ "node": "v22.23.5"
+}

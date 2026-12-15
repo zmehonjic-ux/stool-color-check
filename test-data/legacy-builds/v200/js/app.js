@@ -1,0 +1,992 @@
+// Korisnički interfejs. Logika je u zasebnim modulima: color.js, image.js (+worker.js), rules.js, data.js, store.js, report.js, i18n.js.
+import { t, setLang, LANGS } from './i18n.js';
+import { CAT_KEYS, isSus, hex, words, lab as labRaw } from './color.js';
+import { decide, EMERGENCY, contextQuestions, DURATIONS } from './rules.js';
+import { sanitizeEntry, newId, localDate, localTime, fmtDate, filterEntries, stats, repeatAlerts, toCSV, toJSON, parseImport, SYMPTOMS, hasSymptom, addDays, SCHEMA } from './data.js';
+import { openStore, wipeEverything, encryptBackup, decryptBackup, cryptoAvailable } from './store.js';
+import { buildReport, reportBlocks, blocksToText, blocksToPdf } from './report.js';
+import { scene, DEMOS } from './synth.js';
+
+const VERSION = '2.0.0';
+const CHECKED = '2026-12-14';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const COUNTRIES = [['rs', '194'], ['ba', '124'], ['hr', '194'], ['me', '124'], ['mk', '194'], ['si', '112'], ['at', '144'], ['de', '112'], ['ch', '144'], ['eu', '112'], ['us', '911'], ['gb', '999'], ['au', '000']];
+const DEF = { lang: 'bs', theme: 'auto', contrast: false, text: 100, age: 'odrasla', country: 0, diary: false, dev: false };
+
+const S = { settings: { ...DEF }, store: null, entries: [], check: null, ist: { view: 'table', f: {}, month: null }, statP: 7, repP: 30, lastDecision: null };
+
+// ---------- pomoćne ----------
+function live(msg) { const el = $('live'); el.textContent = ''; setTimeout(() => { el.textContent = msg; }, 60); }
+function applyI18n(root = document) {
+  root.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  root.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  document.title = t('app_name');
+}
+const ICONS = {
+  4: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M21 3h22l18 18v22L43 61H21L3 43V21z" fill="currentColor"/><path d="M32 15v22" stroke="#6b2400" stroke-width="8" stroke-linecap="round"/><circle cx="32" cy="48" r="5" fill="#6b2400"/></svg>',
+  3: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5L61 57H3z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M32 23v17" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="32" cy="49" r="4" fill="currentColor"/></svg>',
+  2: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="6"/><path d="M32 16v17l11 7" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>',
+  1: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 32C14 16 50 16 60 32 50 48 14 48 4 32z" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="9" fill="currentColor"/></svg>',
+  0: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="5" width="54" height="54" rx="10" fill="none" stroke="currentColor" stroke-width="6"/><path d="M19 33l9 9 17-19" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  n: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="8 6"/><path d="M24 24a8 8 0 1 1 11 8c-3 2-3 4-3 7" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="48" r="4" fill="currentColor"/></svg>'
+};
+const QICON = {
+  dobar: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M6 10l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>',
+  ogranicen: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',
+  nedovoljan: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M6 6l8 8M14 6l-8 8" stroke="currentColor" stroke-width="2.5"/></svg>'
+};
+const qbadge = g => g ? `<span class="qbadge">${QICON[g]}${esc(t('q_' + g))}</span>` : '';
+const lvTag = l => l == null ? `<span class="lvtag">${ICONS.n}${esc(t('lvlnull'))}</span>` : `<span class="lvtag">${ICONS[l]}${esc(t('lvl' + l))}</span>`;
+const emergencyNo = () => COUNTRIES[S.settings.country]?.[1] || '112';
+
+// ---------- podešavanja ----------
+async function saveSettings() { try { await S.store.setMeta('settings', S.settings); } catch (e) { /* ignore */ } }
+function applySettings() {
+  const s = S.settings;
+  setLang(s.lang);
+  document.documentElement.lang = s.lang === 'en' ? 'en' : s.lang === 'de' ? 'de' : s.lang;
+  document.documentElement.style.setProperty('--fs', s.text + '%');
+  if (s.theme === 'auto') delete document.body.dataset.scheme; else document.body.dataset.scheme = s.theme;
+  document.body.dataset.contrast = s.contrast ? 'high' : 'normal';
+  $('tab-dev').hidden = !s.dev;
+  applyI18n();
+  fillCountrySelects();
+  $('sLang').value = s.lang; $('sTheme').value = s.theme; $('sText').value = s.text; $('sTextOut').textContent = t('set_text_val', { v: s.text });
+  $('sContrast').checked = s.contrast; $('sAge').value = s.age; $('sDiary').checked = s.diary; $('sDev').checked = s.dev;
+  $('storageInfo').textContent = S.store && S.store.persistent ? t('storage_idb') : t('storage_mem');
+  $('checkedOn').textContent = t('info_checked', { d: fmtDate(CHECKED) });
+  $('versionInfo').textContent = t('info_version', { v: VERSION, s: SCHEMA });
+}
+function fillCountrySelects() {
+  const opts = COUNTRIES.map(([c, n], i) => `<option value="${i}">${esc(t('country_' + c))} (${n})</option>`).join('');
+  for (const id of ['sCountry', 'sosCountry']) { $(id).innerHTML = opts; $(id).value = String(S.settings.country); }
+  $('sosN').textContent = emergencyNo(); $('sosN').href = 'tel:' + emergencyNo();
+}
+
+// ---------- kartice ----------
+const TABS = ['nova', 'ist', 'stat', 'izv', 'pod', 'info', 'dev'];
+function showTab(name, focus) {
+  for (const n of TABS) {
+    const b = $('tab-' + n), p = $('p-' + n), on = n === name;
+    b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; p.hidden = !on;
+  }
+  if (focus) $('tab-' + name).focus();
+  if (name === 'ist') renderIst();
+  if (name === 'stat') renderStat();
+  if (name === 'izv') renderRep();
+}
+function bindTabs() {
+  const list = document.querySelector('.tabs');
+  list.addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) showTab(b.id.slice(4)); });
+  list.addEventListener('keydown', e => {
+    const vis = TABS.filter(n => !$('tab-' + n).hidden), cur = vis.indexOf(document.activeElement.id.slice(4));
+    if (cur < 0) return;
+    let k = null;
+    if (e.key === 'ArrowRight') k = (cur + 1) % vis.length; else if (e.key === 'ArrowLeft') k = (cur - 1 + vis.length) % vis.length;
+    else if (e.key === 'Home') k = 0; else if (e.key === 'End') k = vis.length - 1;
+    if (k != null) { e.preventDefault(); showTab(vis[k], true); }
+  });
+}
+// Grupa dugmadi kao radio (role=radio), sa strelicama.
+function segGroup(el, onChange) {
+  const btns = () => [...el.querySelectorAll('[role=radio]')];
+  const select = (b, fire = true) => { btns().forEach(x => { x.setAttribute('aria-checked', x === b); x.tabIndex = x === b ? 0 : -1; }); if (fire) onChange(b); };
+  el.addEventListener('click', e => { const b = e.target.closest('[role=radio]'); if (b) select(b); });
+  el.addEventListener('keydown', e => {
+    const all = btns(), i = all.indexOf(document.activeElement); if (i < 0) return;
+    let k = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') k = (i + 1) % all.length; else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') k = (i - 1 + all.length) % all.length;
+    if (k != null) { e.preventDefault(); all[k].focus(); select(all[k]); }
+  });
+  return { select };
+}
+
+// ---------- analiza (Web Worker, uz rezervu u glavnom threadu) ----------
+const analyzer = (() => {
+  let w = null, failed = !!window.__NO_WORKER, seq = 0, local = null, img = null, pre = null; // __NO_WORKER: samo za automatske UI testove
+  const pending = new Map();
+  function init() {
+    if (w || failed) return;
+    try {
+      w = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+      let ready = false;
+      const fail = () => { failed = true; try { w.terminate(); } catch (x) { /* */ } w = null; for (const p of pending.values()) p.rej(new Error('worker')); pending.clear(); };
+      setTimeout(() => { if (!ready && w) fail(); }, 4000); // worker se nije javio: radi u glavnom threadu
+      w.onmessage = e => { if (e.data && e.data.ready) { ready = true; return; } const p = pending.get(e.data.id); if (!p) return; pending.delete(e.data.id); e.data.ok ? p.res(e.data.result) : p.rej(new Error(e.data.error)); };
+      w.onerror = e => { if (e.preventDefault) e.preventDefault(); failed = true; try { w.terminate(); } catch (x) { /* */ } w = null; for (const p of pending.values()) p.rej(new Error('worker')); pending.clear(); };
+    } catch (e) { failed = true; w = null; }
+  }
+  // Ako worker ne odgovori (npr. preglednik ne podržava module workere), prelazi se na glavni thread.
+  const call = (msg, transfer = []) => { init(); if (!w) return Promise.reject(new Error('worker')); return new Promise((res, rej) => {
+    const id = ++seq;
+    const timer = setTimeout(() => { if (pending.has(id)) { pending.delete(id); failed = true; try { w.terminate(); } catch (x) { /* */ } w = null; rej(new Error('worker timeout')); } }, 20000);
+    pending.set(id, { res: v => { clearTimeout(timer); res(v); }, rej: e => { clearTimeout(timer); rej(e); } });
+    w.postMessage({ ...msg, id }, transfer);
+  }); };
+  async function loc() { if (!local) local = await import('./image.js'); if (!pre && img) pre = { gq: local.globalQuality(img), auto: local.autoWhite(img) }; return local; }
+  return {
+    async load(id) {
+      img = { width: id.width, height: id.height, data: id.data }; pre = null;
+      try { const buf = id.data.slice().buffer; return await call({ type: 'load', width: id.width, height: id.height, buffer: buf }, [buf]); }
+      catch (e) { live(t('err_worker')); await loc(); return pre; }
+    },
+    async analyze(regions, reference) {
+      try { if (failed) throw new Error('worker'); return await call({ type: 'analyze', regions, reference }); }
+      catch (e) { const L = await loc(); await new Promise(r => setTimeout(r, 0)); return L.analyze(img, { regions, reference, ...pre }); }
+    },
+    async segment(gains) {
+      try { if (failed) throw new Error('worker'); return await call({ type: 'segment', gains }); }
+      catch (e) { const L = await loc(); return L.segment(img, gains ? { gains } : L.makeWB(pre.auto.ref, 'bijela')); }
+    },
+    clear() { img = null; pre = null; if (w) w.postMessage({ type: 'clear', id: 0 }); }
+  };
+})();
+
+// ---------- tok provjere ----------
+const STEPS = ['photo', 'color', 'shape', 'sym', 'result'];
+function newCheck(mode) {
+  return { mode, step: mode === 'nophoto' ? 1 : 0, src: null, iw: 0, ih: 0, regions: [], sel: null, ref: null, refKind: 'bijela', radiusPct: 3,
+    analysis: null, manualColor: '', bristol: null, answers: {}, ext: {}, saved: false, nextId: 1, view: null, cursor: null, showCursor: false, mode2: 'mark' };
+}
+function startCheck(mode) {
+  stopSpeech(); analyzer.clear();
+  S.check = newCheck(mode);
+  for (const id of ['colorOut', 'symOut', 'resOut', 'bris', 'regionList']) $(id).innerHTML = '';
+  showTab('nova');
+  $('start').hidden = true; $('flow').hidden = false; $('demoBanner').hidden = mode !== 'demo';
+  $('phErr').hidden = true;
+  setMode('mark');
+  $('radius').value = 3;
+  renderStep(true);
+}
+function restart() {
+  stopSpeech(); analyzer.clear(); S.check = null; S.lastDecision = null;
+  for (const id of ['sCam', 'sPick', 'fCam', 'fPick']) $(id).value = '';
+  $('flow').hidden = true; $('start').hidden = false; $('demoBanner').hidden = true;
+  window.scrollTo(0, 0); $('sNew').focus();
+}
+function renderSteps() {
+  const c = S.check;
+  $('steps').innerHTML = STEPS.map((s, i) => {
+    const skip = c.mode === 'nophoto' && i === 0, cur = i === c.step, done = i < c.step && !skip;
+    const state = skip ? t('step_skipped') : cur ? t('step_current') : done ? t('step_done') : '';
+    return `<li class="${skip ? 'skip' : ''} ${done ? 'done' : ''}" ${cur ? 'aria-current="step"' : ''}><button type="button" data-step="${i}" ${skip ? 'disabled' : ''}><b>${i + 1}. ${esc(t('step_' + s))}</b><span class="small">${esc(state)}</span></button></li>`;
+  }).join('');
+}
+async function goStep(i, focus = true) {
+  const c = S.check; if (!c) return;
+  if (c.mode === 'nophoto' && i === 0) i = 1;
+  if (i > 0 && c.step === 0) await flushAnalysis();
+  if (S.check !== c) return; // u međuvremenu je započeta nova provjera
+  c.step = clamp(i, 0, STEPS.length - 1);
+  renderStep(focus);
+}
+function renderStep(focus) {
+  const c = S.check;
+  renderSteps();
+  STEPS.forEach((s, i) => { $('st-' + s).hidden = i !== c.step; });
+  const first = c.mode === 'nophoto' ? 1 : 0;
+  $('back').disabled = c.step <= first;
+  $('next').hidden = c.step === STEPS.length - 1;
+  const st = STEPS[c.step];
+  if (st === 'photo') renderPhoto();
+  if (st === 'color') renderColor();
+  if (st === 'shape') renderBris();
+  if (st === 'sym') renderSym();
+  if (st === 'result') renderResult();
+  if (focus) { const h = $('st-' + st).querySelector('h2'); h && h.focus(); }
+}
+
+// ---------- fotografija ----------
+function showErr(msg) { const e = $('phErr'); e.hidden = !msg; e.textContent = msg || ''; }
+function setBusy(msg) { $('busy').hidden = !msg; $('busy').textContent = msg || ''; }
+async function decodeImage(file) {
+  if (window.createImageBitmap) { try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { /* probaj <img> */ } }
+  return new Promise((res, rej) => {
+    const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { URL.revokeObjectURL(u); res(im); };
+    im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('decode')); };
+    im.src = u;
+  });
+}
+async function handleFile(file) {
+  if (!file) return;
+  if (!S.check || S.check.mode === 'nophoto' || S.check.mode === 'demo') startCheck('foto');
+  showErr('');
+  if (file.type && !/^image\//.test(file.type)) return showErr(t('err_type'));
+  if (file.size > 50 * 1024 * 1024) return showErr(t('err_size', { mb: 50 }));
+  setBusy(t('ph_loading'));
+  try {
+    const bmp = await decodeImage(file);
+    const W = bmp.width || bmp.naturalWidth, H = bmp.height || bmp.naturalHeight;
+    if (!W || !H) throw new Error('decode');
+    const sc = Math.min(1, 1600 / Math.max(W, H));
+    const cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(W * sc)); cv.height = Math.max(1, Math.round(H * sc));
+    const x = cv.getContext('2d', { willReadFrequently: true });
+    x.drawImage(bmp, 0, 0, cv.width, cv.height);
+    if (bmp.close) bmp.close();
+    const id = x.getImageData(0, 0, cv.width, cv.height);
+    await setImage(cv, id);
+  } catch (e) {
+    showErr(e && (e.name === 'RangeError' || /memory/i.test(e.message)) ? t('err_memory') : t('err_decode'));
+  } finally { setBusy(''); }
+}
+async function setImage(canvas, imageData) {
+  const c = S.check;
+  Object.assign(c, { src: canvas, iw: canvas.width, ih: canvas.height, regions: [], sel: null, ref: null, analysis: null, bristol: null, view: null, cursor: { x: canvas.width / 2, y: canvas.height / 2 }, saved: false });
+  dropCtxAnswers(false);
+  c.step = 0;
+  c.loadP = analyzer.load(imageData).catch(() => null);
+  renderStep(false);
+}
+function dropCtxAnswers(announce) {
+  const c = S.check; let n = 0;
+  for (const k of Object.keys(c.answers)) if (k.startsWith('c_')) { delete c.answers[k]; n++; }
+  if (n && announce) live(t('answers_reset'));
+}
+function renderPhoto() {
+  const c = S.check, has = !!c.src;
+  $('phEmpty').hidden = has; $('phWork').hidden = !has;
+  if (!has) return;
+  $('radiusOut').textContent = t('radius_val', { v: $('radius').value });
+  requestAnimationFrame(() => { if (!c.view) fitView(); draw(); });
+  renderRegionList(); hint();
+}
+function fitView() {
+  const c = S.check, cv = $('cv'), cw = cv.clientWidth || 300, ch = cv.clientHeight || 300;
+  const s = Math.min(cw / c.iw, ch / c.ih);
+  c.view = { s, s0: s, ox: -(cw / s - c.iw) / 2, oy: -(ch / s - c.ih) / 2 };
+}
+function clampView() {
+  const c = S.check, v = c.view, cv = $('cv'), cw = cv.clientWidth / v.s, ch = cv.clientHeight / v.s;
+  v.ox = cw >= c.iw ? -(cw - c.iw) / 2 : clamp(v.ox, 0, c.iw - cw);
+  v.oy = ch >= c.ih ? -(ch - c.ih) / 2 : clamp(v.oy, 0, c.ih - ch);
+}
+function zoomAt(f, cx, cy) {
+  const c = S.check, v = c.view; if (!v) return;
+  const px = v.ox + cx / v.s, py = v.oy + cy / v.s;
+  v.s = clamp(v.s * f, v.s0, v.s0 * 16);
+  v.ox = px - cx / v.s; v.oy = py - cy / v.s;
+  clampView(); draw();
+}
+const rPx = () => { const c = S.check; return Number($('radius').value) / 100 * Math.min(c.iw, c.ih); };
+function draw() {
+  const c = S.check; if (!c || !c.src || !c.view) return;
+  const cv = $('cv'), dpr = window.devicePixelRatio || 1, cw = cv.clientWidth, ch = cv.clientHeight;
+  if (cv.width !== Math.round(cw * dpr) || cv.height !== Math.round(ch * dpr)) { cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); }
+  const x = cv.getContext('2d'), v = c.view;
+  x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  x.fillStyle = getComputedStyle(cv.parentNode).backgroundColor; x.fillRect(0, 0, cw, ch);
+  x.save(); x.scale(v.s, v.s); x.translate(-v.ox, -v.oy);
+  x.imageSmoothingEnabled = true; x.drawImage(c.src, 0, 0);
+  const lw = 2.5 / v.s;
+  const ring = (p, r, sq, label, sel) => {
+    for (const [col, dash] of [['#000', []], ['#fff', [6 / v.s, 6 / v.s]]]) {
+      x.strokeStyle = col; x.lineWidth = (sel ? 2 : 1) * lw * (col === '#000' ? 1.6 : 1); x.setLineDash(dash); x.beginPath();
+      if (sq) x.rect(p.x - r, p.y - r, 2 * r, 2 * r); else x.arc(p.x, p.y, r, 0, Math.PI * 2);
+      x.stroke();
+    }
+    x.setLineDash([]);
+    const fs = 15 / v.s; x.font = `700 ${fs}px system-ui,sans-serif`;
+    const tw = x.measureText(label).width + 8 / v.s, lx = p.x + r * 0.72, ly = p.y - r * 0.72 - fs;
+    x.fillStyle = '#000'; x.fillRect(lx, ly, tw, fs * 1.3); x.fillStyle = '#ffd400'; x.fillText(label, lx + 4 / v.s, ly + fs * 1.02);
+  };
+  for (const r of c.regions) ring(r, r.r, false, String(r.id), r.id === c.sel);
+  if (c.ref) ring(c.ref, c.ref.r, true, 'R', false);
+  if (c.showCursor && c.cursor) {
+    x.lineWidth = lw; const r = rPx();
+    for (const col of ['#000', '#ffd400']) {
+      x.strokeStyle = col; x.lineWidth = col === '#000' ? lw * 2.2 : lw;
+      x.beginPath(); x.moveTo(c.cursor.x - r * 1.6, c.cursor.y); x.lineTo(c.cursor.x + r * 1.6, c.cursor.y); x.moveTo(c.cursor.x, c.cursor.y - r * 1.6); x.lineTo(c.cursor.x, c.cursor.y + r * 1.6); x.stroke();
+      x.beginPath(); x.arc(c.cursor.x, c.cursor.y, r, 0, Math.PI * 2); x.stroke();
+    }
+  }
+  x.restore();
+  cv.setAttribute('aria-label', t('canvas_label', { n: c.regions.length }));
+  $('zVal').textContent = t('zoom_val', { v: Math.round(v.s / v.s0 * 100) });
+}
+function hint() { const c = S.check; $('hint').textContent = c.mode2 === 'ref' ? t('hint_ref') : c.mode2 === 'pan' ? t('hint_pan') : t('hint_mark'); }
+function setMode(m) {
+  if (S.check) S.check.mode2 = m;
+  for (const [id, mm] of [['mMark', 'mark'], ['mRef', 'ref'], ['mPan', 'pan']]) { $(id).setAttribute('aria-checked', m === mm); $(id).tabIndex = m === mm ? 0 : -1; }
+  $('cv').style.cursor = m === 'pan' ? 'grab' : 'crosshair';
+  if (S.check && S.check.src) hint();
+}
+function addRegionAt(p) {
+  const c = S.check;
+  if (p.x < 0 || p.y < 0 || p.x >= c.iw || p.y >= c.ih) return;
+  if (c.mode2 === 'ref') { c.ref = { x: p.x, y: p.y, r: Math.max(6, rPx()) }; setMode('mark'); }
+  else {
+    const hit = c.regions.find(r => Math.hypot(r.x - p.x, r.y - p.y) < r.r * 0.6);
+    if (hit) { c.sel = hit.id; renderRegionList(); draw(); return; }
+    const id = c.nextId++;
+    c.regions.push({ id, x: p.x, y: p.y, r: Math.max(3, rPx()) }); c.sel = id;
+    live(t('added_region', { n: id }));
+  }
+  draw(); renderRegionList(); scheduleAnalysis();
+}
+function removeRegion(id) {
+  const c = S.check; c.regions = c.regions.filter(r => r.id !== id);
+  if (c.sel === id) c.sel = c.regions.length ? c.regions[c.regions.length - 1].id : null;
+  live(t('removed_region')); draw(); renderRegionList(); scheduleAnalysis();
+}
+function renderRegionList() {
+  const c = S.check, a = c.analysis;
+  const catOf = id => { const m = a && a.regions.find(r => r.id === id); return m ? (m.ok ? t('cat_' + m.cat) : t('q_nedovoljan')) : ''; };
+  $('regionList').innerHTML = c.regions.length ? c.regions.map(r => `<li><button type="button" class="${r.id === c.sel ? 'pri' : ''}" data-sel="${r.id}" aria-pressed="${r.id === c.sel}">${esc(t('region_n', { n: r.id }))}${catOf(r.id) ? ' · ' + esc(catOf(r.id)) : ''}</button><button type="button" data-del="${r.id}" aria-label="${esc(t('region_del', { n: r.id }))}">✕</button></li>`).join('') : `<li class="small" style="border:0">${esc(t('no_regions'))}</li>`;
+  $('refInfo').innerHTML = c.ref ? `${esc(t('ref_set', { kind: t(c.refKind === 'siva' ? 'ref_grey' : 'ref_white') }))} <button type="button" id="refDel">${esc(t('ref_del'))}</button>` : esc(t('ref_none'));
+}
+let anaTimer = null, anaSeq = 0, anaPromise = null;
+function scheduleAnalysis() { clearTimeout(anaTimer); anaTimer = setTimeout(() => { anaTimer = null; anaPromise = runAnalysis(); }, 150); }
+async function flushAnalysis() { if (anaTimer) { clearTimeout(anaTimer); anaTimer = null; anaPromise = runAnalysis(); } if (anaPromise) await anaPromise; }
+const sig = a => a ? a.summary.cats.join(',') + '|' + a.summary.grade : '';
+async function runAnalysis() {
+  const c = S.check; if (!c || !c.src) return;
+  const my = ++anaSeq;
+  const regions = c.regions.map(r => ({ id: r.id, x: r.x, y: r.y, r: r.r }));
+  const reference = c.ref ? { x: c.ref.x, y: c.ref.y, r: c.ref.r, kind: c.refKind } : null;
+  if (!regions.length) { if (c.analysis) dropCtxAnswers(true); c.analysis = null; renderRegionList(); return; }
+  setBusy(t('ph_analyzing'));
+  try {
+    await c.loadP;
+    const res = await analyzer.analyze(regions, reference);
+    if (my !== anaSeq || c !== S.check) return;
+    if (c.analysis && sig(c.analysis) !== sig(res)) dropCtxAnswers(true);
+    c.analysis = res; c.saved = false;
+    renderRegionList(); live(t('ph_ready'));
+    if (STEPS[c.step] === 'color') renderColor();
+  } catch (e) { showErr(t('err_generic', { e: e.message })); }
+  finally { if (my === anaSeq) setBusy(''); }
+}
+function bindCanvas() {
+  const cv = $('cv'), ptrs = new Map(); let g = null;
+  const toImg = (cx, cy) => { const v = S.check.view, b = cv.getBoundingClientRect(); return { x: v.ox + (cx - b.left) / v.s, y: v.oy + (cy - b.top) / v.s }; };
+  cv.addEventListener('pointerdown', e => {
+    if (!S.check || !S.check.view) return;
+    cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const v = S.check.view;
+    if (ptrs.size === 1) g = { type: 'tap', sx: e.clientX, sy: e.clientY, ox: v.ox, oy: v.oy, moved: false };
+    else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; g = { type: 'pinch', d: Math.hypot(a.x - b.x, a.y - b.y), moved: true }; }
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!g || !ptrs.has(e.pointerId)) return;
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const v = S.check.view, b = cv.getBoundingClientRect();
+    if (g.type === 'pinch' && ptrs.size === 2) {
+      const [p, q] = [...ptrs.values()], d = Math.hypot(p.x - q.x, p.y - q.y);
+      zoomAt(d / g.d, (p.x + q.x) / 2 - b.left, (p.y + q.y) / 2 - b.top); g.d = d; return;
+    }
+    const dx = e.clientX - g.sx, dy = e.clientY - g.sy;
+    if (S.check.mode2 === 'pan' || Math.hypot(dx, dy) > 10 || g.moved) {
+      g.moved = true; v.ox = g.ox - dx / v.s; v.oy = g.oy - dy / v.s; clampView(); draw();
+    }
+  });
+  const end = e => {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.delete(e.pointerId);
+    if (g && g.type === 'tap' && !g.moved && e.type === 'pointerup' && S.check.mode2 !== 'pan') addRegionAt(toImg(e.clientX, e.clientY));
+    if (!ptrs.size) g = null;
+  };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  cv.addEventListener('wheel', e => { if (!S.check || !S.check.view) return; e.preventDefault(); const b = cv.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX - b.left, e.clientY - b.top); }, { passive: false });
+  cv.addEventListener('focus', () => { if (S.check) { S.check.showCursor = true; draw(); } });
+  cv.addEventListener('blur', () => { if (S.check) { S.check.showCursor = false; draw(); } });
+  cv.addEventListener('keydown', e => {
+    const c = S.check; if (!c || !c.src) return;
+    const step = Math.max(3, Math.min(c.iw, c.ih) * 0.02) * (e.shiftKey ? 4 : 1);
+    const mv = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+    if (mv) { e.preventDefault(); moveCursor(mv[0] * step, mv[1] * step); return; }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); addRegionAt(c.cursor); }
+    else if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomToCursor(1.25); }
+    else if (e.key === '-') { e.preventDefault(); zoomToCursor(0.8); }
+    else if (e.key === '0') { e.preventDefault(); fitView(); draw(); }
+    else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); if (c.sel != null) removeRegion(c.sel); }
+  });
+  new ResizeObserver(() => { if (S.check && S.check.src && S.check.view) { const v = S.check.view, s0 = v.s0; fitView(); const f = v.s / s0; if (f > 1) zoomAt(f, 0, 0); draw(); } }).observe(cv);
+}
+function moveCursor(dx, dy) {
+  const c = S.check; c.showCursor = true;
+  c.cursor = { x: clamp(c.cursor.x + dx, 0, c.iw - 1), y: clamp(c.cursor.y + dy, 0, c.ih - 1) };
+  const v = c.view, cv = $('cv'), w = cv.clientWidth / v.s, h = cv.clientHeight / v.s;
+  if (c.cursor.x < v.ox || c.cursor.x > v.ox + w || c.cursor.y < v.oy || c.cursor.y > v.oy + h) { v.ox = c.cursor.x - w / 2; v.oy = c.cursor.y - h / 2; clampView(); }
+  draw();
+}
+function zoomToCursor(f) { const c = S.check, v = c.view; zoomAt(f, (c.cursor.x - v.ox) * v.s, (c.cursor.y - v.oy) * v.s); }
+
+// ---------- opis boje ----------
+function renderColor() {
+  const c = S.check, out = $('colorOut');
+  if (c.mode === 'nophoto') {
+    out.innerHTML = `<fieldset class="q"><legend>${esc(t('color_manual'))}</legend><p class="small">${esc(t('color_manual_help'))}</p>
+      <div class="yn">${['', ...CAT_KEYS.filter(k => k !== 'neodredjena' && k !== 'plava')].map(k => `<label><input type="radio" name="manualColor" value="${k}" ${c.manualColor === k ? 'checked' : ''}>${esc(k ? t('cat_' + k) : t('color_unknown'))}</label>`).join('')}</div></fieldset>`;
+    return;
+  }
+  const a = c.analysis;
+  if (!a || !a.regions.length) { out.innerHTML = `<p>${esc(t('col_none'))}</p>`; return; }
+  const s = a.summary;
+  const notes = a.notes.map(k => `<li>${esc(t(k))}</li>`).join('');
+  let html = `<div class="rcard"><div class="rhead"><h3>${esc(t('col_summary'))}</h3><span>${esc(t('quality_title'))}: ${qbadge(s.grade)}</span></div>
+    <p class="small">${esc(t('quality_expl'))}</p>`;
+  if (s.grade === 'nedovoljan') {
+    html += `<p><strong>${esc(t('q_refused'))}</strong></p>${notes ? `<ul class="reasons">${notes}</ul>` : ''}${tipsHtml()}`;
+  } else {
+    html += `<p>${esc(t('col_regions_n', { n: s.usable, m: s.total }))} ${s.conflict ? esc(t('col_conflict')) : ''}</p>
+      <p class="rname">${s.cats.map(k => esc(t('cat_' + k))).join(' · ')} ${s.sus ? `<span class="tagsus">${esc(t('col_possible_blood'))}</span>` : ''}</p>
+      ${notes ? `<ul class="reasons">${notes}</ul>` : ''}${s.grade === 'ogranicen' ? tipsHtml() : ''}`;
+  }
+  html += '</div>';
+  for (const m of a.regions) html += regionCard(m, a);
+  out.innerHTML = html;
+}
+function tipsHtml() { return `<details><summary>${esc(t('tips_title'))}</summary><ul class="reasons">${[1, 2, 3, 4, 5].map(i => `<li>${esc(t('tip' + i))}</li>`).join('')}</ul></details>`; }
+function regionCard(m, a) {
+  const head = `<div class="rhead"><h3>${esc(t('region_n', { n: m.id }))}${m.ok ? ': ' + esc(t('cat_' + m.cat)) : ''}</h3><span>${qbadge(m.grade)}</span></div>`;
+  const rs = m.reasons.map(k => `<li>${esc(t(k))}</li>`).join('');
+  if (!m.ok) return `<div class="rcard">${head}<p><strong>${esc(t('col_refused'))}</strong></p><ul class="reasons">${rs}</ul></div>`;
+  const w = words(m.lab), wO = words(labOf(m.orig));
+  const pct = v => clamp(v, 0, 100).toFixed(0);
+  const f = v => v.toFixed(1);
+  return `<div class="rcard">${head}
+    ${isSus(m.cat) || m.minors.length || (m.cat === 'neodredjena' && m.candidates.some(isSus)) ? `<p><span class="tagsus">${esc(t('col_possible_blood'))}</span></p>` : ''}
+    <div class="swatches">
+      <div class="sw"><i style="background:${hex(m.orig)}" role="img" aria-label="${esc(t('col_swatch', { w: wO.map(t).join(', ') }))}"></i><span>${esc(t('col_orig'))}<br><b>${esc(wO.map(t).join(', '))}</b></span></div>
+      <div class="sw"><i style="background:${hex(m.corr)}" role="img" aria-label="${esc(t('col_swatch', { w: w.map(t).join(', ') }))}"></i><span>${esc(t('col_corr'))}<br><b>${esc(w.map(t).join(', '))}</b></span></div>
+    </div>
+    <div class="bars">
+      <div class="bar"><span>${esc(t('col_brightness'))}</span><i><b style="width:${pct(m.lab.L)}%"></b></i><em>${esc(t(w[0]))}</em></div>
+      <div class="bar"><span>${esc(t('col_redness'))}</span><i><b style="width:${pct(m.lab.a * 1.6)}%"></b></i><em>${esc(t(w[1]))}</em></div>
+      <div class="bar"><span>${esc(t('col_yellowness'))}</span><i><b style="width:${pct(m.lab.b * 1.6)}%"></b></i><em>${esc(t(w[2]))}</em></div>
+    </div>
+    ${m.minors.map(x => `<p><strong>${esc(t('col_minor', { cat: t('cat_' + x.cat), p: Math.round(x.share * 100) }))}</strong></p>`).join('')}
+    ${m.cat === 'neodredjena' || m.borderline ? `<p>${esc(t('col_candidates', { list: m.candidates.map(k => t('cat_' + k)).join(', ') }))}</p>` : ''}
+    ${rs ? `<ul class="reasons">${rs}</ul>` : ''}
+    <details class="tech"><summary>${esc(t('col_tech'))}</summary><dl class="kv">
+      <dt>${esc(t('tech_rgb_o'))}</dt><dd>${m.orig.map(v => Math.round(v)).join(', ')}</dd>
+      <dt>${esc(t('tech_rgb_c'))}</dt><dd>${m.corr.map(v => Math.round(v)).join(', ')}</dd>
+      <dt>${esc(t('tech_hex'))}</dt><dd>${hex(m.orig)} / ${hex(m.corr)}</dd>
+      <dt>${esc(t('tech_lab'))}</dt><dd>L* ${f(m.lab.L)}, a* ${f(m.lab.a)}, b* ${f(m.lab.b)}</dd>
+      <dt>${esc(t('tech_hsv'))}</dt><dd>H ${Math.round(m.hsv.h)}°, S ${Math.round(m.hsv.s * 100)} %, V ${Math.round(m.hsv.v * 100)} %</dd>
+      <dt>${esc(t('tech_px'))}</dt><dd>${m.valid} / ${m.n}</dd>
+      <dt>${esc(t('tech_glare'))}</dt><dd>${Math.round(m.glareFrac * 100)} %</dd>
+      <dt>${esc(t('tech_hist'))}</dt><dd>${Object.entries(m.hist).map(([k, v]) => `${esc(t('cat_' + k))} ${Math.round(v * 100)} %`).join(', ')}</dd>
+      <dt>${esc(t('tech_wb'))}</dt><dd>${esc(a.wb.source === 'rucno' ? t('wb_manual', { k: t(a.wb.kind === 'siva' ? 'ref_grey' : 'ref_white') }) : t('wb_auto', { m: t('wbm_' + a.auto.method) }))}</dd>
+      <dt>${esc(t('tech_gains'))}</dt><dd>${a.wb.gains.map(g => g.toFixed(2)).join(', ')}</dd>
+    </dl></details></div>`;
+}
+// CIELAB originala za opis "kako je kamera snimila"
+const labOf = rgb => labRaw(...rgb);
+
+// ---------- Bristol ----------
+const SH = [
+  '<circle cx="22" cy="30" r="9"/><circle cx="46" cy="22" r="8"/><circle cx="66" cy="34" r="9"/><circle cx="92" cy="24" r="8"/><circle cx="114" cy="33" r="9"/>',
+  [24, 42, 60, 78, 96, 114].map((x, i) => `<circle cx="${x}" cy="${28 + (i % 2 ? -3 : 3)}" r="13"/>`).join(''),
+  '<rect x="10" y="16" width="120" height="24" rx="12"/><path d="M40 17l5 9-4 6M72 17l-4 8 5 7M100 39l4-9-3-7" stroke="var(--bg)" stroke-width="3" fill="none"/>',
+  '<path d="M14 36C40 10 70 46 126 20" stroke="currentColor" stroke-width="20" stroke-linecap="round" fill="none"/>',
+  '<ellipse cx="28" cy="30" rx="18" ry="11"/><ellipse cx="72" cy="26" rx="20" ry="12"/><ellipse cx="114" cy="31" rx="16" ry="10"/>',
+  '<path d="M12 34l6-12 8 5 6-10 9 8 5-6 4 12 8 3-8 8-12-2-10 6-8-6z"/><path d="M76 30l7-11 8 6 9-8 6 9 9-2-2 11 8 7-12 4-9-4-10 5-6-8z"/>',
+  '<path d="M8 38c14-10 22 2 36-4s20-10 34-2 24 6 34-2 18 2 20 8c-30 10-90 10-124 0z"/><circle cx="40" cy="24" r="2"/><circle cx="96" cy="22" r="2"/>'
+];
+function renderBris() {
+  const c = S.check, b = c.bristol;
+  $('bris').innerHTML = SH.map((sh, i) => `<button type="button" role="radio" data-b="${i + 1}" aria-checked="${b === i + 1}" tabindex="${(b ? b === i + 1 : i === 0) ? 0 : -1}"><svg viewBox="0 0 140 54" fill="currentColor" aria-hidden="true">${sh}</svg><strong>${esc(t('sh_type', { n: i + 1 }))}</strong><span>${esc(t('b' + (i + 1)))}</span></button>`).join('')
+    + `<button type="button" role="radio" data-b="0" aria-checked="${b == null && c.brisTouched ? 'true' : 'false'}" tabindex="-1"><strong>${esc(t('sh_unknown'))}</strong><span>${esc(t('sh_unknown_sub'))}</span></button>`;
+}
+
+// ---------- simptomi ----------
+const ansGroup = (k, val, legend, cls = '') => `<fieldset class="q ${cls}"><legend>${esc(legend)}</legend><div class="yn">${['da', 'ne', 'nesig'].map(v => `<label><input type="radio" name="${k}" value="${v}" ${val === v ? 'checked' : ''}>${esc(t('ans_' + v))}</label>`).join('')}${val ? `<button type="button" class="small" data-clear="${k}">${esc(t('ans_clear'))}</button>` : ''}</div></fieldset>`;
+function colorCats(c) {
+  if (c.mode === 'nophoto') return c.manualColor ? [c.manualColor] : [];
+  const a = c.analysis; if (!a || !a.regions.length || a.summary.grade === 'nedovoljan') return [];
+  return a.summary.cats;
+}
+function renderSym() {
+  const c = S.check, ctx = contextQuestions(colorCats(c), c.bristol);
+  const ext = c.ext;
+  const yn = k => ansGroup('x_' + k, ext[k], t('ext_' + k));
+  $('symOut').innerHTML = `
+    <section class="qsec em" aria-labelledby="emH"><h3 id="emH"><span class="sosico" aria-hidden="true">!</span>${esc(t('sym_em_title'))}</h3><p class="small">${esc(t('sym_em_help'))}</p>
+      ${EMERGENCY.map(k => ansGroup(k, c.answers[k], t(k), 'em')).join('')}</section>
+    <section class="qsec" aria-labelledby="ctxH"><h3 id="ctxH">${esc(t('sym_ctx_title'))}</h3><p class="small">${esc(t('sym_ctx_help'))}</p>
+      ${ctx.length ? ctx.map(k => ansGroup(k, c.answers[k], t(k))).join('') : `<p>${esc(t('sym_ctx_none'))}</p>`}</section>
+    <details class="qsec" ${Object.keys(ext).length ? 'open' : ''}><summary><h3 style="display:inline">${esc(t('ext_title'))}</h3></summary><p class="small">${esc(t('ext_help'))}</p>
+      <div class="extgrid">
+        <label class="field"><span>${esc(t('ext_freq'))}</span><input type="number" inputmode="numeric" min="0" max="50" id="x_freq" value="${ext.freq ?? ''}"></label>
+        <label class="field"><span>${esc(t('ext_pain'))}</span><select id="x_pain"><option value="">${esc(t('pain_none'))}</option>${Array.from({ length: 11 }, (_, i) => `<option value="${i}" ${ext.pain === i ? 'selected' : ''}>${esc(t('pain_val', { v: i }))}</option>`).join('')}</select></label>
+        <label class="field"><span>${esc(t('ext_duration'))}</span><select id="x_duration"><option value="">${esc(t('d_none'))}</option>${DURATIONS.map(d => `<option value="${d}" ${ext.duration === d ? 'selected' : ''}>${esc(t(d))}</option>`).join('')}</select></label>
+      </div>
+      ${['mucus', 'float', 'oily', 'odor', 'strain', 'bloat', 'incomplete', 'urgency', 'weightloss'].map(yn).join('')}
+      <div class="extgrid">
+        ${['diet', 'meds', 'notes'].map(k => `<label class="field"><span>${esc(t('ext_' + k))}</span><textarea id="x_${k}" maxlength="2000">${esc(ext[k] || '')}</textarea></label>`).join('')}
+      </div></details>`;
+}
+function bindSym() {
+  const out = $('symOut');
+  out.addEventListener('change', e => {
+    const c = S.check, el = e.target;
+    if (el.type === 'radio') {
+      if (el.name.startsWith('x_')) c.ext[el.name.slice(2)] = el.value; else c.answers[el.name] = el.value;
+      c.saved = false;
+      const fs = el.closest('.yn'); if (fs && !fs.querySelector('[data-clear]')) fs.insertAdjacentHTML('beforeend', `<button type="button" class="small" data-clear="${esc(el.name)}">${esc(t('ans_clear'))}</button>`);
+    } else if (el.id && el.id.startsWith('x_')) {
+      const k = el.id.slice(2), v = el.value;
+      if (v === '') delete c.ext[k]; else c.ext[k] = k === 'freq' || k === 'pain' ? Number(v) : v.slice(0, 2000);
+      c.saved = false;
+    }
+  });
+  out.addEventListener('input', e => { const el = e.target; if (el.tagName === 'TEXTAREA') { const k = el.id.slice(2); if (el.value) S.check.ext[k] = el.value.slice(0, 2000); else delete S.check.ext[k]; S.check.saved = false; } });
+  out.addEventListener('click', e => {
+    const b = e.target.closest('[data-clear]'); if (!b) return;
+    const k = b.dataset.clear, c = S.check;
+    if (k.startsWith('x_')) delete c.ext[k.slice(2)]; else delete c.answers[k];
+    b.closest('.yn').querySelectorAll('input').forEach(i => { i.checked = false; });
+    const fs = b.closest('fieldset'); b.remove(); fs.querySelector('input').focus();
+  });
+}
+
+// ---------- rezultat ----------
+function colorInput(c) {
+  if (c.mode === 'nophoto') return c.manualColor ? { source: 'opis', grade: null, cats: [c.manualColor], mainCats: [c.manualColor], onlyBrown: c.manualColor === 'smeda', sus: isSus(c.manualColor) } : { source: 'nema', cats: [] };
+  const a = c.analysis; if (!a || !a.regions.length) return { source: 'nema', cats: [] };
+  const s = a.summary;
+  return { source: 'foto', grade: s.grade, cats: s.grade === 'nedovoljan' ? [] : s.cats, mainCats: s.mainCats, onlyBrown: s.onlyBrown, sus: s.sus };
+}
+function reasonText(r) {
+  const p = { ...(r.p || {}) };
+  if (p.q) p.q = t(p.q);
+  if (r.k === 'x_bristol') p.m = t('bm' + p.t);
+  return t(r.k, p);
+}
+function currentDecision() {
+  const c = S.check;
+  return decide({ age: S.settings.age, color: colorInput(c), bristol: c.bristol, answers: c.answers, ext: c.ext });
+}
+function resultText(d) {
+  const c = S.check, ci = colorInput(c);
+  const head = d.level == null ? t('lvlnull') + '. ' + t('kind_' + d.kind) : d.level === 0 ? t('lvl0') + '. ' + t('kind_' + d.kind) : t('lvl' + d.level) + '. ' + t('lvl' + d.level + '_do', { n: emergencyNo() });
+  const col = colorLine(c, ci);
+  return [head, d.provisional ? t('res_provisional') : '', col, c.bristol ? t('res_bristol', { n: c.bristol, d: t('b' + c.bristol) }) : '', ...d.reasons.map(reasonText), ...d.notes.map(k => t(k))].filter(Boolean).join(' ');
+}
+function colorLine(c, ci) {
+  if (ci.source === 'nema') return t('res_color_none');
+  if (ci.source === 'opis') return t('res_color_manual', { list: ci.cats.map(k => t('cat_' + k)).join(', ') });
+  if (ci.grade === 'nedovoljan') return t('res_color_refused');
+  return t('res_color_measured', { list: ci.cats.map(k => t('cat_' + k)).join(', '), q: t('q_' + ci.grade) });
+}
+function renderResult() {
+  const c = S.check, d = currentDecision(); S.lastDecision = d;
+  const ci = colorInput(c);
+  const lvlClass = d.level == null ? 'Ln' : 'L' + d.level;
+  const word = d.level == null ? t('lvlnull') : t('lvl' + d.level);
+  const doText = d.level == null || d.level === 0 ? t('kind_' + d.kind) : t('lvl' + d.level + '_do', { n: emergencyNo() });
+  const canSave = c.mode !== 'demo' && S.settings.diary;
+  $('resOut').innerHTML = `
+    <div class="verdict ${lvlClass}" role="status">${d.level == null ? ICONS.n : ICONS[d.level]}<div><div class="lv">${esc(word)}</div><p class="do">${esc(doText)}</p>
+      ${d.level === 4 ? `<p class="do"><a href="tel:${esc(emergencyNo())}" style="color:inherit;font-size:1.4em">${esc(emergencyNo())}</a></p>` : ''}</div></div>
+    ${d.provisional ? `<p><span class="prov">${esc(t('res_provisional'))}</span> ${esc(t('res_missing', { n: d.missing.length }))} <button type="button" id="goSym">${esc(t('res_go_sym'))}</button></p>` : ''}
+    <div class="rsec"><h3>${esc(t('res_sec_color'))}</h3><p>${esc(colorLine(c, ci))}</p><p>${esc(c.bristol ? t('res_bristol', { n: c.bristol, d: t('b' + c.bristol) }) : t('res_bristol_none'))}</p></div>
+    <div class="rsec"><h3>${esc(t('res_sec_health'))}</h3>${d.reasons.length ? `<ul class="reasons">${d.reasons.map(r => `<li>${esc(reasonText(r))}</li>`).join('')}</ul>` : `<p>${esc(t('kind_' + (d.kind || 'nema')))}</p>`}</div>
+    <div class="rsec"><h3>${esc(t('res_sec_notes'))}</h3><ul class="reasons">${d.notes.map(k => `<li>${esc(t(k))}</li>`).join('')}</ul></div>
+    <div class="row">
+      <button type="button" id="speak">${esc(t('btn_speak'))}</button>
+      <button type="button" id="saveBtn" class="pri" ${!canSave || c.saved ? 'disabled' : ''}>${esc(c.saved ? t('btn_saved') : t('btn_save'))}</button>
+    </div>
+    <p class="small" id="saveMsg">${esc(c.mode === 'demo' ? t('save_demo') : !S.settings.diary ? t('save_off') : !S.store.persistent ? t('save_memory') : '')}</p>`;
+  if (d.level === 4) { try { navigator.vibrate && navigator.vibrate([300, 150, 300]); } catch (e) { /* */ } }
+}
+async function saveCheck() {
+  const c = S.check, d = S.lastDecision; if (!c || !d || c.saved || c.mode === 'demo' || !S.settings.diary) return;
+  const now = Date.now(), ci = colorInput(c);
+  const e = sanitizeEntry({ id: newId(), ts: now, date: localDate(now), time: localTime(now), source: c.mode === 'nophoto' ? 'bez-fotografije' : 'provjera',
+    color: { source: ci.source, grade: ci.grade || null, cats: ci.cats, regions: (c.analysis && c.mode !== 'nophoto' ? c.analysis.regions.filter(r => r.ok) : []).map(r => ({ cat: r.cat, grade: r.grade, hex: hex(r.corr), lab: r.lab })) },
+    bristol: c.bristol, answers: c.answers, ext: c.ext, level: d.level, kind: d.kind });
+  try { await S.store.put(e); S.entries.push(e); c.saved = true; renderResult(); live(t('btn_saved')); $('saveBtn').focus(); }
+  catch (err) { $('saveMsg').textContent = t('save_err', { e: err.message }); }
+}
+
+// ---------- čitanje naglas ----------
+function stopSpeech() { try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* */ } }
+function speak(text, msgEl) {
+  if (!('speechSynthesis' in window)) { if (msgEl) msgEl.textContent = t('speak_none'); live(t('speak_none')); return; }
+  stopSpeech();
+  const u = new SpeechSynthesisUtterance(text);
+  const v = speechSynthesis.getVoices().find(v => /^(bs|hr|sr)/i.test(v.lang));
+  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'hr-HR'; if (msgEl) msgEl.textContent = t('speak_novoice'); }
+  u.rate = 0.95;
+  speechSynthesis.speak(u);
+}
+
+// ---------- istorija ----------
+function entryColor(e) { return e.color.cats.length ? e.color.cats.map(k => t('cat_' + k)).join(' + ') : '—'; }
+function entrySyms(e) { return SYMPTOMS.filter(s => hasSymptom(e, s)).map(s => t('sym_' + s)).join(', '); }
+function renderIst() {
+  const out = $('istOut');
+  if (!S.settings.diary && !S.entries.length) {
+    out.innerHTML = `<p><strong>${esc(t('ist_off'))}</strong></p><button type="button" class="pri" id="istEnable">${esc(t('ist_enable'))}</button>`;
+    return;
+  }
+  const f = S.ist.f;
+  const recent = S.entries.filter(e => e.date >= addDays(localDate(), -13));
+  const alerts = repeatAlerts(recent);
+  out.innerHTML = `
+    ${alerts.map(c => `<p class="banner">${esc(t('ist_repeat', { c: t('cat_' + c) }))}</p>`).join('')}
+    <div class="row"><button type="button" id="istNew">${esc(t('ist_add'))}</button></div>
+    <fieldset class="filters" style="border:0;padding:0"><legend class="sr-only">${esc(t('ist_filters'))}</legend>
+      <label class="field"><span>${esc(t('f_from'))}</span><input type="date" id="fFrom" value="${esc(f.from || '')}"></label>
+      <label class="field"><span>${esc(t('f_to'))}</span><input type="date" id="fTo" value="${esc(f.to || '')}"></label>
+      <label class="field"><span>${esc(t('f_color'))}</span><select id="fColor"><option value="">${esc(t('f_all'))}</option>${CAT_KEYS.map(k => `<option value="${k}" ${f.color === k ? 'selected' : ''}>${esc(t('cat_' + k))}</option>`).join('')}</select></label>
+      <label class="field"><span>${esc(t('f_bristol'))}</span><select id="fBristol"><option value="">${esc(t('f_all'))}</option>${[1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}" ${String(f.bristol) === String(n) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label class="field"><span>${esc(t('f_symptom'))}</span><select id="fSym"><option value="">${esc(t('f_all'))}</option>${SYMPTOMS.map(s => `<option value="${s}" ${f.symptom === s ? 'selected' : ''}>${esc(t('sym_' + s))}</option>`).join('')}</select></label>
+      <button type="button" id="fReset">${esc(t('f_reset'))}</button>
+    </fieldset>
+    <div class="seg" role="radiogroup" id="istView" aria-label="${esc(t('view_label'))}">
+      <button role="radio" data-v="table" aria-checked="${S.ist.view === 'table'}" tabindex="${S.ist.view === 'table' ? 0 : -1}">${esc(t('view_table'))}</button>
+      <button role="radio" data-v="cal" aria-checked="${S.ist.view === 'cal'}" tabindex="${S.ist.view === 'cal' ? 0 : -1}">${esc(t('view_cal'))}</button>
+    </div>
+    <div id="istList"></div>`;
+  segGroup($('istView'), b => { S.ist.view = b.dataset.v; renderIstList(); });
+  renderIstList();
+}
+function renderIstList() {
+  const box = $('istList'); if (!box) return;
+  const list = filterEntries(S.entries, S.ist.f);
+  if (S.ist.view === 'cal') { box.innerHTML = calendarHtml(); return; }
+  if (!S.entries.length) { box.innerHTML = `<p>${esc(t('ist_empty'))}</p>`; return; }
+  const H = ['th_date', 'th_time', 'th_color', 'th_quality', 'th_bristol', 'th_level', 'th_sym', 'th_actions'].map(t);
+  const td = (i, v) => `<td data-l="${esc(H[i])}">${v}</td>`;
+  box.innerHTML = `<p class="small" role="status">${esc(t('ist_count', { n: list.length, m: S.entries.length }))}</p>
+    <div class="tablewrap"><table class="stack"><thead><tr>${H.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>
+    ${list.map(e => `<tr>${td(0, esc(fmtDate(e.date)))}${td(1, esc(e.time))}${td(2, esc(entryColor(e)) + (e.edited ? ` <span class="small">(${esc(t('edited_mark'))})</span>` : ''))}${td(3, e.color.source === 'foto' && e.color.grade ? qbadge(e.color.grade) : '')}${td(4, esc(e.bristol ?? '—'))}${td(5, lvTag(e.level))}${td(6, esc(entrySyms(e)))}${td(7, `<div class="row"><button type="button" data-edit="${esc(e.id)}">${esc(t('btn_edit'))}</button><button type="button" class="danger" data-delete="${esc(e.id)}">${esc(t('btn_delete'))}</button></div>`)}</tr>`).join('')}
+    </tbody></table></div>`;
+}
+function calendarHtml() {
+  const today = localDate();
+  const [y, m] = (S.ist.month || today.slice(0, 7)).split('-').map(Number);
+  const months = t('months').split(','), wd = t('weekdays').split(',');
+  const first = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate(), lead = (first.getDay() + 6) % 7;
+  let cells = '';
+  for (let i = 0; i < lead; i++) cells += '<div class="empty" aria-hidden="true"></div>';
+  for (let d = 1; d <= days; d++) {
+    const ds = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const es = S.entries.filter(e => e.date === ds), warn = es.some(e => e.level >= 3);
+    const bt = [...new Set(es.map(e => e.bristol).filter(Boolean))].map(b => 'T' + b).join(' ');
+    const label = t('cal_day', { d: fmtDate(ds), n: es.length }) + (warn ? ', ' + t('cal_warn') : '');
+    cells += `<button type="button" class="${es.length ? 'has' : ''} ${warn ? 'warn' : ''}" data-day="${ds}" aria-label="${esc(label)}" ${ds === today ? 'aria-current="date"' : ''}><span class="d">${d}</span><span class="n">${es.length ? esc(es.length + '× ' + bt) : ''}</span></button>`;
+  }
+  return `<div class="calhead"><button type="button" id="calPrev">← ${esc(t('cal_prev'))}</button><strong aria-live="polite">${esc(months[m - 1])} ${y}</strong><button type="button" id="calNext">${esc(t('cal_next'))} →</button></div>
+    <p class="small">${esc(t('cal_legend'))}</p><div class="cal">${wd.map(w => `<div class="wd" aria-hidden="true">${esc(w)}</div>`).join('')}${cells}</div>`;
+}
+function bindIst() {
+  const out = $('istOut');
+  out.addEventListener('change', e => {
+    const id = e.target.id, f = S.ist.f, v = e.target.value;
+    const map = { fFrom: 'from', fTo: 'to', fColor: 'color', fBristol: 'bristol', fSym: 'symptom' };
+    if (map[id]) { if (v) f[map[id]] = v; else delete f[map[id]]; renderIstList(); }
+  });
+  out.addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'istEnable') { S.settings.diary = true; await saveSettings(); applySettings(); renderIst(); return; }
+    if (b.id === 'istNew') { startCheck('nophoto'); return; }
+    if (b.id === 'fReset') { S.ist.f = {}; renderIst(); return; }
+    if (b.id === 'calPrev' || b.id === 'calNext') {
+      const [y, m] = (S.ist.month || localDate().slice(0, 7)).split('-').map(Number);
+      const d = new Date(y, m - 1 + (b.id === 'calNext' ? 1 : -1), 1);
+      S.ist.month = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; renderIstList(); $(b.id).focus(); return;
+    }
+    if (b.dataset.day) { S.ist.f = { from: b.dataset.day, to: b.dataset.day }; S.ist.view = 'table'; renderIst(); return; }
+    if (b.dataset.edit) { openEdit(S.entries.find(x => x.id === b.dataset.edit)); return; }
+    if (b.dataset.delete) {
+      if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = t('btn_delete_confirm'); setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = t('btn_delete'); } }, 6000); return; }
+      await S.store.del(b.dataset.delete); S.entries = S.entries.filter(x => x.id !== b.dataset.delete); live(t('deleted')); renderIst();
+    }
+  });
+}
+function openEdit(e) {
+  if (!e) return;
+  const dlg = $('dlg'); $('dlgTitle').textContent = t('edit_title');
+  const yn = k => ansGroup('x_' + k, e.ext[k], t('ext_' + k));
+  $('dlgBody').innerHTML = `<div class="extgrid">
+    <label class="field"><span>${esc(t('edit_date'))}</span><input type="date" id="eDate" value="${esc(e.date)}" required></label>
+    <label class="field"><span>${esc(t('edit_time'))}</span><input type="time" id="eTime" value="${esc(e.time)}" required></label>
+    <label class="field"><span>${esc(t('edit_color'))}</span><select id="eColor"><option value="">${esc(entryColor(e))}</option>${CAT_KEYS.filter(k => k !== 'plava').map(k => `<option value="${k}">${esc(t('cat_' + k))}</option>`).join('')}</select><span class="small">${esc(t('edit_color_note'))}</span></label>
+    <label class="field"><span>${esc(t('edit_bristol'))}</span><select id="eBristol"><option value="">—</option>${[1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}" ${e.bristol === n ? 'selected' : ''}>${n}: ${esc(t('b' + n))}</option>`).join('')}</select></label>
+    <label class="field"><span>${esc(t('ext_freq'))}</span><input type="number" min="0" max="50" id="eFreq" value="${e.ext.freq ?? ''}"></label>
+    <label class="field"><span>${esc(t('ext_pain'))}</span><select id="ePain"><option value="">${esc(t('pain_none'))}</option>${Array.from({ length: 11 }, (_, i) => `<option value="${i}" ${e.ext.pain === i ? 'selected' : ''}>${i}</option>`).join('')}</select></label>
+    <label class="field"><span>${esc(t('ext_duration'))}</span><select id="eDur"><option value="">${esc(t('d_none'))}</option>${DURATIONS.map(d => `<option value="${d}" ${e.ext.duration === d ? 'selected' : ''}>${esc(t(d))}</option>`).join('')}</select></label></div>
+    ${['mucus', 'float', 'oily', 'odor', 'strain', 'bloat', 'incomplete', 'urgency', 'weightloss'].map(yn).join('')}
+    ${['diet', 'meds', 'notes'].map(k => `<label class="field"><span>${esc(t('ext_' + k))}</span><textarea id="e_${k}" maxlength="2000">${esc(e.ext[k] || '')}</textarea></label>`).join('')}`;
+  dlg._entry = e;
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  $('eDate').focus();
+}
+function bindDialog() {
+  const dlg = $('dlg');
+  $('dlgCancel').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
+  $('dlgBody').addEventListener('click', e => { const b = e.target.closest('[data-clear]'); if (b) { b.closest('.yn').querySelectorAll('input').forEach(i => { i.checked = false; }); b.remove(); } });
+  $('dlgForm').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const e = dlg._entry; if (!e) return;
+    const ext = {};
+    const fr = $('eFreq').value, pn = $('ePain').value, du = $('eDur').value;
+    if (fr !== '') ext.freq = Number(fr); if (pn !== '') ext.pain = Number(pn); if (du) ext.duration = du;
+    for (const k of ['mucus', 'float', 'oily', 'odor', 'strain', 'bloat', 'incomplete', 'urgency', 'weightloss']) { const r = $('dlgBody').querySelector(`input[name="x_${k}"]:checked`); if (r) ext[k] = r.value; }
+    for (const k of ['diet', 'meds', 'notes']) { const v = $('e_' + k).value; if (v) ext[k] = v; }
+    const col = $('eColor').value;
+    const color = col ? { source: 'opis', grade: null, cats: [col], regions: [] } : e.color;
+    const bristol = $('eBristol').value ? Number($('eBristol').value) : null;
+    const d = decide({ age: S.settings.age, color: { ...color, onlyBrown: color.cats.length === 1 && color.cats[0] === 'smeda', sus: color.cats.some(isSus) }, bristol, answers: e.answers, ext });
+    const upd = sanitizeEntry({ ...e, date: $('eDate').value, time: $('eTime').value, color, bristol, ext, level: d.level, kind: d.kind, edited: true });
+    await S.store.put(upd);
+    S.entries = S.entries.map(x => x.id === upd.id ? upd : x);
+    dlg.close ? dlg.close() : dlg.removeAttribute('open');
+    live(t('saved_edit')); renderIst();
+  });
+}
+
+// ---------- statistika ----------
+function hbars(rows) {
+  const max = Math.max(1, ...rows.map(r => r[1])), tot = rows.reduce((a, r) => a + r[1], 0) || 1;
+  return `<div class="hbars">${rows.map(([l, n]) => `<div class="hbar"><span>${esc(l)}</span><i aria-hidden="true"><b style="width:${(n / max * 100).toFixed(1)}%"></b></i><strong>${esc(t('stat_count', { n, p: Math.round(n / tot * 100) }))}</strong></div>`).join('')}</div>`;
+}
+function renderStat() {
+  const st = stats(S.entries, S.statP), out = $('statOut');
+  if (!st.n) { out.innerHTML = `<p>${esc(t('stat_empty'))}</p>`; return; }
+  const maxF = Math.max(1, ...st.perDay.map(d => d.count));
+  out.innerHTML = `<p>${esc(t('stat_n', { n: st.n, a: fmtDate(st.from), b: fmtDate(st.to) }))}</p>
+    <div class="card"><h3>${esc(t('stat_freq'))}</h3><p class="small">${esc(t('stat_freq_help'))}</p>
+      <div class="vbars" role="list">${st.perDay.map(d => `<div role="listitem" aria-label="${esc(fmtDate(d.date) + ': ' + d.count)}" title="${esc(fmtDate(d.date) + ': ' + d.count)}">${d.count && S.statP <= 30 ? `<span>${d.count}</span>` : ''}<b style="height:${(d.count / maxF * 100).toFixed(1)}%"></b></div>`).join('')}</div>
+      <div class="vlabels"><span>${esc(fmtDate(st.from))}</span><span>${esc(fmtDate(st.to))}</span></div></div>
+    <div class="card"><h3>${esc(t('stat_bristol'))}</h3>${hbars(st.bristol.map((n, i) => [`${t('sh_type', { n: i + 1 })}: ${t('b' + (i + 1))}`, n]))}</div>
+    <div class="card"><h3>${esc(t('stat_sym'))}</h3>${hbars(SYMPTOMS.map(s => [t('sym_' + s), st.symptoms[s]]))}
+      ${st.pain ? `<p>${esc(t('stat_pain', { max: st.pain.max, avg: st.pain.avg.toFixed(1), n: st.pain.n }))}</p>` : ''}</div>
+    <div class="card"><h3>${esc(t('stat_colors'))}</h3>${Object.keys(st.colors).length ? hbars(Object.entries(st.colors).map(([k, n]) => [t('cat_' + k), n])) : `<p>${esc(t('rp_none'))}</p>`}</div>`;
+}
+
+// ---------- izvještaji, izvoz, uvoz ----------
+function repRange() {
+  const to = $('repTo').value || localDate(), from = $('repFrom').value || addDays(to, -(S.repP - 1));
+  return from <= to ? [from, to] : [to, from];
+}
+function renderRep() {
+  if (!$('repTo').value) { $('repTo').value = localDate(); $('repFrom').value = addDays(localDate(), -(S.repP - 1)); }
+  const [from, to] = repRange();
+  const B = reportBlocks(buildReport(S.entries, from, to));
+  $('repOut').innerHTML = B.map(b => b.type === 'title' ? `<h3>${esc(b.s)}</h3>` : b.type === 'h' ? `<h4>${esc(b.s)}</h4>` : b.type === 'li' ? `<p>• ${esc(b.s)}</p>` : b.type === 'note' ? `<p class="note">${esc(b.s)}</p>`
+    : b.type === 'table' ? `<div class="tablewrap"><table class="stack"><thead><tr>${b.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${esc(b.head[i])}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<p>${esc(b.s)}</p>`).join('');
+  return B;
+}
+let dlCap;
+async function saveFile(name, data, msgEl) {
+  msgEl.textContent = t('dl_working');
+  const inArtifact = !!(window.claude && typeof window.claude.use === 'function');
+  if (inArtifact) {
+    try {
+      if (dlCap === undefined) dlCap = await Promise.race([window.claude.use('downloads'), new Promise(r => setTimeout(() => r(null), 8000))]);
+      if (!dlCap) { msgEl.textContent = t('dl_unavailable'); return; }
+      await dlCap.save({ filename: name, data });
+      msgEl.textContent = t('dl_ok', { f: name });
+    } catch (e) { msgEl.textContent = e && e.code === 'declined' ? t('dl_declined') : t('dl_unavailable'); }
+    return;
+  }
+  const blob = data instanceof Blob ? data : new Blob([data], { type: name.endsWith('.csv') ? 'text/csv' : name.endsWith('.pdf') ? 'application/pdf' : 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  msgEl.textContent = t('dl_ok', { f: name });
+}
+const stamp = () => localDate().replace(/-/g, '');
+function bindRep() {
+  segGroup($('repPeriod'), b => { S.repP = Number(b.dataset.p); $('repTo').value = localDate(); $('repFrom').value = addDays(localDate(), -(S.repP - 1)); renderRep(); });
+  for (const id of ['repFrom', 'repTo']) $(id).addEventListener('change', renderRep);
+  $('bPdf').addEventListener('click', async () => { const B = renderRep(); try { await saveFile(`izvjestaj-stolica-${stamp()}.pdf`, await blocksToPdf(B), $('repMsg')); } catch (e) { $('repMsg').textContent = t('err_generic', { e: e.message }); } });
+  $('bCsv').addEventListener('click', () => { const [f, to] = repRange(); saveFile(`dnevnik-stolica-${stamp()}.csv`, toCSV(filterEntries(S.entries, { from: f, to }).reverse(), t), $('repMsg')); });
+  $('bJson').addEventListener('click', () => saveFile(`dnevnik-stolica-${stamp()}.json`, toJSON(S.entries), $('repMsg')));
+  $('bCopy').addEventListener('click', async () => { const B = renderRep(); try { await navigator.clipboard.writeText(blocksToText(B)); $('repMsg').textContent = t('copied'); } catch (e) { $('repMsg').textContent = t('copy_fail'); } });
+  $('backupForm').addEventListener('submit', async ev => {
+    ev.preventDefault(); const m = $('bakMsg'), p1 = $('pw1').value, p2 = $('pw2').value;
+    if (!cryptoAvailable()) { m.textContent = t('crypto_none'); return; }
+    if (p1.length < 8) { m.textContent = t('pw_short'); return; }
+    if (p1 !== p2) { m.textContent = t('pw_mismatch'); return; }
+    m.textContent = t('dl_working');
+    try { const enc = await encryptBackup(toJSON(S.entries), p1); $('pw1').value = $('pw2').value = ''; await saveFile(`rezervna-kopija-stolica-${stamp()}.json`, enc, m); }
+    catch (e) { m.textContent = t('err_generic', { e: e.message }); }
+  });
+  let pendingEnc = null;
+  $('impFile').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+    const m = $('bakMsg');
+    if (!S.settings.diary) { m.textContent = t('imp_need_diary'); return; }
+    if (f.size > 20 * 1024 * 1024) { m.textContent = t('imp_format'); return; }
+    const r = parseImport(await f.text());
+    if (r.encrypted) { pendingEnc = r.payload; $('impPwForm').hidden = false; $('impPw').focus(); return; }
+    if (!r.ok) { m.textContent = t(r.error); return; }
+    await importEntries(r, m);
+  });
+  $('impPwForm').addEventListener('submit', async ev => {
+    ev.preventDefault(); const m = $('bakMsg');
+    if (!cryptoAvailable()) { m.textContent = t('crypto_none'); return; }
+    try { const txt = await decryptBackup(pendingEnc, $('impPw').value); const r = parseImport(txt); if (!r.ok) { m.textContent = t(r.error); return; } await importEntries(r, m); $('impPwForm').hidden = true; pendingEnc = null; }
+    catch (e) { m.textContent = t('imp_decrypt'); }
+    $('impPw').value = '';
+  });
+}
+async function importEntries(r, m) {
+  const have = new Set(S.entries.map(e => e.id)); let n = 0, d = 0;
+  for (const e of r.entries) { if (have.has(e.id)) { d++; continue; } await S.store.put(e); S.entries.push(e); n++; }
+  m.textContent = t('imp_ok', { n, d, b: r.bad });
+}
+
+// ---------- podešavanja ----------
+function bindSettings() {
+  $('sLang').innerHTML = LANGS.map(l => `<option value="${l.code}" ${l.complete ? '' : 'disabled'}>${esc(l.name)}${l.complete ? '' : ' (' + esc(t('lang_soon')) + ')'}</option>`).join('');
+  const upd = async (k, v) => { S.settings[k] = v; await saveSettings(); applySettings(); if (S.check && !$('flow').hidden) renderStep(false); };
+  $('sLang').addEventListener('change', e => upd('lang', e.target.value));
+  $('sTheme').addEventListener('change', e => upd('theme', e.target.value));
+  $('sText').addEventListener('input', e => { $('sTextOut').textContent = t('set_text_val', { v: e.target.value }); document.documentElement.style.setProperty('--fs', e.target.value + '%'); });
+  $('sText').addEventListener('change', e => upd('text', Number(e.target.value)));
+  $('sContrast').addEventListener('change', e => upd('contrast', e.target.checked));
+  $('sAge').addEventListener('change', e => upd('age', e.target.value));
+  $('sDiary').addEventListener('change', e => upd('diary', e.target.checked));
+  $('sDev').addEventListener('change', e => upd('dev', e.target.checked));
+  for (const id of ['sCountry', 'sosCountry']) $(id).addEventListener('change', e => upd('country', Number(e.target.value)));
+  $('sVoiceTest').addEventListener('click', () => { $('sVoiceMsg').textContent = ''; speak(t('voice_sample'), $('sVoiceMsg')); });
+  $('delForm').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    if ($('delWord').value.trim() !== t('del_word')) { $('delMsg').textContent = t('del_wrong'); return; }
+    await wipeEverything(S.store);
+    const r = await openStore(); S.store = r.store; S.entries = []; S.settings = { ...DEF };
+    $('delWord').value = ''; applySettings(); $('delMsg').textContent = t('del_done'); live(t('del_done'));
+  });
+}
+
+// ---------- PWA ----------
+async function initPWA() {
+  const info = $('pwaInfo');
+  let framed = true; try { framed = window.top !== window.self; } catch (e) { framed = true; }
+  if (!('serviceWorker' in navigator) || framed || !/^https:|^http:\/\/(localhost|127\.0\.0\.1)/.test(location.href)) { info.textContent = t('pwa_no'); return; }
+  try {
+    const reg = await navigator.serviceWorker.register('./sw.js');
+    info.textContent = t('pwa_ok');
+    const showUpdate = () => {
+      const bar = $('pwaBar'); bar.hidden = false;
+      bar.innerHTML = `<span>${esc(t('pwa_update'))}</span><button type="button" id="pwaReload">${esc(t('pwa_reload'))}</button>`;
+      $('pwaReload').onclick = () => reg.waiting && reg.waiting.postMessage('skipWaiting');
+    };
+    if (reg.waiting && navigator.serviceWorker.controller) showUpdate();
+    reg.addEventListener('updatefound', () => { const nw = reg.installing; nw && nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpdate(); }); });
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
+  } catch (e) { info.textContent = t('pwa_no'); }
+  let deferred = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('installBtn').hidden = false; });
+  $('installBtn').addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('installBtn').hidden = true; });
+}
+
+// ---------- demonstracija i razvoj ----------
+function renderDemoList() {
+  $('demoList').innerHTML = DEMOS.map((d, i) => `<button type="button" data-demo="${i}">${esc(t(d.k))}</button>`).join('');
+}
+async function startDemo(i) {
+  const d = DEMOS[i];
+  startCheck('demo');
+  const s = scene({ w: 640, h: 450, ...d.o });
+  const cv = document.createElement('canvas'); cv.width = s.img.width; cv.height = s.img.height;
+  cv.getContext('2d').putImageData(new ImageData(s.img.data, s.img.width, s.img.height), 0, 0);
+  await setImage(cv, new ImageData(new Uint8ClampedArray(s.img.data), s.img.width, s.img.height));
+  const c = S.check;
+  c.regions.push({ id: c.nextId++, x: s.stoolPoint.x, y: s.stoolPoint.y, r: s.r });
+  if (d.two && s.patchPoint) c.regions.push({ id: c.nextId++, x: s.patchPoint.x, y: s.patchPoint.y, r: s.r * 0.6 });
+  c.sel = c.regions[c.regions.length - 1].id;
+  c.bristol = d.bristol;
+  renderStep(true); scheduleAnalysis();
+}
+async function runDevTests() {
+  const out = $('devOut'); out.textContent = t('dev_running');
+  await new Promise(r => setTimeout(r, 30));
+  const { runAll } = await import('./tests.js');
+  const res = runAll(), pass = res.filter(r => r.pass).length;
+  const groups = ['algoritam', 'pravila'].map(k => `<h3>${esc(t('dev_kind_' + k))}</h3><div class="tablewrap"><table class="stack"><thead><tr><th scope="col">Test</th><th scope="col">Rezultat</th></tr></thead><tbody>${res.filter(r => r.kind === k).map(r => `<tr><td data-l="Test">${esc(r.suite)}: ${esc(r.name)}</td><td data-l="Rezultat">${r.pass ? '✓ prošao' : '✕ pao: ' + esc(r.err)}</td></tr>`).join('')}</tbody></table></div>`).join('');
+  out.innerHTML = `<p><strong>${esc(t('dev_result', { p: pass, n: res.length }))}</strong></p><p class="small">${esc(t('dev_not_clinical'))}</p>${groups}`;
+}
+
+// ---------- povezivanje ----------
+function bindFlow() {
+  $('sNew').addEventListener('click', () => startCheck('foto'));
+  $('sNoPhoto').addEventListener('click', () => startCheck('nophoto'));
+  for (const id of ['sCam', 'sPick', 'fCam', 'fPick']) $(id).addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; handleFile(f); });
+  const dz = $('phEmpty');
+  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('over'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('over'));
+  dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('over'); handleFile(e.dataTransfer.files && e.dataTransfer.files[0]); });
+  $('demoList').addEventListener('click', e => { const b = e.target.closest('[data-demo]'); if (b) startDemo(Number(b.dataset.demo)); });
+  $('back').addEventListener('click', () => goStep(S.check.step - 1));
+  $('next').addEventListener('click', () => goStep(S.check.step + 1));
+  $('restart').addEventListener('click', restart);
+  $('steps').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) goStep(Number(b.dataset.step)); });
+  segGroup(document.querySelector('#phWork .seg'), b => setMode(b.dataset.mode));
+  $('zIn').addEventListener('click', () => { const cv = $('cv'); zoomAt(1.3, cv.clientWidth / 2, cv.clientHeight / 2); });
+  $('zOut').addEventListener('click', () => { const cv = $('cv'); zoomAt(1 / 1.3, cv.clientWidth / 2, cv.clientHeight / 2); });
+  $('zReset').addEventListener('click', () => { fitView(); draw(); });
+  $('radius').addEventListener('input', e => {
+    $('radiusOut').textContent = t('radius_val', { v: e.target.value });
+    const c = S.check; if (!c) return;
+    const r = c.regions.find(x => x.id === c.sel); if (r) { r.r = Math.max(3, rPx()); scheduleAnalysis(); }
+    draw();
+  });
+  $('refKind').addEventListener('change', e => { if (S.check) { S.check.refKind = e.target.value; if (S.check.ref) scheduleAnalysis(); renderRegionList(); } });
+  const pm = (dx, dy) => () => { const c = S.check; if (!c || !c.src) return; const st = Math.max(3, Math.min(c.iw, c.ih) * 0.03); moveCursor(dx * st, dy * st); };
+  $('pUp').addEventListener('click', pm(0, -1)); $('pDown').addEventListener('click', pm(0, 1)); $('pLeft').addEventListener('click', pm(-1, 0)); $('pRight').addEventListener('click', pm(1, 0));
+  $('pAdd').addEventListener('click', () => { const c = S.check; if (!c || !c.src) return; const m = c.mode2; if (m === 'ref' || m === 'pan') setMode('mark'); addRegionAt(c.cursor); });
+  $('pRef').addEventListener('click', () => { const c = S.check; if (!c || !c.src) return; setMode('ref'); addRegionAt(c.cursor); });
+  $('regionList').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const c = S.check;
+    if (b.dataset.del) removeRegion(Number(b.dataset.del));
+    else if (b.dataset.sel) { c.sel = Number(b.dataset.sel); const r = c.regions.find(x => x.id === c.sel); if (r) { $('radius').value = clamp(Math.round(r.r / Math.min(c.iw, c.ih) * 200) / 2, 1, 10); $('radiusOut').textContent = t('radius_val', { v: $('radius').value }); } renderRegionList(); draw(); }
+  });
+  $('refInfo').addEventListener('click', e => { if (e.target.id === 'refDel') { S.check.ref = null; renderRegionList(); draw(); scheduleAnalysis(); } });
+  $('segBtn').addEventListener('click', async () => {
+    const c = S.check; if (!c || !c.src) return;
+    setBusy(t('ph_analyzing'));
+    try {
+      await c.loadP;
+      const res = await analyzer.segment(c.analysis ? c.analysis.wb.gains : null);
+      if (!res.ok) { live(t('seg_fail')); $('hint').textContent = t('seg_fail'); return; }
+      for (const p of res.points) { const id = c.nextId++; c.regions.push({ id, x: p.x, y: p.y, r: Math.max(3, rPx()) }); c.sel = id; }
+      $('hint').textContent = t('seg_done', { n: res.points.length }); live(t('seg_done', { n: res.points.length }));
+      draw(); renderRegionList(); scheduleAnalysis();
+    } finally { setBusy(''); }
+  });
+  $('colorOut').addEventListener('change', e => { if (e.target.name === 'manualColor') { S.check.manualColor = e.target.value; dropCtxAnswers(false); S.check.saved = false; } });
+  $('bris').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; const c = S.check; c.bristol = Number(b.dataset.b) || null; c.brisTouched = true; if (!c.bristol || c.bristol < 6) { delete c.answers.s_fever; delete c.answers.s_dehyd; } c.saved = false; renderBris(); $('bris').querySelector(`[data-b="${b.dataset.b}"]`).focus(); });
+  $('bris').addEventListener('keydown', e => {
+    const all = [...$('bris').querySelectorAll('[role=radio]')], i = all.indexOf(document.activeElement); if (i < 0) return;
+    const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!k) return;
+    e.preventDefault(); all[(i + k + all.length) % all.length].click();
+  });
+  $('resOut').addEventListener('click', e => {
+    if (e.target.id === 'goSym') goStep(3);
+    if (e.target.id === 'saveBtn') saveCheck();
+    if (e.target.id === 'speak') { const b = e.target; if (b.dataset.on) { stopSpeech(); delete b.dataset.on; b.textContent = t('btn_speak'); return; } speak(resultText(S.lastDecision), $('saveMsg')); b.dataset.on = '1'; b.textContent = t('btn_stop_speak'); }
+  });
+  segGroup($('statPeriod'), b => { S.statP = Number(b.dataset.p); renderStat(); });
+  $('devRun').addEventListener('click', runDevTests);
+}
+
+async function boot() {
+  applyI18n();
+  bindTabs(); bindFlow(); bindCanvas(); bindSym(); bindIst(); bindDialog(); bindRep(); bindSettings();
+  renderDemoList();
+  const r = await openStore();
+  S.store = r.store;
+  let saved; try { saved = await S.store.getMeta('settings'); } catch (e) { saved = null; }
+  S.settings = { ...DEF, ...(saved && typeof saved === 'object' ? saved : {}) };
+  if (r.country != null && !(saved && 'country' in saved) && COUNTRIES[r.country]) S.settings.country = r.country;
+  if (r.migrated) S.settings.diary = true;
+  try { S.entries = await S.store.all(); } catch (e) { S.entries = []; }
+  if (S.entries.length && !(saved && 'diary' in saved)) S.settings.diary = true;
+  await saveSettings();
+  applySettings();
+  if (r.migrated) { const p = document.createElement('p'); p.className = 'banner'; p.textContent = t('migrated', { n: r.migrated }); $('start').prepend(p); }
+  initPWA();
+}
+boot().catch(e => { const p = document.createElement('p'); p.className = 'err'; p.textContent = 'Greška pri pokretanju: ' + (e && e.message); document.body.prepend(p); });

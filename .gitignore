@@ -1,0 +1,41 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.zip
+
+# Test and experiment output (regenerate locally; never commit real data)
+test-results/
+playwright-report/
+out/
+tmp/
+/test-data/generated/
+*.log
+
+# Large generated fixtures (made by test-data/generator/make-fixtures.mjs)
+prevelika-51mb.jpg
+uvoz-21mb.json
+velika-6000x4500.jpg
+
+# Never commit real photos or real diary exports
+*.heic
+*.HEIC
+/real-photos/
+stool-diary-*.csv
+stool-diary-*.json
+stool-backup-*.json
+stool-report-*.pdf
+dnevnik-stolica-*.csv
+dnevnik-stolica-*.json
+rezervna-kopija-stolica-*.json
+izvjestaj-stolica-*.pdf
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Secrets
+.env
+.env.*

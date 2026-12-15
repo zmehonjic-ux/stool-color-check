@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Provjera stolice</title>
+<meta name="claude:search" content="Pristupačna aplikacija na bosanskom/srpskom/hrvatskom koja boju označenog dijela fotografije opisuje riječima, uz kvalitet mjerenja, pitanja o hitnim simptomima, Bristolsku skalu i preporuku kada se javiti ljekaru. Ima opcioni dnevnik simptoma sa kalendarom, statistikom i izvještajem za ljekara, sve lokalno na uređaju. Namijenjena osobama koje ne razlikuju boje; nije medicinski uređaj.">
+<meta name="description" content="Opis boje stolice riječima i dnevnik simptoma. Radi lokalno, nije medicinski uređaj.">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stolica">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Preskoči na sadržaj</a>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true" class="logo"><rect width="64" height="64" rx="14" fill="#0b3d91"/><ellipse cx="32" cy="36" rx="22" ry="16" fill="#fff"/><circle cx="29" cy="33" r="9" fill="none" stroke="#ffd400" stroke-width="5"/><path d="M36 40l8 8" stroke="#ffd400" stroke-width="6" stroke-linecap="round"/></svg>
+    <div>
+      <h1 data-i18n="app_name">Provjera stolice</h1>
+      <p class="tag" data-i18n="tag_not_device">Opis boje riječima i dnevnik simptoma · nije medicinski uređaj</p>
+    </div>
+  </div>
+  <div id="pwaBar" class="pwabar" hidden></div>
+</header>
+
+<nav class="tabnav" data-i18n-aria="tabs_label" aria-label="Glavni dijelovi aplikacije">
+<div class="tabs" role="tablist" data-i18n-aria="tabs_label" aria-label="Glavni dijelovi aplikacije">
+  <button role="tab" id="tab-nova" aria-controls="p-nova" aria-selected="true" data-i18n="tab_nova">Nova provjera</button>
+  <button role="tab" id="tab-ist" aria-controls="p-ist" aria-selected="false" tabindex="-1" data-i18n="tab_ist">Istorija</button>
+  <button role="tab" id="tab-stat" aria-controls="p-stat" aria-selected="false" tabindex="-1" data-i18n="tab_stat">Statistika</button>
+  <button role="tab" id="tab-izv" aria-controls="p-izv" aria-selected="false" tabindex="-1" data-i18n="tab_izv">Izvještaji</button>
+  <button role="tab" id="tab-pod" aria-controls="p-pod" aria-selected="false" tabindex="-1" data-i18n="tab_pod">Podešavanja</button>
+  <button role="tab" id="tab-info" aria-controls="p-info" aria-selected="false" tabindex="-1" data-i18n="tab_info">Informacije i izvori</button>
+  <button role="tab" id="tab-dev" aria-controls="p-dev" aria-selected="false" tabindex="-1" data-i18n="tab_dev" hidden>Razvoj</button>
+</div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <!-- NOVA PROVJERA -->
+  <section id="p-nova" role="tabpanel" aria-labelledby="tab-nova" class="panel">
+    <div id="demoBanner" class="banner demo" role="note" hidden data-i18n="demo_banner"></div>
+
+    <div id="start" class="start">
+      <div class="hero">
+        <h2 data-i18n="start_title">Boja stolice opisana riječima</h2>
+        <p class="lead" data-i18n="start_lead"></p>
+        <div class="row big">
+          <button id="sNew" class="pri" data-i18n="btn_new">Nova provjera</button>
+          <label class="btn" for="sCam"><span data-i18n="btn_camera">Uslikaj</span><input id="sCam" type="file" accept="image/*" capture="environment"></label>
+          <label class="btn" for="sPick"><span data-i18n="btn_pick">Izaberi fotografiju</span><input id="sPick" type="file" accept="image/*"></label>
+          <button id="sNoPhoto" data-i18n="btn_nophoto">Unos bez fotografije</button>
+        </div>
+        <p class="small" data-i18n="start_privacy"></p>
+      </div>
+      <div class="cols">
+        <div class="card">
+          <h3 data-i18n="start_limits_title">Šta aplikacija može, a šta ne</h3>
+          <ul class="ticks"><li data-i18n="lim1"></li><li data-i18n="lim2"></li><li data-i18n="lim3"></li><li data-i18n="lim4"></li></ul>
+        </div>
+        <div class="card">
+          <h3 data-i18n="demo_title">Demonstracija</h3>
+          <p class="small" data-i18n="demo_help"></p>
+          <div id="demoList" class="demolist"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="flow" hidden>
+      <ol id="steps" class="steps" data-i18n-aria="steps_label" aria-label="Koraci provjere"></ol>
+
+      <div class="step" id="st-photo" hidden>
+        <h2 tabindex="-1" data-i18n="ph_title">Označite područja na fotografiji</h2>
+        <p data-i18n="ph_help"></p>
+        <div id="phEmpty" class="dropzone">
+          <p data-i18n="ph_none">Još nema fotografije.</p>
+          <div class="row">
+            <label class="btn pri" for="fCam"><span data-i18n="btn_camera">Uslikaj</span><input id="fCam" type="file" accept="image/*" capture="environment"></label>
+            <label class="btn" for="fPick"><span data-i18n="btn_pick">Izaberi fotografiju</span><input id="fPick" type="file" accept="image/*"></label>
+          </div>
+          <p class="small" data-i18n="drop_here"></p>
+        </div>
+        <div id="phWork" hidden>
+          <div class="toolbar">
+            <div class="seg" role="radiogroup" data-i18n-aria="mode_label" aria-label="Šta radi dodir na slici">
+              <button role="radio" id="mMark" aria-checked="true" data-mode="mark"><span class="ico ico-mark" aria-hidden="true"></span><span data-i18n="mode_mark">Označi stolicu</span></button>
+              <button role="radio" id="mRef" aria-checked="false" tabindex="-1" data-mode="ref"><span class="ico ico-ref" aria-hidden="true"></span><span data-i18n="mode_ref">Označi referencu</span></button>
+              <button role="radio" id="mPan" aria-checked="false" tabindex="-1" data-mode="pan"><span class="ico ico-pan" aria-hidden="true"></span><span data-i18n="mode_pan">Pomjeri sliku</span></button>
+            </div>
+            <div class="row">
+              <button id="zOut" class="sq" data-i18n-aria="zoom_out" aria-label="Umanji">−</button>
+              <button id="zIn" class="sq" data-i18n-aria="zoom_in" aria-label="Uvećaj">+</button>
+              <button id="zReset" data-i18n="zoom_reset">Cijela slika</button>
+              <span id="zVal" class="small"></span>
+            </div>
+          </div>
+          <div class="stage">
+            <div id="hint" class="hint" aria-live="polite"></div>
+            <canvas id="cv" tabindex="0" role="img"></canvas>
+            <div id="busy" class="busy" hidden></div>
+          </div>
+          <div class="toolbar">
+            <label class="field inline"><span data-i18n="radius">Veličina kruga</span>
+              <input id="radius" type="range" min="1" max="10" step="0.5" value="3"><output id="radiusOut" for="radius"></output></label>
+            <label class="field inline"><span data-i18n="ref_kind">Vrsta reference</span>
+              <select id="refKind"><option value="bijela" data-i18n="ref_white">Bijela površina</option><option value="siva" data-i18n="ref_grey">Neutralno siva kartica</option></select></label>
+          </div>
+          <details class="precise">
+            <summary data-i18n="precise_title">Precizno označavanje bez dodira</summary>
+            <p class="small" data-i18n="precise_help"></p>
+            <div class="dpad">
+              <button id="pUp" data-i18n-aria="mv_up" aria-label="Gore">↑</button>
+              <button id="pLeft" data-i18n-aria="mv_left" aria-label="Lijevo">←</button>
+              <button id="pRight" data-i18n-aria="mv_right" aria-label="Desno">→</button>
+              <button id="pDown" data-i18n-aria="mv_down" aria-label="Dolje">↓</button>
+            </div>
+            <div class="row"><button id="pAdd" class="pri" data-i18n="add_here">Dodaj područje ovdje</button><button id="pRef" data-i18n="ref_here">Referenca ovdje</button></div>
+          </details>
+          <div class="row"><button id="segBtn" data-i18n="seg_btn">Automatski prijedlog (eksperimentalno)</button></div>
+          <p class="small" data-i18n="seg_help"></p>
+          <h3 data-i18n="regions_title">Označena područja</h3>
+          <ul id="regionList" class="chips"></ul>
+          <p id="refInfo" class="small"></p>
+          <p class="small" data-i18n="photo_privacy"></p>
+        </div>
+        <p id="phErr" class="err" role="alert" hidden></p>
+      </div>
+
+      <div class="step" id="st-color" hidden>
+        <h2 tabindex="-1" data-i18n="col_title">Opis izmjerene boje</h2>
+        <div id="colorOut"></div>
+      </div>
+
+      <div class="step" id="st-shape" hidden>
+        <h2 tabindex="-1" data-i18n="sh_title">Oblik po Bristolskoj skali</h2>
+        <p data-i18n="sh_help"></p>
+        <div id="bris" class="bris" role="radiogroup" data-i18n-aria="sh_title" aria-label="Bristolska skala"></div>
+      </div>
+
+      <div class="step" id="st-sym" hidden>
+        <h2 tabindex="-1" data-i18n="sym_title">Simptomi</h2>
+        <div id="symOut"></div>
+      </div>
+
+      <div class="step" id="st-result" hidden>
+        <h2 tabindex="-1" data-i18n="res_title">Rezultat</h2>
+        <div id="resOut"></div>
+      </div>
+
+      <div class="navbtns">
+        <button id="back" data-i18n="btn_back">Nazad</button>
+        <button id="next" class="pri" data-i18n="btn_next">Dalje</button>
+        <button id="restart" data-i18n="btn_restart">Nova provjera</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISTORIJA -->
+  <section id="p-ist" role="tabpanel" aria-labelledby="tab-ist" class="panel" hidden>
+    <h2 data-i18n="ist_title">Dnevnik simptoma</h2>
+    <p data-i18n="ist_intro"></p>
+    <div id="istOut"></div>
+  </section>
+
+  <!-- STATISTIKA -->
+  <section id="p-stat" role="tabpanel" aria-labelledby="tab-stat" class="panel" hidden>
+    <h2 data-i18n="stat_title">Statistika</h2>
+    <div class="seg" role="radiogroup" id="statPeriod" data-i18n-aria="stat_period" aria-label="Period">
+      <button role="radio" data-p="7" aria-checked="true" data-i18n="p7">7 dana</button>
+      <button role="radio" data-p="30" aria-checked="false" tabindex="-1" data-i18n="p30">30 dana</button>
+      <button role="radio" data-p="90" aria-checked="false" tabindex="-1" data-i18n="p90">90 dana</button>
+    </div>
+    <div id="statOut"></div>
+  </section>
+
+  <!-- IZVJEŠTAJI -->
+  <section id="p-izv" role="tabpanel" aria-labelledby="tab-izv" class="panel" hidden>
+    <h2 data-i18n="rep_title">Izvještaj za ljekara</h2>
+    <p data-i18n="rep_help"></p>
+    <div class="toolbar">
+      <div class="seg" role="radiogroup" id="repPeriod" data-i18n-aria="rep_period" aria-label="Period">
+        <button role="radio" data-p="7" aria-checked="false" tabindex="-1" data-i18n="p7">7 dana</button>
+        <button role="radio" data-p="30" aria-checked="true" data-i18n="p30">30 dana</button>
+        <button role="radio" data-p="90" aria-checked="false" tabindex="-1" data-i18n="p90">90 dana</button>
+      </div>
+      <label class="field inline"><span data-i18n="f_from">Od</span><input type="date" id="repFrom"></label>
+      <label class="field inline"><span data-i18n="f_to">Do</span><input type="date" id="repTo"></label>
+    </div>
+    <div class="row">
+      <button id="bPdf" class="pri" data-i18n="btn_pdf">Preuzmi PDF</button>
+      <button id="bCsv" data-i18n="btn_csv">Preuzmi CSV</button>
+      <button id="bJson" data-i18n="btn_json">Preuzmi JSON</button>
+      <button id="bCopy" data-i18n="btn_copy">Kopiraj tekst izvještaja</button>
+    </div>
+    <p id="repMsg" class="msg" role="status"></p>
+    <div id="repOut" class="report"></div>
+
+    <div class="card">
+      <h3 data-i18n="backup_title">Šifrovana rezervna kopija i uvoz</h3>
+      <p class="small" data-i18n="backup_help"></p>
+      <form id="backupForm" class="row" autocomplete="off">
+        <label class="field"><span data-i18n="pw">Lozinka</span><input type="password" id="pw1" autocomplete="new-password"></label>
+        <label class="field"><span data-i18n="pw2">Ponovite lozinku</span><input type="password" id="pw2" autocomplete="new-password"></label>
+        <button type="submit" data-i18n="btn_backup">Napravi šifrovanu kopiju</button>
+      </form>
+      <div class="row">
+        <label class="btn" for="impFile"><span data-i18n="imp_btn">Uvezi JSON ili šifrovanu kopiju</span><input id="impFile" type="file" accept="application/json,.json"></label>
+      </div>
+      <form id="impPwForm" class="row" hidden autocomplete="off">
+        <label class="field"><span data-i18n="imp_pw">Lozinka za šifrovanu kopiju</span><input type="password" id="impPw" autocomplete="current-password"></label>
+        <button type="submit" data-i18n="imp_go">Dešifruj i uvezi</button>
+      </form>
+      <p id="bakMsg" class="msg" role="status"></p>
+    </div>
+  </section>
+
+  <!-- PODEŠAVANJA -->
+  <section id="p-pod" role="tabpanel" aria-labelledby="tab-pod" class="panel" hidden>
+    <h2 data-i18n="set_title">Podešavanja</h2>
+    <div class="grid2">
+      <label class="field"><span data-i18n="set_lang">Jezik</span><select id="sLang"></select></label>
+      <label class="field"><span data-i18n="set_theme">Tema</span>
+        <select id="sTheme"><option value="auto" data-i18n="th_auto">Prema uređaju</option><option value="light" data-i18n="th_light">Svijetla</option><option value="dark" data-i18n="th_dark">Tamna</option></select></label>
+      <label class="field"><span data-i18n="set_text">Veličina teksta</span><span class="inline"><input id="sText" type="range" min="90" max="160" step="10" value="100"><output id="sTextOut" for="sText"></output></span></label>
+      <label class="check"><input type="checkbox" id="sContrast"><span data-i18n="set_contrast">Visoki kontrast</span></label>
+      <label class="field"><span data-i18n="set_age">Za koga je provjera</span>
+        <select id="sAge"><option value="odrasla" data-i18n="age_adult">Odrasla osoba</option><option value="dijete" data-i18n="age_child">Dijete ili adolescent</option></select></label>
+      <label class="field"><span data-i18n="set_country">Država</span><select id="sCountry"></select></label>
+      <div class="field"><span data-i18n="set_voice">Čitanje naglas</span><button id="sVoiceTest" data-i18n="set_voice_test">Probaj glas</button><span id="sVoiceMsg" class="small"></span></div>
+      <label class="check"><input type="checkbox" id="sDiary"><span><span data-i18n="set_diary">Vodi dnevnik simptoma</span><br><span class="small" data-i18n="set_diary_help"></span></span></label>
+      <label class="check"><input type="checkbox" id="sDev"><span data-i18n="set_dev">Razvojni režim</span></label>
+    </div>
+    <div class="card">
+      <h3 data-i18n="set_privacy">Privatnost i podaci</h3>
+      <ul class="ticks"><li data-i18n="priv1"></li><li data-i18n="priv2"></li><li data-i18n="priv3"></li></ul>
+      <p id="storageInfo" class="small"></p>
+      <form id="delForm" class="row" autocomplete="off">
+        <label class="field"><span data-i18n="del_type">Upišite OBRIŠI za potvrdu</span><input id="delWord" autocomplete="off"></label>
+        <button type="submit" class="danger" data-i18n="del_all">Trajno obriši sve lokalne podatke</button>
+      </form>
+      <p id="delMsg" class="msg" role="status"></p>
+    </div>
+    <div class="card">
+      <h3 data-i18n="pwa_title">Instalacija i rad bez interneta</h3>
+      <p id="pwaInfo" class="small"></p>
+      <p class="small" data-i18n="pwa_ios"></p>
+      <button id="installBtn" hidden data-i18n="pwa_install">Instaliraj aplikaciju</button>
+    </div>
+  </section>
+
+  <!-- INFORMACIJE -->
+  <section id="p-info" role="tabpanel" aria-labelledby="tab-info" class="panel prose" hidden>
+    <h2 data-i18n="info_title">Informacije i izvori</h2>
+    <h3 data-i18n="info_purpose_h"></h3><p data-i18n="info_purpose"></p>
+    <h3 data-i18n="info_how_h"></h3><p data-i18n="info_how"></p>
+    <h3 data-i18n="info_lim_h"></h3>
+    <ul><li data-i18n="info_lim1"></li><li data-i18n="info_lim2"></li><li data-i18n="info_lim3"></li><li data-i18n="info_lim4"></li><li data-i18n="info_lim5"></li></ul>
+    <h3 data-i18n="info_duke_h"></h3><p data-i18n="info_duke"></p>
+    <h3 data-i18n="info_ev_h"></h3><p data-i18n="info_ev"></p>
+    <h3 data-i18n="info_src_h"></h3>
+    <p id="checkedOn"></p>
+    <ul class="sources">
+      <li><a href="https://www.nhs.uk/symptoms/bleeding-from-the-bottom-rectal-bleeding/" rel="noopener noreferrer" data-i18n="info_src_nhs"></a></li>
+      <li><a href="https://www.nhs.uk/conditions/bowel-cancer/symptoms/" rel="noopener noreferrer" data-i18n="info_src_nhs2"></a></li>
+      <li><a href="https://www.mayoclinic.org/stool-color/expert-answers/FAQ-20058080" rel="noopener noreferrer" data-i18n="info_src_mayo"></a></li>
+      <li><a href="https://my.clevelandclinic.org/health/articles/stool-poop-color" rel="noopener noreferrer" data-i18n="info_src_cc"></a></li>
+      <li><a href="https://www.niddk.nih.gov/health-information/digestive-diseases/gastrointestinal-bleeding/symptoms-causes" rel="noopener noreferrer" data-i18n="info_src_niddk"></a></li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/30792244/" rel="noopener noreferrer" data-i18n="info_src_bsg"></a></li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/9299672/" rel="noopener noreferrer" data-i18n="info_src_bristol"></a></li>
+      <li><a href="https://today.duke.edu/2021/05/smart-toilet-uses-artificial-intelligence-monitor-bowel-health" rel="noopener noreferrer" data-i18n="info_src_duke"></a></li>
+    </ul>
+    <h3 data-i18n="info_selfhost_h"></h3><p data-i18n="info_selfhost"></p>
+    <p id="versionInfo" class="small"></p>
+  </section>
+
+  <!-- RAZVOJ -->
+  <section id="p-dev" role="tabpanel" aria-labelledby="tab-dev" class="panel" hidden>
+    <h2 data-i18n="dev_title">Razvojni režim</h2>
+    <p data-i18n="dev_help"></p>
+    <p class="banner" data-i18n="dev_not_clinical"></p>
+    <button id="devRun" class="pri" data-i18n="dev_run">Pokreni testove</button>
+    <div id="devOut" aria-live="polite"></div>
+  </section>
+</main>
+
+<aside class="sos" data-i18n-aria="sos_label" aria-label="Hitna pomoć">
+  <span class="sosico" aria-hidden="true">!</span>
+  <span class="sostext" data-i18n="sos_text">Puno krvi, povraćanje krvi, nesvjestica? Odmah hitna pomoć:</span>
+  <a id="sosN" href="tel:194">194</a>
+  <select id="sosCountry" data-i18n-aria="sos_country" aria-label="Država"></select>
+</aside>
+<div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form id="dlgForm" method="dialog">
+    <h2 id="dlgTitle"></h2>
+    <div id="dlgBody"></div>
+    <div class="row end">
+      <button type="button" id="dlgCancel" data-i18n="edit_cancel">Odustani</button>
+      <button type="submit" class="pri" data-i18n="edit_save">Sačuvaj</button>
+    </div>
+  </form>
+</dialog>
+
+<noscript><p class="err">Aplikacija zahtijeva JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

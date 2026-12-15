@@ -1,0 +1,1385 @@
+{
+ "chain": [
+  {
+   "schema": 2,
+   "id": "070da901-ee55-4e31-96cb-09014e4e3a48",
+   "ts": 1797296432876,
+   "date": "2026-12-15",
+   "time": "01:00",
+   "source": "provjera",
+   "color": {
+    "source": "foto",
+    "grade": "dobar",
+    "cats": [
+     "crna"
+    ],
+    "regions": [
+     {
+      "cat": "crna",
+      "grade": "dobar",
+      "hex": "#1b1714",
+      "lab": {
+       "L": 8.1,
+       "a": 1.3,
+       "b": 2.8
+      }
+     }
+    ]
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne",
+    "c_tar": "ne",
+    "c_iron": "ne",
+    "c_bism": "ne",
+    "c_darkfood": "ne",
+    "c_thin": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 3,
+   "kind": "ok",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "0d368184-718f-46b1-a285-05f533017326",
+   "ts": 1797296438660,
+   "date": "2026-12-15",
+   "time": "01:00",
+   "source": "provjera",
+   "color": {
+    "source": "foto",
+    "grade": "dobar",
+    "cats": [
+     "smeda"
+    ],
+    "regions": [
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#754625",
+      "lab": {
+       "L": 34.6,
+       "a": 17.1,
+       "b": 28.2
+      }
+     },
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#764725",
+      "lab": {
+       "L": 35,
+       "a": 17,
+       "b": 28.7
+      }
+     },
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#754625",
+      "lab": {
+       "L": 34.6,
+       "a": 17.1,
+       "b": 28.2
+      }
+     }
+    ]
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 0,
+   "kind": "uobicajeno_foto",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "43854738-223c-4ffc-9fba-153e1eea7e17",
+   "ts": 1797296457441,
+   "date": "2026-12-15",
+   "time": "01:00",
+   "source": "provjera",
+   "color": {
+    "source": "foto",
+    "grade": "dobar",
+    "coverage": "dovoljna",
+    "confirmed": 3,
+    "cats": [
+     "smeda"
+    ],
+    "regions": [
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#754625",
+      "lab": {
+       "L": 34.6,
+       "a": 17.1,
+       "b": 28.2
+      },
+      "stool": "da"
+     },
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#764725",
+      "lab": {
+       "L": 35,
+       "a": 17,
+       "b": 28.7
+      },
+      "stool": "da"
+     },
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#754625",
+      "lab": {
+       "L": 34.6,
+       "a": 17.1,
+       "b": 28.2
+      },
+      "stool": "da"
+     }
+    ]
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": null,
+   "kind": "foto_bez_zakljucka",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "4fd7575e-b290-4a45-865f-09daac7449f8",
+   "ts": 1797296441959,
+   "date": "2026-12-15",
+   "time": "01:00",
+   "source": "provjera",
+   "color": {
+    "source": "foto",
+    "grade": "dobar",
+    "cats": [
+     "crna"
+    ],
+    "regions": [
+     {
+      "cat": "crna",
+      "grade": "dobar",
+      "hex": "#1b1714",
+      "lab": {
+       "L": 8.1,
+       "a": 1.3,
+       "b": 2.8
+      }
+     }
+    ]
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne",
+    "c_tar": "ne",
+    "c_iron": "ne",
+    "c_bism": "ne",
+    "c_darkfood": "ne",
+    "c_thin": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 3,
+   "kind": "ok",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "5a69a198-05a4-4543-9cf7-f072387c5b13",
+   "ts": 1797296448008,
+   "date": "2026-12-15",
+   "time": "01:00",
+   "source": "provjera",
+   "color": {
+    "source": "foto",
+    "grade": "dobar",
+    "coverage": "dovoljna",
+    "confirmed": 3,
+    "cats": [
+     "smeda"
+    ],
+    "regions": [
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#754625",
+      "lab": {
+       "L": 34.6,
+       "a": 17.1,
+       "b": 28.2
+      },
+      "stool": "da"
+     },
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#764725",
+      "lab": {
+       "L": 35,
+       "a": 17,
+       "b": 28.7
+      },
+      "stool": "da"
+     },
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#754625",
+      "lab": {
+       "L": 34.6,
+       "a": 17.1,
+       "b": 28.2
+      },
+      "stool": "da"
+     }
+    ]
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 0,
+   "kind": "bez_prijavljenih",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "6035fba0-3e94-4d2a-9fcd-d5eb5ebdd3d6",
+   "ts": 1797296451408,
+   "date": "2026-12-15",
+   "time": "01:00",
+   "source": "provjera",
+   "color": {
+    "source": "foto",
+    "grade": "dobar",
+    "coverage": "djelimicna",
+    "confirmed": 1,
+    "cats": [
+     "crna"
+    ],
+    "regions": [
+     {
+      "cat": "crna",
+      "grade": "dobar",
+      "hex": "#1b1714",
+      "lab": {
+       "L": 8.1,
+       "a": 1.3,
+       "b": 2.8
+      },
+      "stool": "da"
+     }
+    ]
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne",
+    "c_tar": "ne",
+    "c_iron": "ne",
+    "c_bism": "ne",
+    "c_darkfood": "ne",
+    "c_thin": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 3,
+   "kind": "ok",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "7203cd0c-22df-4580-8e38-3bc301df3873",
+   "ts": 1797296443391,
+   "date": "2026-12-15",
+   "time": "01:00",
+   "source": "bez-fotografije",
+   "color": {
+    "source": "opis",
+    "grade": null,
+    "cats": [
+     "smeda"
+    ],
+    "regions": []
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 0,
+   "kind": "uobicajeno",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "90cef9a3-bba8-42d5-8215-da27f4d5d7f6",
+   "ts": 1797296460841,
+   "date": "2026-12-15",
+   "time": "01:01",
+   "source": "provjera",
+   "color": {
+    "source": "foto",
+    "grade": "dobar",
+    "coverage": "djelimicna",
+    "confirmed": 1,
+    "cats": [
+     "crna"
+    ],
+    "regions": [
+     {
+      "cat": "crna",
+      "grade": "dobar",
+      "hex": "#1b1714",
+      "lab": {
+       "L": 8.1,
+       "a": 1.3,
+       "b": 2.8
+      },
+      "stool": "da"
+     }
+    ]
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne",
+    "c_tar": "ne",
+    "c_iron": "ne",
+    "c_bism": "ne",
+    "c_darkfood": "ne",
+    "c_thin": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 3,
+   "kind": "ok",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "c4523662-4be5-4a3b-bb6f-1a3216d33bbf",
+   "ts": 1797296434325,
+   "date": "2026-12-15",
+   "time": "01:00",
+   "source": "bez-fotografije",
+   "color": {
+    "source": "opis",
+    "grade": null,
+    "cats": [
+     "smeda"
+    ],
+    "regions": []
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 0,
+   "kind": "uobicajeno",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "d9fe7c53-2423-4def-b7b1-9e9d2a43a761",
+   "ts": 1797296452841,
+   "date": "2026-12-15",
+   "time": "01:00",
+   "source": "bez-fotografije",
+   "color": {
+    "source": "opis",
+    "grade": null,
+    "coverage": null,
+    "confirmed": 0,
+    "cats": [
+     "smeda"
+    ],
+    "regions": []
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 0,
+   "kind": "bez_prijavljenih",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "f67dc294-1ddc-4eff-9903-b02620f31639",
+   "ts": 1797296462274,
+   "date": "2026-12-15",
+   "time": "01:01",
+   "source": "bez-fotografije",
+   "color": {
+    "source": "opis",
+    "grade": null,
+    "coverage": null,
+    "confirmed": 0,
+    "cats": [
+     "smeda"
+    ],
+    "regions": []
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 0,
+   "kind": "bez_prijavljenih",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "fdaa07d3-269c-444f-a74b-450da6bda2c6",
+   "ts": 1797296429560,
+   "date": "2026-12-15",
+   "time": "01:00",
+   "source": "provjera",
+   "color": {
+    "source": "foto",
+    "grade": "dobar",
+    "cats": [
+     "smeda"
+    ],
+    "regions": [
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#754625",
+      "lab": {
+       "L": 34.6,
+       "a": 17.1,
+       "b": 28.2
+      }
+     },
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#764725",
+      "lab": {
+       "L": 35,
+       "a": 17,
+       "b": 28.7
+      }
+     },
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#754625",
+      "lab": {
+       "L": 34.6,
+       "a": 17.1,
+       "b": 28.2
+      }
+     }
+    ]
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 0,
+   "kind": "uobicajeno_foto",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "v1-1797037225935",
+   "ts": 1797037225935,
+   "date": "2026-12-12",
+   "time": "01:00",
+   "source": "migracija-v1",
+   "color": {
+    "source": "foto",
+    "grade": null,
+    "cats": [
+     "crna"
+    ],
+    "regions": []
+   },
+   "bristol": 4,
+   "answers": {},
+   "ext": {},
+   "level": 3,
+   "kind": "v1",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "v1-1797123625935",
+   "ts": 1797123625935,
+   "date": "2026-12-13",
+   "time": "01:00",
+   "source": "migracija-v1",
+   "color": {
+    "source": "foto",
+    "grade": null,
+    "cats": [
+     "smeda"
+    ],
+    "regions": []
+   },
+   "bristol": 4,
+   "answers": {},
+   "ext": {},
+   "level": 0,
+   "kind": "v1",
+   "edited": false
+  }
+ ],
+ "v1": [],
+ "v200": [
+  {
+   "schema": 2,
+   "id": "03c7307f-094b-4a2a-814d-51ea2bf7637a",
+   "ts": 1797296472207,
+   "date": "2026-12-15",
+   "time": "01:01",
+   "source": "provjera",
+   "color": {
+    "source": "foto",
+    "grade": "dobar",
+    "cats": [
+     "smeda"
+    ],
+    "regions": [
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#754625",
+      "lab": {
+       "L": 34.6,
+       "a": 17.1,
+       "b": 28.2
+      }
+     },
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#764725",
+      "lab": {
+       "L": 35,
+       "a": 17,
+       "b": 28.7
+      }
+     },
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#754625",
+      "lab": {
+       "L": 34.6,
+       "a": 17.1,
+       "b": 28.2
+      }
+     }
+    ]
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 0,
+   "kind": "uobicajeno_foto",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "2b2315b9-68fe-4dd9-b559-245f678fd89e",
+   "ts": 1797296475489,
+   "date": "2026-12-15",
+   "time": "01:01",
+   "source": "provjera",
+   "color": {
+    "source": "foto",
+    "grade": "dobar",
+    "cats": [
+     "crna"
+    ],
+    "regions": [
+     {
+      "cat": "crna",
+      "grade": "dobar",
+      "hex": "#1b1714",
+      "lab": {
+       "L": 8.1,
+       "a": 1.3,
+       "b": 2.8
+      }
+     }
+    ]
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne",
+    "c_tar": "ne",
+    "c_iron": "ne",
+    "c_bism": "ne",
+    "c_darkfood": "ne",
+    "c_thin": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 3,
+   "kind": "ok",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "5c9d0a62-3b5b-4281-861d-33e4ffdfb092",
+   "ts": 1797296476924,
+   "date": "2026-12-15",
+   "time": "01:01",
+   "source": "bez-fotografije",
+   "color": {
+    "source": "opis",
+    "grade": null,
+    "cats": [
+     "smeda"
+    ],
+    "regions": []
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 0,
+   "kind": "uobicajeno",
+   "edited": false
+  }
+ ],
+ "v201": [
+  {
+   "schema": 2,
+   "id": "3dbbac6a-56d9-460f-9dd5-241a3d5ca25c",
+   "ts": 1797296487472,
+   "date": "2026-12-15",
+   "time": "01:01",
+   "source": "bez-fotografije",
+   "color": {
+    "source": "opis",
+    "grade": null,
+    "cats": [
+     "smeda"
+    ],
+    "regions": []
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 0,
+   "kind": "uobicajeno",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "ac1ee55d-b69f-4a3a-a51c-14d73d6ddb7b",
+   "ts": 1797296482773,
+   "date": "2026-12-15",
+   "time": "01:01",
+   "source": "provjera",
+   "color": {
+    "source": "foto",
+    "grade": "dobar",
+    "cats": [
+     "smeda"
+    ],
+    "regions": [
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#754625",
+      "lab": {
+       "L": 34.6,
+       "a": 17.1,
+       "b": 28.2
+      }
+     },
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#764725",
+      "lab": {
+       "L": 35,
+       "a": 17,
+       "b": 28.7
+      }
+     },
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#754625",
+      "lab": {
+       "L": 34.6,
+       "a": 17.1,
+       "b": 28.2
+      }
+     }
+    ]
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 0,
+   "kind": "uobicajeno_foto",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "d9d8e3f0-d886-46d4-a3f4-243f09a81014",
+   "ts": 1797296486039,
+   "date": "2026-12-15",
+   "time": "01:01",
+   "source": "provjera",
+   "color": {
+    "source": "foto",
+    "grade": "dobar",
+    "cats": [
+     "crna"
+    ],
+    "regions": [
+     {
+      "cat": "crna",
+      "grade": "dobar",
+      "hex": "#1b1714",
+      "lab": {
+       "L": 8.1,
+       "a": 1.3,
+       "b": 2.8
+      }
+     }
+    ]
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne",
+    "c_tar": "ne",
+    "c_iron": "ne",
+    "c_bism": "ne",
+    "c_darkfood": "ne",
+    "c_thin": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 3,
+   "kind": "ok",
+   "edited": false
+  }
+ ],
+ "v202": [
+  {
+   "schema": 2,
+   "id": "3c4c0247-1ccd-47ed-bf41-b5bc00f5deeb",
+   "ts": 1797296493689,
+   "date": "2026-12-15",
+   "time": "01:01",
+   "source": "provjera",
+   "color": {
+    "source": "foto",
+    "grade": "dobar",
+    "coverage": "dovoljna",
+    "confirmed": 3,
+    "cats": [
+     "smeda"
+    ],
+    "regions": [
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#754625",
+      "lab": {
+       "L": 34.6,
+       "a": 17.1,
+       "b": 28.2
+      },
+      "stool": "da"
+     },
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#764725",
+      "lab": {
+       "L": 35,
+       "a": 17,
+       "b": 28.7
+      },
+      "stool": "da"
+     },
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#754625",
+      "lab": {
+       "L": 34.6,
+       "a": 17.1,
+       "b": 28.2
+      },
+      "stool": "da"
+     }
+    ]
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 0,
+   "kind": "bez_prijavljenih",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "a85fdbf1-9851-4383-bef0-b0590d4879b8",
+   "ts": 1797296498506,
+   "date": "2026-12-15",
+   "time": "01:01",
+   "source": "bez-fotografije",
+   "color": {
+    "source": "opis",
+    "grade": null,
+    "coverage": null,
+    "confirmed": 0,
+    "cats": [
+     "smeda"
+    ],
+    "regions": []
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 0,
+   "kind": "bez_prijavljenih",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "b20017a6-ba1a-431d-bb3e-5aa54e8c6b89",
+   "ts": 1797296497072,
+   "date": "2026-12-15",
+   "time": "01:01",
+   "source": "provjera",
+   "color": {
+    "source": "foto",
+    "grade": "dobar",
+    "coverage": "djelimicna",
+    "confirmed": 1,
+    "cats": [
+     "crna"
+    ],
+    "regions": [
+     {
+      "cat": "crna",
+      "grade": "dobar",
+      "hex": "#1b1714",
+      "lab": {
+       "L": 8.1,
+       "a": 1.3,
+       "b": 2.8
+      },
+      "stool": "da"
+     }
+    ]
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne",
+    "c_tar": "ne",
+    "c_iron": "ne",
+    "c_bism": "ne",
+    "c_darkfood": "ne",
+    "c_thin": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 3,
+   "kind": "ok",
+   "edited": false
+  }
+ ],
+ "v203": [
+  {
+   "schema": 2,
+   "id": "744e0d42-0d08-4cbb-b37b-1744aee2d164",
+   "ts": 1797296508121,
+   "date": "2026-12-15",
+   "time": "01:01",
+   "source": "provjera",
+   "color": {
+    "source": "foto",
+    "grade": "dobar",
+    "coverage": "djelimicna",
+    "confirmed": 1,
+    "cats": [
+     "crna"
+    ],
+    "regions": [
+     {
+      "cat": "crna",
+      "grade": "dobar",
+      "hex": "#1b1714",
+      "lab": {
+       "L": 8.1,
+       "a": 1.3,
+       "b": 2.8
+      },
+      "stool": "da"
+     }
+    ]
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne",
+    "c_tar": "ne",
+    "c_iron": "ne",
+    "c_bism": "ne",
+    "c_darkfood": "ne",
+    "c_thin": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 3,
+   "kind": "ok",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "7bfea71d-d8cc-4aa2-9a72-fe6e92368ada",
+   "ts": 1797296504739,
+   "date": "2026-12-15",
+   "time": "01:01",
+   "source": "provjera",
+   "color": {
+    "source": "foto",
+    "grade": "dobar",
+    "coverage": "dovoljna",
+    "confirmed": 3,
+    "cats": [
+     "smeda"
+    ],
+    "regions": [
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#754625",
+      "lab": {
+       "L": 34.6,
+       "a": 17.1,
+       "b": 28.2
+      },
+      "stool": "da"
+     },
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#764725",
+      "lab": {
+       "L": 35,
+       "a": 17,
+       "b": 28.7
+      },
+      "stool": "da"
+     },
+     {
+      "cat": "smeda",
+      "grade": "dobar",
+      "hex": "#754625",
+      "lab": {
+       "L": 34.6,
+       "a": 17.1,
+       "b": 28.2
+      },
+      "stool": "da"
+     }
+    ]
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": null,
+   "kind": "foto_bez_zakljucka",
+   "edited": false
+  },
+  {
+   "schema": 2,
+   "id": "de1e8aba-c22e-4a6b-9f0f-4c8e99dfb4af",
+   "ts": 1797296509556,
+   "date": "2026-12-15",
+   "time": "01:01",
+   "source": "bez-fotografije",
+   "color": {
+    "source": "opis",
+    "grade": null,
+    "coverage": null,
+    "confirmed": 0,
+    "cats": [
+     "smeda"
+    ],
+    "regions": []
+   },
+   "bristol": 4,
+   "answers": {
+    "e_bleed": "ne",
+    "e_vomit": "ne",
+    "e_faint": "ne",
+    "e_shock": "ne",
+    "e_pain": "ne"
+   },
+   "ext": {
+    "mucus": "ne",
+    "float": "ne",
+    "oily": "ne",
+    "odor": "ne",
+    "strain": "ne",
+    "bloat": "ne",
+    "incomplete": "ne",
+    "urgency": "ne",
+    "weightloss": "ne"
+   },
+   "level": 0,
+   "kind": "bez_prijavljenih",
+   "edited": false
+  }
+ ]
+}

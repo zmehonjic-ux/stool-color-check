@@ -1,0 +1,34 @@
+PROPOSED LICENSE: NOT IN EFFECT
+
+This MIT license text is a proposal. It does not grant any rights until the
+project owner has (1) checked the rights to all code, documentation and images
+in this repository, including the parts written with AI assistance (Claude by
+Anthropic, ChatGPT by OpenAI), and (2) approved it by copying the text below
+the line into a file named LICENSE in the repository root and filling in the
+copyright holder. Until then, all rights are reserved by the project owner.
+
+The license would cover the software only. It does not make the app a medical
+device and does not imply any warranty of medical fitness (see LIMITATIONS.md).
+
+------------------------------------------------------------------------------
+MIT License
+
+Copyright (c) 2026 [COPYRIGHT HOLDER - to be filled in by the project owner]
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

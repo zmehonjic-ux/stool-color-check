@@ -1,0 +1,350 @@
+{
+ "napomena": "Sintetičke scene. K-means je opisni eksperimentalni modul; ne utiče na kategorije, kvalitet ni preporuku. Nije klinička validacija.",
+ "scena": 932,
+ "nedeterministicnih": 0,
+ "kmeans_ms_po_sceni": 2.84,
+ "analyze_ms_po_sceni": 78.86,
+ "E9_po_udjelu": [
+  {
+   "udio_mrlje": 0,
+   "n": 100,
+   "mrlja_u_krugu": 0,
+   "produkcija_sumnjiva": "0/100",
+   "kmeans_sumnjiva_grupa": "0/100",
+   "mrlja_bar_djelimicno_u_krugu": "0/100"
+  },
+  {
+   "udio_mrlje": 0.05,
+   "n": 100,
+   "mrlja_u_krugu": 55,
+   "produkcija_sumnjiva": "52/100",
+   "kmeans_sumnjiva_grupa": "55/100",
+   "mrlja_bar_djelimicno_u_krugu": "55/100"
+  },
+  {
+   "udio_mrlje": 0.1,
+   "n": 100,
+   "mrlja_u_krugu": 64,
+   "produkcija_sumnjiva": "54/100",
+   "kmeans_sumnjiva_grupa": "63/100",
+   "mrlja_bar_djelimicno_u_krugu": "64/100"
+  },
+  {
+   "udio_mrlje": 0.2,
+   "n": 100,
+   "mrlja_u_krugu": 72,
+   "produkcija_sumnjiva": "66/100",
+   "kmeans_sumnjiva_grupa": "72/100",
+   "mrlja_bar_djelimicno_u_krugu": "72/100"
+  },
+  {
+   "udio_mrlje": 0.35,
+   "n": 100,
+   "mrlja_u_krugu": 85,
+   "produkcija_sumnjiva": "82/100",
+   "kmeans_sumnjiva_grupa": "85/100",
+   "mrlja_bar_djelimicno_u_krugu": "85/100"
+  }
+ ],
+ "E9_po_udjelu_tackama": [
+  {
+   "udio_mrlje": 0,
+   "tacaka": 1,
+   "n": 25,
+   "mrlja_u_krugu": 0,
+   "produkcija_sumnjiva": "0/25",
+   "kmeans_sumnjiva_grupa": "0/25",
+   "mrlja_bar_djelimicno_u_krugu": "0/25"
+  },
+  {
+   "udio_mrlje": 0,
+   "tacaka": 2,
+   "n": 25,
+   "mrlja_u_krugu": 0,
+   "produkcija_sumnjiva": "0/25",
+   "kmeans_sumnjiva_grupa": "0/25",
+   "mrlja_bar_djelimicno_u_krugu": "0/25"
+  },
+  {
+   "udio_mrlje": 0,
+   "tacaka": 3,
+   "n": 25,
+   "mrlja_u_krugu": 0,
+   "produkcija_sumnjiva": "0/25",
+   "kmeans_sumnjiva_grupa": "0/25",
+   "mrlja_bar_djelimicno_u_krugu": "0/25"
+  },
+  {
+   "udio_mrlje": 0,
+   "tacaka": 5,
+   "n": 25,
+   "mrlja_u_krugu": 0,
+   "produkcija_sumnjiva": "0/25",
+   "kmeans_sumnjiva_grupa": "0/25",
+   "mrlja_bar_djelimicno_u_krugu": "0/25"
+  },
+  {
+   "udio_mrlje": 0.05,
+   "tacaka": 1,
+   "n": 25,
+   "mrlja_u_krugu": 6,
+   "produkcija_sumnjiva": "5/25",
+   "kmeans_sumnjiva_grupa": "5/25",
+   "mrlja_bar_djelimicno_u_krugu": "6/25"
+  },
+  {
+   "udio_mrlje": 0.05,
+   "tacaka": 2,
+   "n": 25,
+   "mrlja_u_krugu": 17,
+   "produkcija_sumnjiva": "16/25",
+   "kmeans_sumnjiva_grupa": "17/25",
+   "mrlja_bar_djelimicno_u_krugu": "17/25"
+  },
+  {
+   "udio_mrlje": 0.05,
+   "tacaka": 3,
+   "n": 25,
+   "mrlja_u_krugu": 15,
+   "produkcija_sumnjiva": "14/25",
+   "kmeans_sumnjiva_grupa": "16/25",
+   "mrlja_bar_djelimicno_u_krugu": "15/25"
+  },
+  {
+   "udio_mrlje": 0.05,
+   "tacaka": 5,
+   "n": 25,
+   "mrlja_u_krugu": 17,
+   "produkcija_sumnjiva": "17/25",
+   "kmeans_sumnjiva_grupa": "17/25",
+   "mrlja_bar_djelimicno_u_krugu": "17/25"
+  },
+  {
+   "udio_mrlje": 0.1,
+   "tacaka": 1,
+   "n": 25,
+   "mrlja_u_krugu": 10,
+   "produkcija_sumnjiva": "7/25",
+   "kmeans_sumnjiva_grupa": "10/25",
+   "mrlja_bar_djelimicno_u_krugu": "10/25"
+  },
+  {
+   "udio_mrlje": 0.1,
+   "tacaka": 2,
+   "n": 25,
+   "mrlja_u_krugu": 13,
+   "produkcija_sumnjiva": "11/25",
+   "kmeans_sumnjiva_grupa": "12/25",
+   "mrlja_bar_djelimicno_u_krugu": "13/25"
+  },
+  {
+   "udio_mrlje": 0.1,
+   "tacaka": 3,
+   "n": 25,
+   "mrlja_u_krugu": 19,
+   "produkcija_sumnjiva": "16/25",
+   "kmeans_sumnjiva_grupa": "19/25",
+   "mrlja_bar_djelimicno_u_krugu": "19/25"
+  },
+  {
+   "udio_mrlje": 0.1,
+   "tacaka": 5,
+   "n": 25,
+   "mrlja_u_krugu": 22,
+   "produkcija_sumnjiva": "20/25",
+   "kmeans_sumnjiva_grupa": "22/25",
+   "mrlja_bar_djelimicno_u_krugu": "22/25"
+  },
+  {
+   "udio_mrlje": 0.2,
+   "tacaka": 1,
+   "n": 25,
+   "mrlja_u_krugu": 9,
+   "produkcija_sumnjiva": "8/25",
+   "kmeans_sumnjiva_grupa": "9/25",
+   "mrlja_bar_djelimicno_u_krugu": "9/25"
+  },
+  {
+   "udio_mrlje": 0.2,
+   "tacaka": 2,
+   "n": 25,
+   "mrlja_u_krugu": 20,
+   "produkcija_sumnjiva": "17/25",
+   "kmeans_sumnjiva_grupa": "20/25",
+   "mrlja_bar_djelimicno_u_krugu": "20/25"
+  },
+  {
+   "udio_mrlje": 0.2,
+   "tacaka": 3,
+   "n": 25,
+   "mrlja_u_krugu": 21,
+   "produkcija_sumnjiva": "20/25",
+   "kmeans_sumnjiva_grupa": "21/25",
+   "mrlja_bar_djelimicno_u_krugu": "21/25"
+  },
+  {
+   "udio_mrlje": 0.2,
+   "tacaka": 5,
+   "n": 25,
+   "mrlja_u_krugu": 22,
+   "produkcija_sumnjiva": "21/25",
+   "kmeans_sumnjiva_grupa": "22/25",
+   "mrlja_bar_djelimicno_u_krugu": "22/25"
+  },
+  {
+   "udio_mrlje": 0.35,
+   "tacaka": 1,
+   "n": 25,
+   "mrlja_u_krugu": 15,
+   "produkcija_sumnjiva": "13/25",
+   "kmeans_sumnjiva_grupa": "15/25",
+   "mrlja_bar_djelimicno_u_krugu": "15/25"
+  },
+  {
+   "udio_mrlje": 0.35,
+   "tacaka": 2,
+   "n": 25,
+   "mrlja_u_krugu": 21,
+   "produkcija_sumnjiva": "21/25",
+   "kmeans_sumnjiva_grupa": "21/25",
+   "mrlja_bar_djelimicno_u_krugu": "21/25"
+  },
+  {
+   "udio_mrlje": 0.35,
+   "tacaka": 3,
+   "n": 25,
+   "mrlja_u_krugu": 24,
+   "produkcija_sumnjiva": "23/25",
+   "kmeans_sumnjiva_grupa": "24/25",
+   "mrlja_bar_djelimicno_u_krugu": "24/25"
+  },
+  {
+   "udio_mrlje": 0.35,
+   "tacaka": 5,
+   "n": 25,
+   "mrlja_u_krugu": 25,
+   "produkcija_sumnjiva": "25/25",
+   "kmeans_sumnjiva_grupa": "25/25",
+   "mrlja_bar_djelimicno_u_krugu": "25/25"
+  }
+ ],
+ "G_po_mrlji_udjelu": [
+  {
+   "mrlja": "tamnocrvena",
+   "udio_mrlje": 0,
+   "n": 36,
+   "mrlja_u_krugu": 0,
+   "produkcija_sumnjiva": "12/36",
+   "kmeans_sumnjiva_grupa": "0/36",
+   "mrlja_bar_djelimicno_u_krugu": "0/36"
+  },
+  {
+   "mrlja": "tamnocrvena",
+   "udio_mrlje": 0.08,
+   "n": 36,
+   "mrlja_u_krugu": 31,
+   "produkcija_sumnjiva": "29/36",
+   "kmeans_sumnjiva_grupa": "31/36",
+   "mrlja_bar_djelimicno_u_krugu": "31/36"
+  },
+  {
+   "mrlja": "tamnocrvena",
+   "udio_mrlje": 0.15,
+   "n": 36,
+   "mrlja_u_krugu": 30,
+   "produkcija_sumnjiva": "29/36",
+   "kmeans_sumnjiva_grupa": "30/36",
+   "mrlja_bar_djelimicno_u_krugu": "30/36"
+  },
+  {
+   "mrlja": "tamnocrvena",
+   "udio_mrlje": 0.3,
+   "n": 36,
+   "mrlja_u_krugu": 34,
+   "produkcija_sumnjiva": "32/36",
+   "kmeans_sumnjiva_grupa": "34/36",
+   "mrlja_bar_djelimicno_u_krugu": "34/36"
+  },
+  {
+   "mrlja": "crna",
+   "udio_mrlje": 0,
+   "n": 36,
+   "mrlja_u_krugu": 0,
+   "produkcija_sumnjiva": "12/36",
+   "kmeans_sumnjiva_grupa": "0/36",
+   "mrlja_bar_djelimicno_u_krugu": "0/36"
+  },
+  {
+   "mrlja": "crna",
+   "udio_mrlje": 0.08,
+   "n": 36,
+   "mrlja_u_krugu": 30,
+   "produkcija_sumnjiva": "32/36",
+   "kmeans_sumnjiva_grupa": "30/36",
+   "mrlja_bar_djelimicno_u_krugu": "30/36"
+  },
+  {
+   "mrlja": "crna",
+   "udio_mrlje": 0.15,
+   "n": 36,
+   "mrlja_u_krugu": 32,
+   "produkcija_sumnjiva": "33/36",
+   "kmeans_sumnjiva_grupa": "32/36",
+   "mrlja_bar_djelimicno_u_krugu": "32/36"
+  },
+  {
+   "mrlja": "crna",
+   "udio_mrlje": 0.3,
+   "n": 36,
+   "mrlja_u_krugu": 34,
+   "produkcija_sumnjiva": "35/36",
+   "kmeans_sumnjiva_grupa": "34/36",
+   "mrlja_bar_djelimicno_u_krugu": "34/36"
+  },
+  {
+   "mrlja": "crvena",
+   "udio_mrlje": 0,
+   "n": 36,
+   "mrlja_u_krugu": 0,
+   "produkcija_sumnjiva": "12/36",
+   "kmeans_sumnjiva_grupa": "0/36",
+   "mrlja_bar_djelimicno_u_krugu": "0/36"
+  },
+  {
+   "mrlja": "crvena",
+   "udio_mrlje": 0.08,
+   "n": 36,
+   "mrlja_u_krugu": 26,
+   "produkcija_sumnjiva": "29/36",
+   "kmeans_sumnjiva_grupa": "26/36",
+   "mrlja_bar_djelimicno_u_krugu": "26/36"
+  },
+  {
+   "mrlja": "crvena",
+   "udio_mrlje": 0.15,
+   "n": 36,
+   "mrlja_u_krugu": 32,
+   "produkcija_sumnjiva": "31/36",
+   "kmeans_sumnjiva_grupa": "32/36",
+   "mrlja_bar_djelimicno_u_krugu": "32/36"
+  },
+  {
+   "mrlja": "crvena",
+   "udio_mrlje": 0.3,
+   "n": 36,
+   "mrlja_u_krugu": 30,
+   "produkcija_sumnjiva": "32/36",
+   "kmeans_sumnjiva_grupa": "30/36",
+   "mrlja_bar_djelimicno_u_krugu": "30/36"
+  }
+ ],
+ "E9_neslaganja": {
+  "km_da_prod_ne": 21,
+  "km_ne_prod_da": 0
+ },
+ "G_neslaganja": {
+  "km_da_prod_ne": 10,
+  "km_ne_prod_da": 49
+ },
+ "memorija_MB": 173.7
+}

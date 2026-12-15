@@ -1,0 +1,80 @@
+name: CI
+
+# Runs on every push and pull request. It only tests; it never publishes anything.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    name: Node unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  e2e:
+    name: Playwright (${{ matrix.browser }})
+    needs: node
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    # Chromium is the reference browser (all suites were run in Chrome when 2.1.1 was prepared).
+    # Firefox and WebKit had not been run yet, so their jobs report results without blocking the build.
+    continue-on-error: ${{ matrix.browser != 'chromium' }}
+    env:
+      PW_BUNDLED: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install -r test-data/generator/requirements.txt
+      - name: Poppler (pdftotext, used to read the PDF text layer in the UI tests)
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run fixtures
+      - run: node tests/e2e/run-all.mjs --browser ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: e2e-${{ matrix.browser }}
+          path: test-results/${{ matrix.browser }}
+          retention-days: 14
+
+  standalone:
+    name: Single-file build
+    needs: node
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:standalone
+      - run: npm run build:demo
+      - uses: actions/upload-artifact@v7
+        with:
+          name: standalone
+          path: |
+            dist/standalone.html
+            dist/demo
+          retention-days: 14
