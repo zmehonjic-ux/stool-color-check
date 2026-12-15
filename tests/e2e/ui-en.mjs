@@ -50,13 +50,51 @@ const tab = async (page, kind, n) => {
   await page.click('#tab-' + n); await sleep(350);
 };
 
+// Use a deterministic test double rather than assigning methods on native WebIDL
+// objects (which may reject or ignore assignments). Test both capability paths on every engine.
+async function withSpeechDouble(page, fn) {
+  const native = await page.evaluate(() => {
+    const names = ['speechSynthesis', 'SpeechSynthesisUtterance'];
+    const descriptors = names.map(n => Object.getOwnPropertyDescriptor(window, n));
+    const original = { api: typeof window.speechSynthesis?.speak === 'function',
+      utterance: typeof window.SpeechSynthesisUtterance === 'function',
+      ownConfigurable: descriptors.map(d => d ? d.configurable : null) };
+    const state = { mode: 'no-voice', said: [], last: null, cancels: 0 };
+    const Utterance = class { constructor(text) { this.text = text; } };
+    const synth = {
+      getVoices: () => state.mode === 'voice' ? [{ lang: 'en-GB' }] : [],
+      cancel: () => { state.cancels++; },
+      speak: u => {
+        if (state.mode === 'throw') throw new Error('Simulated speech backend failure');
+        state.last = u;
+        state.said.push({ text: u.text, lang: u.lang, voice: u.voice?.lang || null });
+      }
+    };
+    state.restore = () => names.forEach((n, i) => {
+      if (descriptors[i]) Object.defineProperty(window, n, descriptors[i]);
+      else delete window[n];
+    });
+    try {
+      Object.defineProperty(window, names[0], { configurable: true, get: () => state.mode === 'absent' ? undefined : synth });
+      Object.defineProperty(window, names[1], { configurable: true, get: () => state.mode === 'absent' ? undefined : Utterance });
+      if (window.speechSynthesis !== synth || window.SpeechSynthesisUtterance !== Utterance) throw new Error('Speech test double was not installed');
+      window.__speechTest = state;
+    } catch (e) { state.restore(); throw e; }
+    return original;
+  });
+  try { return await fn(native); }
+  finally { await page.evaluate(() => { window.__speechTest.restore(); delete window.__speechTest; }); }
+}
+const speechButton = page => page.$eval('#speak', e => ({ text: e.textContent.trim(), on: !!e.dataset.on }));
+const speechMessage = page => page.$eval('#saveMsg', e => e.textContent);
+const speechState = page => page.evaluate(() => ({ said: window.__speechTest.said, cancels: window.__speechTest.cancels }));
+const speechMode = (page, mode) => page.evaluate(m => { window.__speechTest.mode = m; }, mode);
+const liveIs = (page, message) => page.waitForFunction(m => document.getElementById('live').textContent === m, message, { timeout: 5000 });
+const isRead = b => b.text === 'Read aloud' && !b.on;
+const isStop = b => b.text === 'Stop reading' && b.on;
+
 for (const [kind, opt] of Object.entries(KINDS)) {
   const ctx = await browser.newContext({ ...opt, locale: 'en-US', serviceWorkers: 'block', acceptDownloads: true });
-  await ctx.addInitScript(() => {
-    // Čitanje naglas: bilježi jezik izgovora, bez stvarnog zvuka. getVoices() vraća praznu listu (kao uređaj bez glasova).
-    window.__said = [];
-    if ('speechSynthesis' in window) { try { speechSynthesis.speak = u => window.__said.push({ text: u.text, lang: u.lang }); speechSynthesis.getVoices = () => []; } catch (e) { /* */ } }
-  });
   const page = await ctx.newPage();
   page.on('pageerror', e => errors.push(kind + ': ' + e.message));
   page.on('console', m => { if (m.type() === 'error' && !/ERR_INTERNET_DISCONNECTED/.test(m.text())) errors.push(kind + ' console: ' + m.text()); });
@@ -98,26 +136,46 @@ for (const [kind, opt] of Object.entries(KINDS)) {
     const l = leftovers([...(await visibleText(page)), ...(await attrTexts(page))]);
     return { pass: /NO CONCLUSION/.test(res) && /Brown/.test(col) && decOk && !l.length, info: `result: ${res.split('\n').slice(0, 2).join(' / ')}; geometry sample: "${geo.split('\n').find(s => /%/.test(s)) || ''}"; BCS leftovers: ${l.slice(0, 4).join(' | ') || 'none'}` };
   });
-  await test(`EN-${K}-04`, 'Read aloud: English language and no-voice message, or accessible unsupported-browser fallback', async () => {
-    const available = await page.evaluate(() => typeof window.SpeechSynthesisUtterance === 'function' && typeof window.speechSynthesis?.speak === 'function' && typeof window.speechSynthesis?.getVoices === 'function');
-    await page.click('#speak'); await sleep(300);
-    const said = await page.evaluate(() => window.__said.slice(-1)[0] || null);
-    const msg = await page.$eval('#saveMsg', e => e.textContent).catch(() => '');
-    const button = await page.$eval('#speak', e => ({ text: e.textContent.trim(), on: !!e.dataset.on }));
-    if (!available) {
-      const expected = 'This browser does not support reading aloud.';
-      const announced = await page.$eval('#live', e => e.textContent);
-      // No speech must start and the button must not falsely switch to Stop reading.
-      await page.click('#speak'); await sleep(150);
-      const retry = await page.$eval('#speak', e => ({ text: e.textContent.trim(), on: !!e.dataset.on }));
-      const retryMsg = await page.$eval('#saveMsg', e => e.textContent);
-      const retryAnnounced = await page.$eval('#live', e => e.textContent);
-      return { pass: !said && msg === expected && announced === expected && button.text === 'Read aloud' && !button.on && retry.text === 'Read aloud' && !retry.on && retryMsg === expected && retryAnnounced === expected, info: `Speech API unavailable; fallback message="${msg}"; live="${announced}"; button="${button.text}"; retry="${retry.text}"` };
-    }
+  await test(`EN-${K}-04`, 'Read aloud: no matching voice, selected voice, and unsupported browser (deterministic API double)', async () => withSpeechDouble(page, async native => {
     await page.click('#speak');
-    const stopped = await page.$eval('#speak', e => ({ text: e.textContent.trim(), on: !!e.dataset.on }));
-    return { pass: !!said && /^en/.test(said.lang) && /English voice/.test(msg) && !BCS.test(said.text) && button.text === 'Stop reading' && button.on && stopped.text === 'Read aloud' && !stopped.on, info: said ? `lang=${said.lang}; message="${msg}"; text starts "${said.text.slice(0, 60)}"` : 'Speech API present but no utterance captured' };
-  });
+    const msg = await speechMessage(page), first = (await speechState(page)).said[0], playing = await speechButton(page);
+    const beforeCancel = (await speechState(page)).cancels;
+    await page.click('#speak');
+    const cancelled = (await speechState(page)).cancels > beforeCancel && isRead(await speechButton(page));
+    const noVoice = !!first && /^en/.test(first.lang) && first.text.trim().length > 0 && /English voice/.test(msg) && !BCS.test(first.text) && isStop(playing) && cancelled;
+    await speechMode(page, 'voice'); await page.click('#speak');
+    const second = (await speechState(page)).said[1];
+    const selected = !!second && second.lang === 'en-GB' && second.voice === 'en-GB' && isStop(await speechButton(page));
+    await page.click('#speak');
+    await speechMode(page, 'absent');
+    const expected = 'This browser does not support reading aloud.';
+    const unavailable = await page.evaluate(() => window.speechSynthesis === undefined && window.SpeechSynthesisUtterance === undefined);
+    const count = (await speechState(page)).said.length;
+    let fallback = unavailable;
+    for (let i = 0; i < 2; i++) {
+      await page.click('#speak'); await liveIs(page, expected);
+      fallback = fallback && (await speechMessage(page)) === expected && isRead(await speechButton(page)) && (await speechState(page)).said.length === count;
+    }
+    return { pass: noVoice && selected && fallback, info: `native API=${JSON.stringify(native)}; no-voice=${noVoice}; selected voice=${selected}; unsupported fallback=${fallback} (simulated, no audio playback)` };
+  }));
+  await test(`EN-${K}-04B`, 'Read aloud: completion, backend errors, and stale events (deterministic API double)', async () => withSpeechDouble(page, async () => {
+    const expected = 'Reading aloud is currently unavailable.';
+    await speechMode(page, 'throw'); await page.click('#speak'); await liveIs(page, expected);
+    const thrown = (await speechMessage(page)) === expected && isRead(await speechButton(page)) && (await speechState(page)).said.length === 0;
+    await speechMode(page, 'no-voice'); await page.click('#speak');
+    const started = isStop(await speechButton(page));
+    await page.evaluate(() => window.__speechTest.last.onend());
+    const ended = isRead(await speechButton(page));
+    await page.click('#speak');
+    await page.evaluate(() => { window.__speechTest.stale = window.__speechTest.last; });
+    await page.click('#speak'); await page.click('#speak');
+    await page.evaluate(() => window.__speechTest.stale.onerror({ error: 'canceled' }));
+    const staleIgnored = isStop(await speechButton(page));
+    await page.evaluate(() => window.__speechTest.last.onerror({ error: 'audio-hardware' }));
+    await liveIs(page, expected);
+    const asyncFailure = isRead(await speechButton(page)) && (await speechMessage(page)) === expected;
+    return { pass: thrown && started && ended && staleIgnored && asyncFailure, info: `throw=${thrown}; started=${started}; completion=${ended}; stale ignored=${staleIgnored}; async error=${asyncFailure} (simulated, no audio playback)` };
+  }));
   await test(`EN-${K}-05`, 'Save to diary; History table and calendar in English with English dates', async () => {
     await page.click('#saveBtn'); await sleep(700);
     await tab(page, kind, 'ist');

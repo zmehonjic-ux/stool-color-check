@@ -335,6 +335,7 @@ export const en = {
   btn_speak: 'Read aloud',
   btn_stop_speak: 'Stop reading',
   speak_none: 'This browser does not support reading aloud.',
+  speak_failed: 'Reading aloud is currently unavailable.',
   speak_novoice: 'There is no English voice on this device, so the default voice is used.',
   btn_save: 'Save to diary',
   btn_saved: 'Saved to diary',

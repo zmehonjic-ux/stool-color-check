@@ -955,23 +955,54 @@ async function saveCheck() {
 }
 
 // ---------- čitanje naglas ----------
-function stopSpeech() { try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* */ } }
-function speak(text, msgEl) {
-  const synth = window.speechSynthesis;
-  if (typeof window.SpeechSynthesisUtterance !== 'function' || typeof synth?.speak !== 'function' || typeof synth?.getVoices !== 'function') {
-    if (msgEl) msgEl.textContent = t('speak_none');
-    live(t('speak_none'));
+let speechSession = null;
+function finishSpeech(session) {
+  if (speechSession !== session) return;
+  speechSession = null;
+  if (session?.button) {
+    delete session.button.dataset.on;
+    session.button.textContent = t('btn_speak');
+  }
+}
+function stopSpeech() {
+  finishSpeech(speechSession);
+  try { window.speechSynthesis?.cancel(); } catch (e) { /* API may be exposed without a working backend. */ }
+}
+function speak(text, msgEl, button = null) {
+  stopSpeech();
+  const message = key => {
+    if (msgEl) msgEl.textContent = t(key);
+    live(t(key));
+  };
+  let session = null;
+  try {
+    const synth = window.speechSynthesis, Utterance = window.SpeechSynthesisUtterance;
+    if (typeof Utterance !== 'function' || typeof synth?.speak !== 'function' || typeof synth?.getVoices !== 'function') {
+      message('speak_none');
+      return false;
+    }
+    const u = new Utterance(text);
+    const L = locale();
+    const v = synth.getVoices().find(v => L.voice.test(v.lang));
+    if (v) { u.voice = v; u.lang = v.lang; }
+    else { u.lang = L.voiceLang; if (msgEl) msgEl.textContent = t('speak_novoice'); }
+    u.rate = 0.95;
+    session = { button, utterance: u };
+    speechSession = session;
+    u.onend = () => finishSpeech(session);
+    u.onerror = () => {
+      if (speechSession !== session) return; // Ignore events from a cancelled or replaced utterance.
+      finishSpeech(session);
+      message('speak_failed');
+    };
+    if (button) { button.dataset.on = '1'; button.textContent = t('btn_stop_speak'); }
+    synth.speak(u);
+    return speechSession === session;
+  } catch (e) {
+    if (session) finishSpeech(session);
+    message('speak_failed');
     return false;
   }
-  stopSpeech();
-  const u = new SpeechSynthesisUtterance(text);
-  // 2.1.0: glas prema jeziku interfejsa (bs: bs/hr/sr glas, en: engleski glas).
-  const L = locale();
-  const v = speechSynthesis.getVoices().find(v => L.voice.test(v.lang));
-  if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = L.voiceLang; if (msgEl) msgEl.textContent = t('speak_novoice'); }
-  u.rate = 0.95;
-  speechSynthesis.speak(u);
-  return true;
 }
 
 // ---------- istorija ----------
@@ -1382,7 +1413,7 @@ function bindFlow() {
   $('resOut').addEventListener('click', e => {
     if (e.target.id === 'goSym') goStep(3);
     if (e.target.id === 'saveBtn') saveCheck();
-    if (e.target.id === 'speak') { const b = e.target; if (b.dataset.on) { stopSpeech(); delete b.dataset.on; b.textContent = t('btn_speak'); return; } if (speak(resultText(S.lastDecision), $('saveMsg'))) { b.dataset.on = '1'; b.textContent = t('btn_stop_speak'); } }
+    if (e.target.id === 'speak') { const b = e.target; if (b.dataset.on) { stopSpeech(); return; } speak(resultText(S.lastDecision), $('saveMsg'), b); }
   });
   segGroup($('statPeriod'), b => { S.statP = Number(b.dataset.p); renderStat(); });
   $('devRun').addEventListener('click', runDevTests);

@@ -172,7 +172,7 @@ const bs = {
   res_quality_na: 'Nije primjenjivo (boja nije mjerena fotografijom).', res_coverage_na: 'Nije primjenjivo (boja nije mjerena fotografijom).',
   res_color_note: 'Opis boje ne govori da li je stolica zdrava. Smeđa ili bilo koja druga boja ne isključuje bolest.',
   res_bristol: 'Oblik: tip {n} ({d}).', res_bristol_none: 'Oblik nije unesen.',
-  btn_speak: 'Pročitaj naglas', btn_stop_speak: 'Zaustavi čitanje', speak_none: 'Ovaj preglednik ne podržava čitanje naglas.', speak_novoice: 'Na uređaju nema glasa za naš jezik, pa se koristi podrazumijevani glas.',
+  btn_speak: 'Pročitaj naglas', btn_stop_speak: 'Zaustavi čitanje', speak_none: 'Ovaj preglednik ne podržava čitanje naglas.', speak_failed: 'Čitanje naglas trenutno nije dostupno.', speak_novoice: 'Na uređaju nema glasa za naš jezik, pa se koristi podrazumijevani glas.',
   btn_save: 'Sačuvaj u dnevnik', btn_saved: 'Sačuvano u dnevnik', save_off: 'Dnevnik je isključen. Možete ga uključiti u Podešavanjima.',
   save_demo: 'Demonstracija se ne čuva u dnevnik.', save_err: 'Čuvanje nije uspjelo: {e}', save_memory: 'Trajno čuvanje nije dostupno u ovom pregledniku: zapis će nestati kad zatvorite stranicu.',
   x_em: 'Prijavljen hitni simptom: {q}', x_em_unsure: 'Niste sigurni za hitni simptom: {q} Ako se stanje pogorša ili ste u nedoumici, pozovite hitnu pomoć.',
