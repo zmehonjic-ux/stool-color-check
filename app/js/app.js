@@ -957,7 +957,12 @@ async function saveCheck() {
 // ---------- čitanje naglas ----------
 function stopSpeech() { try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* */ } }
 function speak(text, msgEl) {
-  if (!('speechSynthesis' in window)) { if (msgEl) msgEl.textContent = t('speak_none'); live(t('speak_none')); return; }
+  const synth = window.speechSynthesis;
+  if (typeof window.SpeechSynthesisUtterance !== 'function' || typeof synth?.speak !== 'function' || typeof synth?.getVoices !== 'function') {
+    if (msgEl) msgEl.textContent = t('speak_none');
+    live(t('speak_none'));
+    return false;
+  }
   stopSpeech();
   const u = new SpeechSynthesisUtterance(text);
   // 2.1.0: glas prema jeziku interfejsa (bs: bs/hr/sr glas, en: engleski glas).
@@ -966,6 +971,7 @@ function speak(text, msgEl) {
   if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = L.voiceLang; if (msgEl) msgEl.textContent = t('speak_novoice'); }
   u.rate = 0.95;
   speechSynthesis.speak(u);
+  return true;
 }
 
 // ---------- istorija ----------
@@ -1376,7 +1382,7 @@ function bindFlow() {
   $('resOut').addEventListener('click', e => {
     if (e.target.id === 'goSym') goStep(3);
     if (e.target.id === 'saveBtn') saveCheck();
-    if (e.target.id === 'speak') { const b = e.target; if (b.dataset.on) { stopSpeech(); delete b.dataset.on; b.textContent = t('btn_speak'); return; } speak(resultText(S.lastDecision), $('saveMsg')); b.dataset.on = '1'; b.textContent = t('btn_stop_speak'); }
+    if (e.target.id === 'speak') { const b = e.target; if (b.dataset.on) { stopSpeech(); delete b.dataset.on; b.textContent = t('btn_speak'); return; } if (speak(resultText(S.lastDecision), $('saveMsg'))) { b.dataset.on = '1'; b.textContent = t('btn_stop_speak'); } }
   });
   segGroup($('statPeriod'), b => { S.statP = Number(b.dataset.p); renderStat(); });
   $('devRun').addEventListener('click', runDevTests);

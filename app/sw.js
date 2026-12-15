@@ -1,7 +1,7 @@
 // Service Worker: rad bez interneta. Kešira samo programske fajlove aplikacije, nikad fotografije ni zdravstvene podatke.
 // Ažuriranje: nova verzija se instalira u pozadini i aktivira tek kad korisnik izabere "Osvježi".
 // Podaci dnevnika su u IndexedDB i ažuriranje ih ne dira.
-const VERSION = 'provjera-stolice-v2.1.1';
+const VERSION = 'provjera-stolice-v2.1.1-speech-fix';
 const FILES = [
   './', './index.html', './manifest.webmanifest', './manifest.en.webmanifest', './css/app.css',
   './js/app.js', './js/i18n.js', './js/color.js', './js/image.js', './js/worker.js', './js/rules.js', './js/data.js',

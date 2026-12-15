@@ -98,12 +98,25 @@ for (const [kind, opt] of Object.entries(KINDS)) {
     const l = leftovers([...(await visibleText(page)), ...(await attrTexts(page))]);
     return { pass: /NO CONCLUSION/.test(res) && /Brown/.test(col) && decOk && !l.length, info: `result: ${res.split('\n').slice(0, 2).join(' / ')}; geometry sample: "${geo.split('\n').find(s => /%/.test(s)) || ''}"; BCS leftovers: ${l.slice(0, 4).join(' | ') || 'none'}` };
   });
-  await test(`EN-${K}-04`, 'Read aloud uses an English language tag and English "no voice" message', async () => {
+  await test(`EN-${K}-04`, 'Read aloud: English language and no-voice message, or accessible unsupported-browser fallback', async () => {
+    const available = await page.evaluate(() => typeof window.SpeechSynthesisUtterance === 'function' && typeof window.speechSynthesis?.speak === 'function' && typeof window.speechSynthesis?.getVoices === 'function');
     await page.click('#speak'); await sleep(300);
     const said = await page.evaluate(() => window.__said.slice(-1)[0] || null);
     const msg = await page.$eval('#saveMsg', e => e.textContent).catch(() => '');
-    await page.click('#speak').catch(() => {});
-    return { pass: !!said && /^en/.test(said.lang) && /English voice/.test(msg) && !BCS.test(said.text), info: said ? `lang=${said.lang}; message="${msg}"; text starts "${said.text.slice(0, 60)}"` : 'speechSynthesis not available' };
+    const button = await page.$eval('#speak', e => ({ text: e.textContent.trim(), on: !!e.dataset.on }));
+    if (!available) {
+      const expected = 'This browser does not support reading aloud.';
+      const announced = await page.$eval('#live', e => e.textContent);
+      // No speech must start and the button must not falsely switch to Stop reading.
+      await page.click('#speak'); await sleep(150);
+      const retry = await page.$eval('#speak', e => ({ text: e.textContent.trim(), on: !!e.dataset.on }));
+      const retryMsg = await page.$eval('#saveMsg', e => e.textContent);
+      const retryAnnounced = await page.$eval('#live', e => e.textContent);
+      return { pass: !said && msg === expected && announced === expected && button.text === 'Read aloud' && !button.on && retry.text === 'Read aloud' && !retry.on && retryMsg === expected && retryAnnounced === expected, info: `Speech API unavailable; fallback message="${msg}"; live="${announced}"; button="${button.text}"; retry="${retry.text}"` };
+    }
+    await page.click('#speak');
+    const stopped = await page.$eval('#speak', e => ({ text: e.textContent.trim(), on: !!e.dataset.on }));
+    return { pass: !!said && /^en/.test(said.lang) && /English voice/.test(msg) && !BCS.test(said.text) && button.text === 'Stop reading' && button.on && stopped.text === 'Read aloud' && !stopped.on, info: said ? `lang=${said.lang}; message="${msg}"; text starts "${said.text.slice(0, 60)}"` : 'Speech API present but no utterance captured' };
   });
   await test(`EN-${K}-05`, 'Save to diary; History table and calendar in English with English dates', async () => {
     await page.click('#saveBtn'); await sleep(700);
