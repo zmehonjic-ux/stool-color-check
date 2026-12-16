@@ -6,6 +6,27 @@ An experimental, privacy-first web app that **describes the color of a marked pa
 
 The project is best understood as an **experimental tool for colorimetry, image processing and accessibility**: it shows how far careful color measurement, honest uncertainty reporting and accessible design can go, and where they stop.
 
+## Mathematics behind the prototype
+
+**How much of an image is covered by overlapping circular samples?** Adding their areas double-counts the overlap. The experimental verification code keeps the exposed arcs of the union boundary and applies Green's theorem.
+
+$A(U)=\frac{1}{2}\oint_{\partial U}(x\,dy-y\,dx)$
+
+For two unit disks whose centers are one unit apart, the overlap is $2\pi/3-\sqrt{3}/2$. The union therefore has area $4\pi/3+\sqrt{3}/2$. This gives a closed-form test for the implementation.
+
+Across **1,000 random configurations**, the raster estimate had a **median relative error of 0.02%** against the geometric reference. This measures area estimation only.
+
+| Explore | What to inspect |
+|---|---|
+| [Geometry and derivation](docs/ALGORITHMS.md#6-coverage-geometry) | Arc selection, boundary integrals and closed-form checks |
+| [Numerical experiments](docs/RESULTS.md#6-geometry-check) | Raster error and measured computational complexity |
+| [Color science](docs/ALGORITHMS.md#1-color-spaces-app) | sRGB, CIELAB, white balance and CIEDE2000 |
+| [Robust statistics](docs/ALGORITHMS.md#7-robust-descriptive-statistics-descriptive) | Median absolute deviation, percentiles and clustering |
+
+![Comparison of sampled pixel area with the geometric reference](docs/images/results-06-geometry-raster-vs-exact.png)
+
+## Project overview
+
 **Version:** 2.1.1 · **Languages:** Bosnian/Serbian/Croatian (ijekavian, the original) and English · **License:** not yet granted, see [License](#license)
 
 | | |
