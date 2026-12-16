@@ -93,12 +93,19 @@ const liveIs = (page, message) => page.waitForFunction(m => document.getElementB
 const isRead = b => b.text === 'Read aloud' && !b.on;
 const isStop = b => b.text === 'Stop reading' && b.on;
 
+// The start screen exists before boot has read IndexedDB and applied settings.
+// storageInfo is populated by applySettings, including on a fresh profile.
+const settingsReady = page => page.waitForFunction(
+  () => !!document.getElementById('storageInfo')?.textContent.trim(), null, { timeout: 15000 });
+const languageApplied = (page, lang) => page.waitForFunction(
+  expected => document.documentElement.lang === expected, lang, { timeout: 15000 });
+
 for (const [kind, opt] of Object.entries(KINDS)) {
   const ctx = await browser.newContext({ ...opt, locale: 'en-US', serviceWorkers: 'block', acceptDownloads: true });
   const page = await ctx.newPage();
   page.on('pageerror', e => errors.push(kind + ': ' + e.message));
   page.on('console', m => { if (m.type() === 'error' && !/ERR_INTERNET_DISCONNECTED/.test(m.text())) errors.push(kind + ' console: ' + m.text()); });
-  await page.goto(BASE); await page.waitForSelector('#sNew'); await sleep(500);
+  await page.goto(BASE); await settingsReady(page); await page.waitForSelector('#sNew');
   const K = kind.toUpperCase();
 
   await test(`EN-${K}-01`, 'Default language from an English browser is English (html lang, title, start screen)', async () => {
@@ -113,7 +120,7 @@ for (const [kind, opt] of Object.entries(KINDS)) {
   });
 
   await test(`EN-${K}-03`, 'Photo check in English: result, color description, numbers with decimal point', async () => {
-    await page.click('#tab-pod'); if (!(await page.isChecked('#sDiary'))) await page.click('#sDiary'); await sleep(200);
+    await page.click('#tab-pod'); if (!(await page.isChecked('#sDiary'))) await page.click('#sDiary'); await page.waitForSelector('#sDiary:checked');
     await tab(page, kind, 'nova');
     const f = fx('smeda.png');
     await page.setInputFiles('#sPick', path.join(FIX, f.name));
@@ -177,7 +184,8 @@ for (const [kind, opt] of Object.entries(KINDS)) {
     return { pass: thrown && started && ended && staleIgnored && asyncFailure, info: `throw=${thrown}; started=${started}; completion=${ended}; stale ignored=${staleIgnored}; async error=${asyncFailure} (simulated, no audio playback)` };
   }));
   await test(`EN-${K}-05`, 'Save to diary; History table and calendar in English with English dates', async () => {
-    await page.click('#saveBtn'); await sleep(700);
+    await page.click('#saveBtn');
+    await page.waitForFunction(() => document.getElementById('saveBtn')?.textContent.trim() === 'Saved to diary', null, { timeout: 15000 });
     await tab(page, kind, 'ist');
     await shot(page, kind, '07-history');
     const txt = await page.$eval('#istOut', e => e.innerText);
@@ -240,11 +248,11 @@ for (const [kind, opt] of Object.entries(KINDS)) {
   });
   await test(`EN-${K}-11`, 'Switching language English → Bosnian → English works live and is remembered after reload', async () => {
     await tab(page, kind, 'pod');
-    await page.selectOption('#sLang', 'bs'); await sleep(300);
+    await page.selectOption('#sLang', 'bs'); await languageApplied(page, 'bs');
     const bsLang = await page.evaluate(() => document.documentElement.lang), bsTab = await page.$eval('#tab-pod', e => e.innerText);
-    await page.reload(); await page.waitForSelector('#sNew'); await sleep(400);
+    await page.reload(); await settingsReady(page); await page.waitForSelector('#sNew');
     const keep = await page.evaluate(() => document.documentElement.lang);
-    await tab(page, kind, 'pod'); await page.selectOption('#sLang', 'en'); await sleep(300);
+    await tab(page, kind, 'pod'); await page.selectOption('#sLang', 'en'); await languageApplied(page, 'en');
     const enTab = await page.$eval('#tab-pod', e => e.innerText), enLang = await page.evaluate(() => document.documentElement.lang);
     return { pass: bsLang === 'bs' && /Podešavanja/.test(bsTab) && keep === 'bs' && enLang === 'en' && /Settings/.test(enTab), info: `after bs: lang=${bsLang}, tab="${bsTab}"; after reload: ${keep}; after en: lang=${enLang}, tab="${enTab}"` };
   });
