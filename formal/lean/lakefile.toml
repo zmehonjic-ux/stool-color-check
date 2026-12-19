@@ -1,0 +1,5 @@
+name = "stool-color-check-formal"
+defaultTargets = ["Pravila"]
+
+[[lean_lib]]
+name = "Pravila"

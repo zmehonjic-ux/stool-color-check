@@ -70,6 +70,7 @@ app/            the web app (PWA): index.html, css/, js/, icons/, manifest, serv
   tests/          Node test runner (unit tests, migration fixtures, i18n source scan)
 docs/           English documentation, charts, screenshots; docs/bs/ keeps the original Bosnian documents
 experimental/   algorithms and experiments that the app does NOT use (illuminant.js, experiment scripts, results)
+formal/lean/    Lean 4 model, proofs and differential test for referral levels
 test-data/      synthetic fixtures, the deterministic fixture generator, legacy builds for migration tests
 tests/e2e/      Playwright end-to-end tests (Chromium; Firefox/WebKit in CI)
 tools/          build-standalone.mjs (single-file build), build-demo.mjs (public demo for GitHub Pages)
@@ -102,6 +103,12 @@ Requirements: Node.js 20 or newer (tested with 22), Python 3 with Pillow (fixtur
 The CI run on December 15, 2026 passed the Node and single-file build jobs and the Chromium, Firefox and WebKit browser jobs. The read-aloud regression tests use a deterministic simulated Speech API; they do not test audible playback on an actual Safari device.
 
 Passing tests mean that the code behaves as designed on synthetic inputs. They do **not** mean that the app is accurate on real photos.
+
+### Formal verification of referral levels
+
+The [Lean 4 model and proofs](formal/lean/README.md) cover the referral level returned by `decide()`. For example, the model rules out level 0 whenever a photo is used. The [formal verification workflow](.github/workflows/formal.yml) checks the proofs and compares the model with JavaScript on 100,000 distinct generated inputs.
+
+The proofs apply to the model. The comparison tests agreement with JavaScript on a sample. Neither step validates the photo classifier or clinical accuracy.
 
 ## How this project was made
 
